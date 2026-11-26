@@ -1,32 +1,32 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 ---
   var topComments = [
-    {"name": "14亿中国人民殷切期盼祖国统一[打call]", "value": 7534, "platform": "B站", "url": "https://www.bilibili.com/video/BV1bMyazAEap"},
-    {"name": "剑外忽传收蓟北，初闻涕泪满衣裳", "value": 6082, "platform": "B站", "url": "https://www.bilibili.com/video/BV1bMyazAEap"},
-    {"name": "台湾问题，是内战遗留问题，中国不容分裂是内战双方的共识。", "value": 5805, "platform": "B站", "url": "https://www.bilibili.com/video/BV1bMyazAEap"},
-    {"name": "重振60系荣光", "value": 5410, "platform": "B站", "url": "https://www.bilibili.com/video/BV1mTyXzWEdv"},
-    {"name": "我都定稿开始剪视频了，手机推送说牢黄复活了……连续14天不迟到，能不能奖励我一个…", "value": 5190, "platform": "B站", "url": "https://www.bilibili.com/video/BV1mTyXzWEdv"},
+    {"name": "做得真好，给我看哭了[大哭]", "value": 84630, "platform": "B站", "url": "https://www.bilibili.com/video/BV1atse6EEfx"},
+    {"name": "做的真好，就是不像一菲能说出来的话[笑哭]", "value": 39001, "platform": "B站", "url": "https://www.bilibili.com/video/BV1atse6EEfx"},
     {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "英伟达董事会调查发现，CEO黄仁勋没干过那些坏事 “我从未诋毁过黄老板！”一位明…", "value": 3640, "platform": "B站", "url": "https://www.bilibili.com/video/BV1mTyXzWEdv"},
-    {"name": "这可能是今年含金量最高的游戏[思考][思考][思考]", "value": 3350, "platform": "B站", "url": "https://www.bilibili.com/video/BV1zXyvzfEB7"},
-    {"name": "这种昆虫的进化树有点过于离谱了，虽然说能从恐龙时代延误下来的虫类都有自己本事，但…", "value": 3259, "platform": "B站", "url": "https://www.bilibili.com/video/BV121yjzQEWf"},
-    {"name": "没人能拍出像这样发掘程度不足1%的国产猫鼠队，除非他们是[妙啊]", "value": 2896, "platform": "B站", "url": "https://www.bilibili.com/video/BV1gMy3zkEgg"}
+    {"name": "李四维的英文名今天终于迎来了答案[doge]", "value": 3577, "platform": "B站", "url": "https://www.bilibili.com/video/BV1tCyzzpEB6"},
+    {"name": "10亿美金…不多 才这么点[doge]", "value": 3550, "platform": "B站", "url": "https://www.bilibili.com/video/BV1WSyzzjE5G"},
+    {"name": "你别说，我真爱看这种vlog类型的视频！！！！", "value": 2821, "platform": "B站", "url": "https://www.bilibili.com/video/BV1tCyzzpEB6"},
+    {"name": "你们这些嘲笑豆姐的人都等着，等智械危机了，抓到的全送去给奶龙当配偶[UPOWER…", "value": 2047, "platform": "B站", "url": "https://www.bilibili.com/video/BV1yby6zDEaH"},
+    {"name": "祝我生日快乐嘻嘻嘻谢谢大家[打call]", "value": 1980, "platform": "B站", "url": "https://www.bilibili.com/video/BV1xaykz4Eso"},
+    {"name": "奇怪的血脉觉醒了，为什么年轻的时候很不喜欢戏曲，自从进入35岁后越来越喜欢戏曲了…", "value": 1964, "platform": "B站", "url": "https://www.bilibili.com/video/BV1v7yGzsECS"},
+    {"name": "无产阶级，好久没从官方口里听到这个词了，竟然有点泪目", "value": 1654, "platform": "B站", "url": "https://www.bilibili.com/video/BV11yyZzeET3"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "新婚快乐", "value": 1482},
-    {"name": "合影", "value": 1079},
-    {"name": "见证历史", "value": 559},
-    {"name": "在！", "value": 369},
-    {"name": "妈妈", "value": 268},
-    {"name": "谢谢", "value": 69},
-    {"name": "还真是", "value": 63},
-    {"name": "吓哭了", "value": 62},
-    {"name": "啊？", "value": 57},
-    {"name": "这下看懂了", "value": 53},
-    {"name": "没绷住", "value": 45},
-    {"name": "实至名归", "value": 44}
+    {"name": "新婚快乐", "value": 1382},
+    {"name": "合影", "value": 862},
+    {"name": "无限进步", "value": 747},
+    {"name": "新婚快乐！", "value": 446},
+    {"name": "人民万岁", "value": 356},
+    {"name": "谢谢", "value": 297},
+    {"name": "阳之力鸣人", "value": 255},
+    {"name": "牛批", "value": 133},
+    {"name": "还真是", "value": 118},
+    {"name": "神临时刻", "value": 112},
+    {"name": "火影11周年", "value": 111},
+    {"name": "预言之子，当然是鸣人！", "value": 90}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
