@@ -1,32 +1,32 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 ---
   var topComments = [
-    {"name": "做得真好，给我看哭了[大哭]", "value": 84630, "platform": "B站", "url": "https://www.bilibili.com/video/BV1atse6EEfx"},
-    {"name": "做的真好，就是不像一菲能说出来的话[笑哭]", "value": 39001, "platform": "B站", "url": "https://www.bilibili.com/video/BV1atse6EEfx"},
-    {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "李四维的英文名今天终于迎来了答案[doge]", "value": 3577, "platform": "B站", "url": "https://www.bilibili.com/video/BV1tCyzzpEB6"},
-    {"name": "10亿美金…不多 才这么点[doge]", "value": 3550, "platform": "B站", "url": "https://www.bilibili.com/video/BV1WSyzzjE5G"},
-    {"name": "你别说，我真爱看这种vlog类型的视频！！！！", "value": 2821, "platform": "B站", "url": "https://www.bilibili.com/video/BV1tCyzzpEB6"},
-    {"name": "你们这些嘲笑豆姐的人都等着，等智械危机了，抓到的全送去给奶龙当配偶[UPOWER…", "value": 2047, "platform": "B站", "url": "https://www.bilibili.com/video/BV1yby6zDEaH"},
-    {"name": "祝我生日快乐嘻嘻嘻谢谢大家[打call]", "value": 1980, "platform": "B站", "url": "https://www.bilibili.com/video/BV1xaykz4Eso"},
-    {"name": "奇怪的血脉觉醒了，为什么年轻的时候很不喜欢戏曲，自从进入35岁后越来越喜欢戏曲了…", "value": 1964, "platform": "B站", "url": "https://www.bilibili.com/video/BV1v7yGzsECS"},
-    {"name": "无产阶级，好久没从官方口里听到这个词了，竟然有点泪目", "value": 1654, "platform": "B站", "url": "https://www.bilibili.com/video/BV11yyZzeET3"}
+    {"name": "做得真好，给我看哭了[大哭]", "value": 102183, "platform": "B站", "url": "https://www.bilibili.com/video/BV1atse6EEfx"},
+    {"name": "做的真好，就是不像一菲能说出来的话[笑哭]", "value": 60072, "platform": "B站", "url": "https://www.bilibili.com/video/BV1atse6EEfx"},
+    {"name": "[笑哭]都阳之力了肯定不阴吧", "value": 28068, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qYyRz5EdM"},
+    {"name": "忍者制作这块蛤蟆广是有一手的，黄猿的丝滑普攻和技能派生，到现在玩着依然舒服，六道…", "value": 10250, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qYyRz5EdM"},
+    {"name": "这期质量真的高……有内涵有笑点，会一直支持你的老番茄！加油！", "value": 9306, "platform": "B站", "url": "https://www.bilibili.com/video/BV11AyUz6E6h"},
+    {"name": "这期质量真的高……有内涵有笑点，会一直支持你的泛式", "value": 8848, "platform": "B站", "url": "https://www.bilibili.com/video/BV11AyUz6E6h"},
+    {"name": "火影玩家表面抽象，内心善良和热血，当你愿意展示你的善良的那一刻，就是神临时刻", "value": 7086, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qYyRz5EdM"},
+    {"name": "兄弟们，谁懂打开b站这一刻的救赎感[点赞][点赞][点赞]", "value": 6984, "platform": "B站", "url": "https://www.bilibili.com/video/BV1esyZz7ExF"},
+    {"name": "挽昼不愧是塑造最多的绝区零角色之一！她是邦布的发明者，也是空洞侧的结使，却选择站…", "value": 5774, "platform": "B站", "url": "https://www.bilibili.com/video/BV1esyZz7ExF"},
+    {"name": "点赞多少万就跳几十分钟，到明天截止[tv_大佬]", "value": 5435, "platform": "B站", "url": "https://www.bilibili.com/video/BV1WvykzsEmt"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "新婚快乐", "value": 1382},
-    {"name": "合影", "value": 862},
-    {"name": "无限进步", "value": 747},
-    {"name": "新婚快乐！", "value": 446},
-    {"name": "人民万岁", "value": 356},
-    {"name": "谢谢", "value": 297},
-    {"name": "阳之力鸣人", "value": 255},
-    {"name": "牛批", "value": 133},
-    {"name": "还真是", "value": 118},
-    {"name": "神临时刻", "value": 112},
-    {"name": "火影11周年", "value": 111},
-    {"name": "预言之子，当然是鸣人！", "value": 90}
+    {"name": "无限进步", "value": 1203},
+    {"name": "新婚快乐", "value": 1100},
+    {"name": "合影", "value": 770},
+    {"name": "纯爱真的太棒了！", "value": 522},
+    {"name": "新婚快乐！", "value": 432},
+    {"name": "打卡", "value": 398},
+    {"name": "人民万岁", "value": 340},
+    {"name": "谢谢", "value": 326},
+    {"name": "阳之力鸣人", "value": 211},
+    {"name": "许愿挽昼2+1不歪，出必还愿！！！", "value": 210},
+    {"name": "毕业", "value": 153},
+    {"name": "牛批", "value": 135}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
