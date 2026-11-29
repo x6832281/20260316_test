@@ -1,32 +1,32 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 ---
   var topComments = [
-    {"name": "做得真好，给我看哭了[大哭]", "value": 102183, "platform": "B站", "url": "https://www.bilibili.com/video/BV1atse6EEfx"},
-    {"name": "做的真好，就是不像一菲能说出来的话[笑哭]", "value": 60072, "platform": "B站", "url": "https://www.bilibili.com/video/BV1atse6EEfx"},
-    {"name": "[笑哭]都阳之力了肯定不阴吧", "value": 28068, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qYyRz5EdM"},
-    {"name": "忍者制作这块蛤蟆广是有一手的，黄猿的丝滑普攻和技能派生，到现在玩着依然舒服，六道…", "value": 10250, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qYyRz5EdM"},
-    {"name": "这期质量真的高……有内涵有笑点，会一直支持你的老番茄！加油！", "value": 9306, "platform": "B站", "url": "https://www.bilibili.com/video/BV11AyUz6E6h"},
-    {"name": "这期质量真的高……有内涵有笑点，会一直支持你的泛式", "value": 8848, "platform": "B站", "url": "https://www.bilibili.com/video/BV11AyUz6E6h"},
-    {"name": "火影玩家表面抽象，内心善良和热血，当你愿意展示你的善良的那一刻，就是神临时刻", "value": 7086, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qYyRz5EdM"},
-    {"name": "兄弟们，谁懂打开b站这一刻的救赎感[点赞][点赞][点赞]", "value": 6984, "platform": "B站", "url": "https://www.bilibili.com/video/BV1esyZz7ExF"},
-    {"name": "挽昼不愧是塑造最多的绝区零角色之一！她是邦布的发明者，也是空洞侧的结使，却选择站…", "value": 5774, "platform": "B站", "url": "https://www.bilibili.com/video/BV1esyZz7ExF"},
-    {"name": "点赞多少万就跳几十分钟，到明天截止[tv_大佬]", "value": 5435, "platform": "B站", "url": "https://www.bilibili.com/video/BV1WvykzsEmt"}
+    {"name": "第七季的故事讲完了，下一季见[爱心][爱心][爱心][爱心][爱心][爱心][爱…", "value": 11537, "platform": "B站", "url": "https://www.bilibili.com/video/BV15Q1WzRENh"},
+    {"name": "虽然赞没要，但是你们不会不点吧[爱心]", "value": 8463, "platform": "B站", "url": "https://www.bilibili.com/video/BV15Q1WzRENh"},
+    {"name": "天冷了，给大家加个菜🥢 评论区揪10位幸运鹅送同款排骨羽绒服，趁热穿🔥", "value": 8048, "platform": "B站", "url": "https://www.bilibili.com/video/BV15Q1WzRENh"},
+    {"name": "永远幸福 猪猪 💕", "value": 5722, "platform": "B站", "url": "https://www.bilibili.com/video/BV1YF1KziErM"},
+    {"name": "杨利伟当初上去危险的一批，那真是用命在探索，现在虽然火箭发射仍有失败概率，但是安…", "value": 4515, "platform": "B站", "url": "https://www.bilibili.com/video/BV1JJ1sziEvg"},
+    {"name": "悟空，绷住不笑算你一难", "value": 3024, "platform": "B站", "url": "https://www.bilibili.com/video/BV1SP14zWEVY"},
+    {"name": "俗话说选择大于努力，可如果我又会选择又很努力呢？ ——齐尚 阿里", "value": 2749, "platform": "B站", "url": "https://www.bilibili.com/video/BV1JJ1sziEvg"},
+    {"name": "up能cos一下基石的绿毛坏女人吗[doge]", "value": 2504, "platform": "B站", "url": "https://www.bilibili.com/video/BV1ZU1xzeEwh"},
+    {"name": "此时此刻，我在2公里外为他们点赞。[doge]", "value": 2468, "platform": "B站", "url": "https://www.bilibili.com/video/BV1KW1HzKENK"},
+    {"name": "“希望各位都能找到自己的高木同学” “也愿每个高木都能找到自己的西片”", "value": 2183, "platform": "B站", "url": "https://www.bilibili.com/video/BV15c1JzVEY8"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "无限进步", "value": 1203},
-    {"name": "新婚快乐", "value": 1100},
-    {"name": "合影", "value": 770},
-    {"name": "纯爱真的太棒了！", "value": 522},
-    {"name": "新婚快乐！", "value": 432},
-    {"name": "打卡", "value": 398},
-    {"name": "人民万岁", "value": 340},
-    {"name": "谢谢", "value": 326},
-    {"name": "阳之力鸣人", "value": 211},
-    {"name": "许愿挽昼2+1不歪，出必还愿！！！", "value": 210},
-    {"name": "毕业", "value": 153},
-    {"name": "牛批", "value": 135}
+    {"name": "晚安，挽昼女士", "value": 914},
+    {"name": "粽横天虾", "value": 659},
+    {"name": "下一季见", "value": 496},
+    {"name": "AA兄弟", "value": 444},
+    {"name": "泪目", "value": 385},
+    {"name": "人民万岁", "value": 321},
+    {"name": "雨木99", "value": 303},
+    {"name": "完结撒花", "value": 286},
+    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 283},
+    {"name": "下一季见！", "value": 282},
+    {"name": "你的瑞帝，开天辟地！", "value": 243},
+    {"name": "跟海洋球没关系", "value": 225}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
