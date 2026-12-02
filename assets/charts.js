@@ -1,46 +1,46 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 ---
   var topComments = [
-    {"name": "永远幸福 猪猪 💕", "value": 9106, "platform": "B站", "url": "https://www.bilibili.com/video/BV1YF1KziErM"},
-    {"name": "大家还是保持分寸吧，我觉得瓶子君152先生做的视频挺好的，大家礼貌克制一些吧", "value": 7958, "platform": "B站", "url": "https://www.bilibili.com/video/BV16f1VzgEfu"},
-    {"name": "杨利伟当初上去危险的一批，那真是用命在探索，现在虽然火箭发射仍有失败概率，但是安…", "value": 7805, "platform": "B站", "url": "https://www.bilibili.com/video/BV1JJ1sziEvg"},
-    {"name": "一想到牛在做这个视频的时候，牛嫂会给他切点水果，温声细语的提醒让牛稍微休息一下，…", "value": 6661, "platform": "B站", "url": "https://www.bilibili.com/video/BV16f1VzgEfu"},
+    {"name": "太感动了[大哭]明天上街，戴头盔的也罚二十", "value": 7769, "platform": "B站", "url": "https://www.bilibili.com/video/BV1Ps19zREjd"},
+    {"name": "这个图已经实现2/3了，什么时候实现全部？[星星眼]", "value": 6031, "platform": "B站", "url": "https://www.bilibili.com/video/BV1oa1SzYESK"},
+    {"name": "希望有力气和手段", "value": 5303, "platform": "B站", "url": "https://www.bilibili.com/video/BV1oa1SzYESK"},
+    {"name": "✋🏻[大哭]🤚🏻", "value": 4976, "platform": "B站", "url": "https://www.bilibili.com/video/BV1g31hzKE31"},
+    {"name": "前两天刚刚在上海偶遇康神，所以xlg在上海也有基地是吧", "value": 4542, "platform": "B站", "url": "https://www.bilibili.com/video/BV1FM1XzmEep"},
+    {"name": "这才是ai的意义，而不是生成蚁人走在紫色通道内的画面", "value": 4378, "platform": "B站", "url": "https://www.bilibili.com/video/BV1HY1GzMEBB"},
+    {"name": "看过其他视频，这个举报人有吸毒史。后面戒毒了。 所以对大麻一类的非常敏感，后面还…", "value": 4225, "platform": "B站", "url": "https://www.bilibili.com/video/BV13f12zEERX"},
+    {"name": "这才是音乐啊", "value": 4062, "platform": "B站", "url": "https://www.bilibili.com/video/BV1oa1SzYESK"},
     {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "用铁锹强行翻开也是一解", "value": 3585, "platform": "B站", "url": "https://www.bilibili.com/video/BV1YL15ztEHR"},
-    {"name": "现在当务之急就是去五四广场拍一张大合照到时候放眼一看，全是我老婆嘿嘿……嘿嘿嘿", "value": 3102, "platform": "B站", "url": "https://www.bilibili.com/video/BV1KW1HzKENK"},
-    {"name": "那必须掏出我们新疆的西瓜了[吃瓜]", "value": 2567, "platform": "B站", "url": "https://www.bilibili.com/video/BV1841tztEP6"},
-    {"name": "好神圣 我觉得我想去学西班牙语了", "value": 2404, "platform": "B站", "url": "https://www.bilibili.com/video/BV1Ha1gzcEti"},
-    {"name": "[呲牙][呲牙][呲牙]", "value": 2255, "platform": "B站", "url": "https://www.bilibili.com/video/BV1WvykzsEmt"}
+    {"name": "耶！", "value": 3561, "platform": "B站", "url": "https://www.bilibili.com/video/BV1ha1az6EBe"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "秒吃", "value": 703},
-    {"name": "粽横天虾", "value": 583},
-    {"name": "下一季见", "value": 415},
-    {"name": "AA兄弟", "value": 403},
-    {"name": "泪目", "value": 398},
-    {"name": "kksk", "value": 353},
-    {"name": "雨木99", "value": 266},
-    {"name": "完结撒花", "value": 253},
-    {"name": "【你无法粘贴此弹幕】", "value": 241},
-    {"name": "跟海洋球没关系", "value": 225},
-    {"name": "你的瑞帝，开天辟地！", "value": 224},
-    {"name": "下一季见！", "value": 211}
+    {"name": "节哀", "value": 1053},
+    {"name": "这下听懂了", "value": 981},
+    {"name": "变得更强", "value": 525},
+    {"name": "【你无法粘贴此弹幕】", "value": 460},
+    {"name": "恭喜", "value": 243},
+    {"name": "加油", "value": 155},
+    {"name": "懂你意思", "value": 129},
+    {"name": "吓哭了", "value": 120},
+    {"name": "哔哩哔哩(゜-゜)つロ乾杯~-bilibili", "value": 114},
+    {"name": "注意力惊人", "value": 90},
+    {"name": "相信", "value": 82},
+    {"name": "妙啊", "value": 73}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
   var ghTrending = [
-    {"name": "elementalsouls/Claude-BugHunter", "value": 1221, "lang": "Python", "total": "28,626"},
-    {"name": "obra/superpowers", "value": 826, "lang": "Shell", "total": "329,909"},
-    {"name": "mjmirza/app-store-compliance", "value": 715, "lang": "Shell", "total": "9,197"},
-    {"name": "firecrawl/firecrawl", "value": 655, "lang": "TypeScript", "total": "212,988"},
-    {"name": "HKUDS/CLI-Anything", "value": 622, "lang": "Python", "total": "68,187"},
-    {"name": "XiaoYouChR/Ghost-Downloader-3", "value": 614, "lang": "Python", "total": "21,138"},
-    {"name": "zhouxiaoka/autoclip", "value": 557, "lang": "Python", "total": "18,664"},
-    {"name": "mvanhorn/last30days-skill", "value": 552, "lang": "Python", "total": "77,491"},
-    {"name": "cathrynlavery/diagram-design", "value": 530, "lang": "HTML", "total": "75,504"},
-    {"name": "toeverything/AFFiNE", "value": 458, "lang": "TypeScript", "total": "80,370"}
+    {"name": "elementalsouls/Claude-BugHunter", "value": 1587, "lang": "Python", "total": "31,782"},
+    {"name": "obra/superpowers", "value": 1022, "lang": "Shell", "total": "330,599"},
+    {"name": "cathrynlavery/diagram-design", "value": 897, "lang": "HTML", "total": "77,174"},
+    {"name": "XiaoYouChR/Ghost-Downloader-3", "value": 821, "lang": "Python", "total": "22,733"},
+    {"name": "firecrawl/firecrawl", "value": 814, "lang": "TypeScript", "total": "214,568"},
+    {"name": "zhouxiaoka/autoclip", "value": 799, "lang": "Python", "total": "20,218"},
+    {"name": "mvanhorn/last30days-skill", "value": 757, "lang": "Python", "total": "78,958"},
+    {"name": "jingyaogong/minimind", "value": 699, "lang": "Python", "total": "74,300"},
+    {"name": "HKUDS/CLI-Anything", "value": 618, "lang": "Python", "total": "69,443"},
+    {"name": "mjmirza/app-store-compliance", "value": 571, "lang": "Shell", "total": "10,206"}
   ].reverse();
 
   var chart1 = null, chart2 = null, chart3 = null;
