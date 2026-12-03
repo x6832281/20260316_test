@@ -4,20 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>评论区日报 · 全网高赞评论每日摘编</title>
-<meta name="description" content="每天自动采集小红书、B站的高赞评论与热门弹幕，以及 GitHub Trending 热门项目，摘编成一份日报。">
+<meta name="description" content="每天自动采集小红书、B站的高赞评论与热门弹幕，以及 GitHub Trending 热门项目，编排成一份都市田野情报志。">
+<!--
+Design Decisions (Direction 2 Approved · 都市情报志 / Japanese Lifestyle Magazine Dense):
+- Form: 每日跨三平台采集数万条评论、弹幕与开源动向，是一份每日出版的「当代互联网田野手账与情报志」。
+- Colors: 微暖银石纸 #F4F4EF + 炭墨 #181A1C + 荧光琥珀 #F2CC3D (仅用于金句划重点与矩阵焦点) + 群青 #1D5C96 + 朱砂 #B42318。
+- Typography: Noto Serif SC 900 杂志标题 + LXGW WenKai 编者手记与精选摘录 + JetBrainsMono 3×3 数字矩阵。
+-->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/700.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/900.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <script>
-  (function() {
-    var savedTheme = localStorage.getItem('comments_daily_theme');
-    if (savedTheme) {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
+  (function () {
+    try {
+      var tw = JSON.parse(localStorage.getItem('comments_daily_tweaks') || '{}');
+      var legacy = localStorage.getItem('comments_daily_theme');
+      var theme = tw.theme || legacy;
+      if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        theme = 'dark';
+      }
+      if (theme === 'dark' || theme === 'warm' || theme === 'light') {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      if (tw.fontScale) {
+        document.documentElement.style.setProperty('--body-size', tw.fontScale + 'px');
+      }
+    } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/900.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <style>
   @font-face {
     font-family: 'JetBrainsMono';
@@ -30,836 +44,945 @@
     font-weight: 700;
   }
 
-  /* ===== 墨痕纸本 / Editorial Papercraft 色彩体系 ===== */
   :root {
-    --paper: #FAF8F5;
-    --wash: #F3EFE8;
-    --wash-hover: #ECE7DD;
-    --rule: #E5E0D8;
-    --rule2: #D5CEBF;
-    --ink: #1F1B18;
-    --muted: #615B54;
-    --faint: #A39D94;
-    --seal: #BA2D32;
-    --seal-bg: rgba(186, 45, 50, 0.08);
-
-    /* 传统矿物调和色 */
-    --xhs: #C73E3A;
-    --bili: #2679B2;
-    --gh: #5A488A;
-
-    --serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
-    --wenkai: 'LXGW WenKai', 'Kaiti SC', 'KaiTi', 'STKaiti', serif;
-    --sans: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
-    --shadow-card: 0 4px 18px -2px rgba(31, 27, 24, 0.05);
-    --shadow-hover: 0 8px 24px -4px rgba(31, 27, 24, 0.09);
+    --paper: #F4F4EF;
+    --card: #FAFAF6;
+    --ink: #181A1C;
+    --muted: #4A4E54;
+    --rule: #181A1C;
+    --rule-light: #D7D7CE;
+    --marker: #F2CC3D;
+    --marker-text: #181A1C;
+    --xhs: #B42318;
+    --bili: #1D5C96;
+    --gh: #5A459C;
+    --serif: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    --kai: 'LXGW WenKai', 'Kaiti SC', 'KaiTi', serif;
+    --sans: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --mono: 'JetBrainsMono', monospace;
+    --body-size: 15px;
+    font-synthesis: none;
+    line-break: strict;
+    overflow-wrap: break-word;
   }
 
-  /* ===== 夜幕星宿 / Midnight Codex 深色主题 ===== */
+  [data-theme="warm"] {
+    --paper: #F3ECE0;
+    --card: #FAF5EC;
+    --ink: #221B15;
+    --muted: #594F45;
+    --rule: #2A211A;
+    --rule-light: #DDD2C1;
+    --marker: #E8B838;
+    --marker-text: #1C1611;
+    --xhs: #AE251E;
+    --bili: #1C568C;
+    --gh: #574194;
+  }
+
   [data-theme="dark"] {
-    --paper: #121316;
-    --wash: #1C1E23;
-    --wash-hover: #262930;
-    --rule: #272A32;
-    --rule2: #383D47;
-    --ink: #E6E8EB;
-    --muted: #9499A3;
-    --faint: #565C68;
-    --seal: #D9444A;
-    --seal-bg: rgba(217, 68, 74, 0.16);
-
-    --xhs: #E85D59;
-    --bili: #47A1DE;
-    --gh: #9683C7;
-
-    --shadow-card: 0 4px 18px -2px rgba(0, 0, 0, 0.4);
-    --shadow-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
+    --paper: #131518;
+    --card: #1A1D22;
+    --ink: #EAECE8;
+    --muted: #989DA6;
+    --rule: #4A505B;
+    --rule-light: #2A2E37;
+    --marker: #D9A726;
+    --marker-text: #131518;
+    --xhs: #F2746B;
+    --bili: #66B0F0;
+    --gh: #B09BF5;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.75;
+    font-size: var(--body-size);
+    line-height: 1.72;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
-  .container { max-width: min(1480px, 94vw); margin: 0 auto; padding: 0 clamp(20px, 3vw, 44px); }
+  a { color: var(--bili); text-decoration: none; border-bottom: 1px solid currentColor; }
+  a:hover { color: var(--xhs); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--xhs); outline-offset: 2px; }
 
-  /* ===== 顶栏：刊期与昼夜切换 ===== */
-  .top-ledger {
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper);
-    padding: 10px 0;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .top-ledger-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-  .ledger-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    letter-spacing: 0.04em;
-  }
-  .ledger-pill {
-    display: inline-block;
-    padding: 2px 7px;
-    background: var(--wash);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-  }
-  .theme-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--wash);
-    color: var(--ink);
-    border: 1px solid var(--rule);
-    border-radius: 20px;
-    padding: 4px 12px;
-    font-size: 12px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 500;
-    transition: background 0.15s, border-color 0.15s, transform 0.1s;
-    user-select: none;
-  }
-  .theme-toggle-btn:hover {
-    background: var(--wash-hover);
-    border-color: var(--rule2);
-  }
-  .theme-toggle-btn:active {
-    transform: scale(0.97);
-  }
-  [data-theme="light"] .dark-icon { opacity: 0.35; }
-  [data-theme="dark"] .light-icon { opacity: 0.35; }
+  .mag-container { max-width: 1380px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 40px); }
 
-  /* ===== 报头 ===== */
-  .masthead { padding: 48px 0 0; text-align: center; }
-  .paper-title {
-    font-family: var(--serif); font-weight: 900;
-    font-size: clamp(38px, 6.8vw, 58px);
-    letter-spacing: 0.07em; line-height: 1.15;
-    display: inline-flex; align-items: flex-start; gap: 14px;
+  /* 杂志双栏眉题页眉 */
+  .mag-header {
+    padding: 16px 0 14px;
+    border-bottom: 2px solid var(--rule);
   }
-  .seal {
-    font-family: var(--wenkai); font-weight: 400;
-    writing-mode: vertical-rl; letter-spacing: 0.22em;
-    background: var(--seal); color: #FAF8F5;
-    font-size: 14px; line-height: 1;
-    padding: 7px 6px; border-radius: 3px;
-    transform: rotate(3deg) translateY(4px);
-    user-select: none;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  .mag-running {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted);
+    padding-bottom: 10px; border-bottom: 1px solid var(--rule-light);
   }
-  .paper-en {
-    font-family: var(--serif); font-weight: 700;
-    font-size: 12px; letter-spacing: 0.38em;
-    color: var(--muted); margin-top: 12px;
+  .mag-title-row {
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+    padding-top: 14px;
   }
-  .dateline {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px;
-    font-size: 13.5px; color: var(--muted);
-    padding: 13px 0; margin-top: 20px;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    font-variant-numeric: tabular-nums;
+  .mag-logo {
+    font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.1; letter-spacing: 0.02em;
   }
-  .dateline .dl-sep { color: var(--faint); opacity: 0.7; }
-  .qlinks {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px;
-    padding: 14px 0 8px;
+  .mag-logo span {
+    font-family: var(--kai); font-weight: 400; font-size: 15px; color: var(--muted);
+    margin-left: 14px;
   }
-  .qlinks a {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 13px; font-weight: 500; text-decoration: none;
-    color: var(--muted); padding: 3px 10px;
-    border: 1px solid var(--rule);
-    background: var(--wash);
-    border-radius: 20px;
-    transition: all 0.15s ease;
+  .mag-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .tool-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tool-links a {
+    font-size: 13px; color: var(--ink); border: 1px solid var(--rule-light);
+    background: var(--card); padding: 4px 10px; border-radius: 2px;
+    min-height: 36px; display: inline-flex; align-items: center;
   }
-  .qlinks a:hover {
-    color: var(--ink);
-    border-color: var(--link-c);
-    background: var(--paper);
-    transform: translateY(-1px);
+  .tool-links a:hover { border-color: var(--rule); background: var(--marker); color: var(--marker-text); }
+  .tool-links a.life { border-color: var(--xhs); color: var(--xhs); font-weight: 700; }
+  .theme-pill {
+    border: 1.5px solid var(--rule); background: var(--ink); color: var(--paper);
+    padding: 6px 14px; min-height: 36px; font-size: 13px; font-weight: 700; cursor: pointer;
+    font-family: var(--sans);
   }
-  .qlinks .lk-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--link-c); flex: none; }
-  .qlinks a.bili { --link-c: #2679B2; }
-  .qlinks a.yandex { --link-c: #E84D38; }
-  .qlinks a.github { --link-c: #8250DF; }
-  .qlinks a.doubao { --link-c: #4D6BFE; }
-  .qlinks a.weibo { --link-c: #E86034; }
-  .qlinks a.zhihu { --link-c: #0084FF; }
-  .qlinks a.life { --link-c: #059669; font-weight: 600; border-color: rgba(5, 150, 105, 0.35); }
-  .wenwu {
-    height: 6px;
-    border-top: 2.5px solid var(--ink);
-    border-bottom: 0.75px solid var(--ink);
-    margin-top: 16px;
-    opacity: 0.9;
-  }
+  .theme-pill:hover { background: var(--marker); color: var(--marker-text); border-color: var(--rule); }
 
-  /* ===== 头版：今日最高赞 ===== */
-  .frontpage { padding: 44px 0 10px; }
-  .hero {
-    position: relative;
-    padding: 34px 36px 30px;
-    background: var(--wash);
-    border: 1px solid var(--rule);
-    border-left: 4px solid var(--seal);
-    border-radius: 4px;
-    box-shadow: var(--shadow-card);
-    transition: border-color 0.2s, box-shadow 0.2s;
+  /* 首屏双页跨栏 Spread */
+  .spread {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 36px;
+    padding: 30px 0 34px;
+    border-bottom: 2px solid var(--rule);
   }
-  .hero::before {
-    content: "“";
-    position: absolute;
-    top: 12px;
-    right: 28px;
-    font-family: var(--serif);
-    font-size: 110px;
-    line-height: 1;
-    color: var(--rule2);
-    opacity: 0.45;
-    pointer-events: none;
-    user-select: none;
+  .spread-left {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    padding-right: 8px;
   }
-  .hero-kicker {
+  .spread-tag {
     display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--serif); font-weight: 700;
-    font-size: 13.5px; letter-spacing: 0.15em;
-    color: var(--muted); margin-bottom: 16px;
-    text-transform: uppercase;
+    font-size: 14px; font-weight: 700; color: var(--bili);
   }
-  .hero-text {
-    font-family: var(--wenkai); font-weight: 400;
-    font-size: clamp(23px, 3vw, 35px);
-    line-height: 1.68; letter-spacing: 0.02em;
-    color: var(--ink); max-width: 60rem;
-    margin: 0 0 20px; position: relative; z-index: 1;
+  .spread-tag .badge {
+    background: var(--bili); color: #FFFFFF; padding: 2px 9px; font-size: 12.5px;
   }
-  .hero-text .q { color: var(--seal); opacity: 0.85; margin: 0 2px; }
-  .hero-by {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
-    font-size: 13.5px; color: var(--muted);
-    padding-top: 16px; border-top: 1px dashed var(--rule2);
-    font-variant-numeric: tabular-nums; position: relative; z-index: 1;
-  }
-  .hero-by .by-sep { color: var(--faint); opacity: 0.7; }
-
-  /* 平台标识标签与徽记 */
-  .ptag {
-    display: inline-block; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.08em; line-height: 1;
-    padding: 3px 8px 3px; border-radius: 3px;
-    border: 1px solid currentColor; background: transparent;
-    white-space: nowrap; text-transform: uppercase;
-  }
-  .ptag.xhs { color: var(--xhs); }
-  .ptag.bili { color: var(--bili); }
-  .ptag.gh { color: var(--gh); }
-
-  /* 数据印章微徽章（去中点化名片质感） */
-  .heart {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-family: 'JetBrainsMono', var(--sans); font-weight: 700;
-    color: var(--seal); font-size: 12px; line-height: 1.2;
-    padding: 2.5px 8px; border-radius: 3px;
-    background: var(--seal-bg);
-    border: 1px solid rgba(186, 45, 50, 0.2);
-    white-space: nowrap; font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-  }
-  .heart.big {
-    font-size: 13.5px; padding: 4px 10px;
-    border-width: 1.5px;
-  }
-  .dm-count {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-family: 'JetBrainsMono', var(--sans); font-weight: 700;
-    color: var(--bili); font-size: 12px; line-height: 1.2;
-    padding: 2.5px 8px; border-radius: 3px;
-    background: rgba(38, 121, 178, 0.08);
-    border: 1px solid rgba(38, 121, 178, 0.22);
-    white-space: nowrap; font-variant-numeric: tabular-nums;
-  }
-
-  /* 数字看板（4列网格） */
-  .deck {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 26px;
-  }
-  .ds {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transition: border-color 0.2s, transform 0.18s, box-shadow 0.18s;
-  }
-  .ds:hover {
-    border-color: var(--rule2);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
-  }
-  .ds-n {
-    font-family: 'JetBrainsMono', var(--serif); font-weight: 700;
-    font-size: 27px; line-height: 1.1; font-variant-numeric: tabular-nums;
-  }
-  .ds-n.xhs { color: var(--xhs); }
-  .ds-n.bili { color: var(--bili); }
-  .ds-n.gh { color: var(--gh); }
-  .ds-n.ink { color: var(--ink); }
-  .ds-l { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-
-  /* ===== 版面板块（金石章回感印记） ===== */
-  .sec { padding: 56px 0 20px; }
-  .sec-head {
-    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-    border-top: 2.5px solid var(--ink);
-    border-bottom: 1px solid var(--rule2);
-    padding: 13px 0 11px; margin-bottom: 24px;
-  }
-  .sec-no {
+  [data-theme="dark"] .spread-tag .badge { color: #131518; }
+  .spread-tag .badge.xhs { background: var(--xhs); }
+  .spread-headline {
     font-family: var(--serif); font-weight: 900;
-    font-size: 13px; line-height: 1;
-    background: var(--seal); color: #FAF8F5;
-    padding: 4px 7px; border-radius: 2px;
-    letter-spacing: 0.1em;
-    box-shadow: 0 2px 6px rgba(186, 45, 50, 0.25);
-    user-select: none;
-    display: inline-flex; align-items: center; justify-content: center;
+    font-size: clamp(27px, 3.1vw, 42px);
+    line-height: 1.38; color: var(--ink); text-wrap: balance;
   }
-  [data-theme="dark"] .sec-no {
-    background: var(--seal); color: #121316;
-    box-shadow: 0 2px 8px rgba(217, 68, 74, 0.4);
+  .hl-mark {
+    background: linear-gradient(transparent 52%, var(--marker) 52%, var(--marker) 94%, transparent 94%);
+    color: var(--ink); padding: 0 3px;
   }
-  .sec-head h2 {
-    font-family: var(--serif); font-weight: 700;
-    font-size: 23px; letter-spacing: 0.05em; line-height: 1.2;
+  [data-theme="dark"] .hl-mark {
+    background: linear-gradient(transparent 55%, rgba(217, 167, 38, 0.4) 55%);
   }
-  .sec-sub { font-size: 13px; color: var(--muted); margin-left: auto; letter-spacing: 0.02em; }
-  .sec-desc {
-    color: var(--muted); font-size: 14.5px;
-    max-width: 1040px; margin-bottom: 24px; line-height: 1.7;
+  .editor-note {
+    font-family: var(--kai); font-size: 16.5px; line-height: 1.72;
+    color: var(--bili); padding: 14px 18px;
+    background: var(--card); border-top: 1.5px solid var(--bili); border-bottom: 1.5px solid var(--bili);
   }
-  .sec-desc strong { color: var(--ink); font-weight: 600; }
+  .spread-meta {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding-top: 12px; border-top: 1px solid var(--rule-light);
+    font-size: 14px; color: var(--muted);
+  }
+  .spread-likes { font-family: var(--mono); font-weight: 700; font-size: 18px; color: var(--xhs); font-variant-numeric: tabular-nums; }
 
-  /* ===== 评论两栏网格（名片化微标签交互） ===== */
-  .cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-  .col {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 22px 24px;
+  /* 右侧 3×3 粗框数字矩阵 */
+  .matrix-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .matrix-caption {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--serif); font-weight: 700; font-size: 17px;
   }
-  .col-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    border-bottom: 1.5px solid var(--ink);
-    padding-bottom: 11px; margin-bottom: 14px;
+  .matrix-caption span { font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .matrix-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 2px solid var(--rule); border-left: 2px solid var(--rule);
   }
-  .col-meta {
-    font-size: 12.5px; color: var(--muted);
+  .m-cell {
+    position: relative;
+    padding: 18px 14px 15px;
+    border-right: 2px solid var(--rule); border-bottom: 2px solid var(--rule);
+    background: var(--card);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    min-height: 112px;
+  }
+  .m-cell.is-marker { background: var(--marker); color: var(--marker-text); }
+  .m-cell.is-ink { background: var(--ink); color: var(--paper); }
+  .m-idx {
+    position: absolute; top: 8px; right: 8px;
+    font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700;
+    padding: 1px 6px; background: var(--ink); color: var(--paper);
+  }
+  .m-cell.is-ink .m-idx { background: var(--marker); color: var(--marker-text); }
+  .m-num {
+    font-family: var(--mono); font-weight: 700;
+    font-size: clamp(21px, 1.95vw, 28px); line-height: 1.08;
     font-variant-numeric: tabular-nums;
   }
-  .cm {
-    position: relative;
-    padding: 18px 16px;
-    border-radius: 4px;
-    border-bottom: 1px solid var(--rule);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  .m-lbl { font-size: 13px; opacity: 0.88; line-height: 1.35; }
+
+  /* 检索与版块索引条 */
+  .index-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding: 14px 0; border-bottom: 1.5px solid var(--rule);
   }
-  .col .cm:last-child { border-bottom: none; }
-  .cm:hover {
-    background: var(--wash);
-    transform: translateX(4px);
-    box-shadow: inset 3px 0 0 var(--seal);
+  .sec-jumps { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sec-jumps a {
+    font-size: 13.5px; font-weight: 700; color: var(--ink);
+    padding: 6px 12px; min-height: 38px; display: inline-flex; align-items: center;
+    background: var(--card); border: 1px solid var(--rule-light);
   }
-  .cm-stats {
-    display: flex; align-items: center; gap: 10px;
-    margin-bottom: 8px;
-  }
-  .cm-user {
-    font-size: 13px; color: var(--muted); font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-  .cm-text {
-    font-family: var(--wenkai); font-weight: 400;
-    font-size: 17.5px; line-height: 1.74; letter-spacing: 0.015em;
-    color: var(--ink);
-  }
-  .cm-src {
-    font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.6;
-    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
-  }
-  .cm-src a, .hero-by a {
-    color: inherit; text-decoration: none;
-    border-bottom: 1px solid var(--rule2);
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .cm-src a.cm-link, .hero-by a.cm-link {
-    display: inline-flex; align-items: center;
-    color: var(--ink); font-weight: 500;
-  }
-  .cm-src a:hover, .hero-by a:hover {
-    color: var(--seal); border-bottom-color: var(--seal);
+  .sec-jumps a:hover { border-color: var(--rule); background: var(--marker); color: var(--marker-text); }
+  .search-wrap { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; max-width: 380px; }
+  .search-input {
+    width: 100%; min-height: 40px; padding: 7px 12px;
+    background: var(--card); border: 1.5px solid var(--rule); color: var(--ink);
+    font-family: var(--sans); font-size: 14px;
   }
 
-  /* ===== 弹幕带声浪分级 ===== */
-  .dm-strip {
-    overflow: hidden; white-space: nowrap;
-    background: var(--wash);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    margin: -6px 0 26px; padding: 11px 0;
-    user-select: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  /* 节标题 */
+  .mag-sec { padding: 38px 0 26px; border-bottom: 1.5px solid var(--rule); }
+  .mag-sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-light);
   }
-  .dm-track {
-    display: inline-flex; align-items: center;
-    animation: dmscroll 50s linear infinite;
-    will-change: transform;
+  .mag-sec-head h2 { font-family: var(--serif); font-weight: 900; font-size: 25px; }
+  .mag-sec-head .sub { font-size: 14px; color: var(--muted); }
+
+  /* 双轨评论策展 */
+  .tracks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .track-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--rule); margin-bottom: 16px;
   }
-  .dm-track:hover { animation-play-state: paused; }
-  .dm-track span {
-    font-family: var(--wenkai); font-size: 15px;
-    color: var(--muted); letter-spacing: 0.05em;
-    margin-right: 44px;
-    display: inline-flex; align-items: center;
-    transition: color 0.15s;
+  .track-title { font-family: var(--serif); font-weight: 900; font-size: 19px; }
+  .track-title.xhs { color: var(--xhs); }
+  .track-title.bili { color: var(--bili); }
+  .track-meta { font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); }
+
+  .xhs-subtabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .subtab-btn {
+    border: 1px solid var(--rule-light); background: var(--card); color: var(--ink);
+    padding: 5px 12px; min-height: 36px; font-size: 13px; font-weight: 700; cursor: pointer;
+    font-family: var(--sans); font-variant-numeric: tabular-nums;
   }
-  .dm-track span.hot-top1 {
-    color: var(--seal); font-weight: 700; font-size: 15.5px;
+  .subtab-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .featured-pick {
+    background: var(--card); border: 1.5px solid var(--rule);
+    padding: 18px 20px; margin-bottom: 16px;
   }
-  .dm-track span.hot-top2, .dm-track span.hot-top3 {
-    color: var(--bili); font-weight: 600;
+  .featured-pick .fp-top {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 13.5px;
   }
-  .dm-badge {
-    font-family: 'JetBrainsMono', var(--sans);
-    font-size: 9.5px; font-weight: 700; line-height: 1;
-    padding: 2px 5px; border-radius: 2px; margin-left: 6px;
-    letter-spacing: 0.04em; vertical-align: middle;
+  .featured-pick .fp-likes { font-weight: 700; color: var(--xhs); }
+  .featured-pick .fp-quote { font-family: var(--kai); font-size: calc(var(--body-size) + 4px); line-height: 1.68; margin-bottom: 10px; }
+  .featured-pick .fp-src { font-size: 13.5px; color: var(--muted); }
+
+  .rank-list { list-style: none; }
+  .rank-item {
+    display: grid; grid-template-columns: 38px 1fr; gap: 12px;
+    padding: 13px 0; border-bottom: 1px solid var(--rule-light);
   }
-  .dm-badge.seal {
-    background: var(--seal); color: #FAF8F5;
+  .rank-no {
+    font-family: var(--sans); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; color: var(--muted);
+    padding-top: 2px;
   }
-  .dm-badge.bili {
-    background: var(--bili); color: #FAF8F5;
+  .rank-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .rank-quote { font-size: calc(var(--body-size) + 0.5px); line-height: 1.65; color: var(--ink); }
+  .rank-info { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .rank-likes { font-family: var(--sans); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--xhs); }
+
+  .track-actions { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .mag-btn {
+    border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+    padding: 8px 16px; min-height: 44px; cursor: pointer; font-size: 13.5px; font-weight: 700;
+    font-family: var(--sans);
   }
-  [data-theme="dark"] .dm-badge.seal {
-    background: var(--seal); color: #121316;
-  }
-  [data-theme="dark"] .dm-badge.bili {
-    background: var(--bili); color: #121316;
-  }
-  @keyframes dmscroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dm-track { animation: none; }
-    html { scroll-behavior: auto; }
+  .mag-btn:hover { background: var(--ink); color: var(--paper); }
+
+  .status-callout {
+    margin-top: 12px; padding: 14px 16px; background: var(--card);
+    border: 1px solid var(--rule-light); font-size: 14px; color: var(--muted);
   }
 
-  /* ===== GitHub 行情表 ===== */
-  .gh-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    border-bottom: 1.5px solid var(--ink); padding-bottom: 11px; margin-bottom: 0;
+  /* 弹幕热力砖墙 */
+  .heat-grid {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px;
   }
-  .table-wrap {
-    overflow-x: auto; overflow-y: auto; max-height: 620px;
-    border: 1px solid var(--rule); border-top: none;
-    border-radius: 0 0 4px 4px; background: var(--paper);
+  .heat-brick {
+    padding: 12px 12px; border: 1px solid var(--rule-light);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    background: var(--card); color: var(--ink); cursor: pointer; text-align: left;
+    transition: transform 0.12s;
   }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 680px; }
-  th {
-    text-align: left; padding: 12px 16px; color: var(--muted);
-    font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em;
-    border-bottom: 1px solid var(--rule2);
-    position: sticky; top: 0; background: var(--paper); z-index: 2;
-  }
-  td { padding: 12px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.55; }
-  tbody tr:hover td { background: var(--wash); }
-  tbody tr:last-child td { border-bottom: none; }
-  td.gh-repo a {
-    font-family: 'JetBrainsMono', var(--sans);
-    font-size: 13.5px; font-weight: 600; color: var(--ink);
-    text-decoration: none; border-bottom: 1px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  td.gh-repo a:hover { border-bottom-color: var(--gh); color: var(--gh); }
-  td.gh-stars { white-space: nowrap; font-variant-numeric: tabular-nums; font-family: 'JetBrainsMono', monospace; }
-  td.gh-stars .today { color: var(--seal); font-weight: 700; }
-  td.gh-stars .total { color: var(--muted); font-size: 12.5px; }
-  td.gh-desc { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+  .heat-brick:hover { transform: translateY(-2px); border-color: var(--rule); }
+  .heat-brick.lv4 { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .heat-brick.lv3 { background: var(--marker); color: var(--marker-text); border-color: var(--rule); }
+  .heat-brick.lv2 { background: color-mix(in srgb, var(--marker) 36%, var(--card)); }
+  .heat-brick .hb-txt { font-family: var(--kai); font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .heat-brick .hb-cnt { font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 12px; opacity: 0.85; }
+  .heat-legend { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .dm-inspect { font-family: var(--kai); color: var(--ink); font-size: 16px; }
 
-  /* ===== 图表卡片 ===== */
-  .chart-figure {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 22px 24px;
-    margin: 26px 0 14px;
-    box-shadow: var(--shadow-card);
+  /* 杂志图表布局 */
+  .mag-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .mag-chart-box {
+    background: var(--card); border: 1px solid var(--rule); padding: 18px 20px;
   }
-  .chart-head {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 12px; margin-bottom: 14px;
-  }
-  .chart-title { font-family: var(--serif); font-weight: 700; font-size: 16.5px; letter-spacing: 0.03em; }
-  .chart-note { font-size: 12.5px; color: var(--muted); }
-  td.mono { font-family: 'JetBrainsMono', monospace; font-size: 12.5px; color: var(--bili); }
-  .diagram {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 24px 20px;
-    margin: 18px 0 10px;
-    text-align: center;
-  }
-  .diagram figcaption { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .mag-chart-box.wide { grid-column: 1 / -1; }
+  .mag-chart-box h3 { font-family: var(--serif); font-size: 18px; margin-bottom: 4px; }
+  .mag-chart-box p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .echart-canvas { width: 100%; height: 370px; }
+  .echart-canvas.tall { height: 340px; }
 
-  /* ===== 页脚 ===== */
-  footer { margin-top: 60px; border-top: 2.5px solid var(--ink); padding: 24px 0 60px; }
-  footer p { color: var(--muted); font-size: 13px; margin-bottom: 8px; line-height: 1.6; }
-  footer a { color: var(--seal); text-decoration: none; border-bottom: 1px solid transparent; }
-  footer a:hover { border-bottom-color: var(--seal); }
-
-  @media (max-width: 860px) {
-    .cm-grid { grid-template-columns: 1fr; gap: 24px; }
-    .deck { grid-template-columns: repeat(2, 1fr); }
-    .sec { padding: 40px 0 14px; }
-    .sec-sub { margin-left: 0; width: 100%; }
-    .hero { padding: 24px 22px; }
-    .masthead { padding-top: 36px; }
+  /* GitHub 过滤与列表 */
+  .gh-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .lang-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lang-pill {
+    border: 1px solid var(--rule-light); background: var(--card); color: var(--ink);
+    padding: 5px 12px; min-height: 38px; font-size: 13px; font-family: var(--sans); font-weight: 600; cursor: pointer;
   }
-  @media (max-width: 480px) {
-    .deck { grid-template-columns: 1fr; }
-    .hero-text { font-size: 21px; }
+  .lang-pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .gh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .gh-entry {
+    background: var(--card); border: 1px solid var(--rule-light);
+    padding: 15px 18px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .gh-entry:hover { border-color: var(--rule); }
+  .gh-entry-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .gh-entry-name { font-family: var(--sans); font-weight: 700; font-size: 15px; }
+  .gh-entry-star { font-family: var(--sans); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; color: var(--xhs); white-space: nowrap; }
+  .gh-entry-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .gh-entry-foot { font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+
+  footer {
+    padding: 26px 0 56px; font-size: 13.5px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  /* 版式微调面板 (Tweaks) */
+  .tweaks-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 90; }
+  .tweaks-trigger {
+    background: var(--ink); color: var(--paper); border: 1.5px solid var(--rule);
+    padding: 9px 15px; min-height: 44px; font-size: 13px; font-weight: 700; cursor: pointer;
+    box-shadow: 3px 3px 0 var(--marker); font-family: var(--sans);
+  }
+  .tweaks-trigger:hover { background: var(--marker); color: var(--marker-text); }
+  .tweaks-panel {
+    width: 276px; background: var(--card); border: 2px solid var(--rule);
+    padding: 16px 18px; box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.16);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .tweaks-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule-light); padding-bottom: 8px; }
+  .tweaks-head strong { font-family: var(--serif); font-size: 15px; }
+  .tweaks-close { background: transparent; border: none; color: var(--ink); font-size: 18px; cursor: pointer; min-width: 32px; min-height: 32px; }
+  .tw-group { display: flex; flex-direction: column; gap: 6px; }
+  .tw-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .tw-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tw-opt {
+    flex: 1; min-height: 34px; padding: 4px 8px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--rule-light); background: var(--paper); color: var(--ink); cursor: pointer;
+    font-family: var(--sans);
+  }
+  .tw-opt[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tw-reset {
+    border: 1px solid var(--rule-light); background: transparent; color: var(--muted);
+    padding: 6px; font-size: 12.5px; cursor: pointer; font-family: var(--sans);
+  }
+  .tw-reset:hover { color: var(--xhs); border-color: var(--xhs); }
+
+  @media (max-width: 980px) {
+    .spread, .tracks, .mag-charts, .gh-grid { grid-template-columns: minmax(0, 1fr); }
+    .heat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mag-chart-box.wide { grid-column: auto; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .m-cell:last-child { grid-column: 1 / -1; min-height: 86px; }
+    .heat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tweaks-wrap { bottom: 12px; right: 12px; }
   }
 </style>
 </head>
 <body>
+<div class="mag-container">
+  <header class="mag-header">
+    <div class="mag-running">
+      <span id="run-issue">COMMENT SECTION DAILY / 数据日期 2026-12-03 星期四</span>
+      <span>每日 09:00 自动出刊 · 5 路数据源归档</span>
+    </div>
+    <div class="mag-title-row">
+      <div class="mag-logo">评论区日报<span>全网田野观察志</span></div>
+      <div class="mag-tools">
+        <nav class="tool-links" aria-label="常用站点">
+          <a href="https://www.bilibili.com" target="_blank" rel="noopener">B站</a>
+          <a href="https://yandex.com" target="_blank" rel="noopener">Yandex</a>
+          <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.doubao.com" target="_blank" rel="noopener">豆包</a>
+          <a href="https://s.weibo.com/top/summary" target="_blank" rel="noopener">微博热榜</a>
+          <a href="https://www.zhihu.com/hot" target="_blank" rel="noopener">知乎热榜</a>
+          <a class="life" href="./how-to-live-better/" target="_blank">高性价比人生指南</a>
+        </nav>
+        <button id="theme-toggle" class="theme-pill" type="button">暗室模式</button>
+      </div>
+    </div>
+  </header>
 
-<div class="top-ledger">
-  <div class="container top-ledger-inner">
-    <div class="ledger-brand">
-      <span class="ledger-pill">每日汇编</span>
-      <span class="ledger-meta">网络高赞评论 · 热门弹幕 · 开源趋势</span>
+  <section class="spread">
+    <!-- SYNC:HERO -->
+    <div class="spread-left" id="hero-spread">
+      <div class="spread-tag"><span class="badge">头版高赞</span> B站热门内容评论区摘编</div>
+      <h1 class="spread-headline">「大扔男一见钟情后立马开屏，又是展示手工，又是畅聊原生家庭，<span class="hl-mark">笑得我</span>」</h1>
+      <p class="editor-note">编者手记：2026-12-03 全网最高赞落在 B站《“我是辛德瑞拉的恶毒继姐，在挽救主线的过程中偶遇了我…》（播放 29.9万），来人啊我要报警 收获 5,567 次共鸣；开源榜由 elementalsouls/Claude-BugHunter（+1,595 ★）领跑。</p>
+      <div class="spread-meta">
+        <span>作者：<strong>来人啊我要报警</strong> / 出自 <a class="cm-link" href="https://www.bilibili.com/video/BV1Ga1ezEEFr" target="_blank" rel="noopener">《“我是辛德瑞拉的恶毒继姐，在挽救主线的过程中偶遇了我的自…》</a></span>
+        <span class="spread-likes">♥ 5,567 赞</span>
+      </div>
     </div>
-    <div class="ledger-controls">
-      <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="切换昼夜模式" title="点击切换昼夜阅读模式">
-        <span class="light-icon" aria-hidden="true">☼</span>
-        <span class="dark-icon" aria-hidden="true">☽</span>
-        <span>昼 / 夜</span>
-      </button>
+    <!-- /SYNC:HERO -->
+
+    <div class="matrix-wrap">
+      <div class="matrix-caption">今日最该记住的 9 个数字 <span id="matrix-date">2026-12-02 实时口径</span></div>
+      <div class="matrix-grid" id="matrix-grid"></div>
     </div>
+  </section>
+
+  <div class="index-bar">
+    <nav class="sec-jumps" aria-label="版块跳转">
+      <a href="#sec-tracks">双城热评</a>
+      <a href="#sec-danmaku">弹幕砖墙</a>
+      <a href="#sec-charts">数据读图</a>
+      <a href="#sec-github">GitHub 星火</a>
+    </nav>
+    <div class="search-wrap">
+      <input id="global-search" class="search-input" type="search" placeholder="全站检索：评论正文 / 作者 / 仓库名…" aria-label="全站检索">
+    </div>
+  </div>
+
+  <section class="mag-sec" id="sec-tracks">
+    <div class="mag-sec-head">
+      <h2>双城记：小红书与 B 站热评策展</h2>
+      <span class="sub" id="tracks-sub">左侧消费与生活日常（「手机」关键词），右侧影视与二次元社区情绪</span>
+    </div>
+    <div class="tracks">
+      <div>
+        <div class="track-head">
+          <span class="track-title xhs">小红书 / 热评精选</span>
+          <span class="track-meta" id="xhs-meta">2,156 条入池 / 入选 22 条（≥50 赞）</span>
+        </div>
+        <div class="xhs-subtabs" role="group" aria-label="小红书榜单切换">
+          <button type="button" class="subtab-btn" id="tab-xhs-classic" aria-pressed="true">经典高赞 (22)</button>
+          <button type="button" class="subtab-btn" id="tab-xhs-today" aria-pressed="false">今日最新 (0)</button>
+        </div>
+        <div id="xhs-featured"></div>
+        <ol class="rank-list" id="xhs-list"></ol>
+        <div class="track-actions">
+          <button class="mag-btn" id="xhs-more" type="button">展开全部小红书热评</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="track-head">
+          <span class="track-title bili">B站 / 高赞评论</span>
+          <span class="track-meta" id="bili-meta">50 个热门视频 / 入选 50 条（≥30 赞）</span>
+        </div>
+        <div id="bili-featured"></div>
+        <ol class="rank-list" id="bili-list"></ol>
+        <div class="track-actions">
+          <button class="mag-btn" id="bili-more" type="button">展开全部 B 站热评</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mag-sec" id="sec-danmaku">
+    <div class="mag-sec-head">
+      <h2>热门视频弹幕热力砖墙</h2>
+      <span class="sub" id="dm-sub">按出现频次分四档着色 / 点击任意砖块查看去噪后聚合详情</span>
+    </div>
+    <div class="heat-grid" id="heat-grid"></div>
+    <div class="heat-legend">
+      <div class="dm-inspect" id="dm-inspect">点击上方任意弹幕砖块，查看跨视频聚合详情。</div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span>色阶：深墨 ≥500 次 / 琥珀 ≥150 次 / 浅黄 ≥60 次 / 纸白 &lt;60 次</span>
+        <button class="mag-btn" id="dm-more" type="button" style="min-height:36px;padding:4px 12px">展开全部 50 条弹幕</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mag-sec" id="sec-charts">
+    <div class="mag-sec-head">
+      <h2>今日数据读图</h2>
+      <span class="sub">全站高赞差距对照、弹幕面积分布与 GitHub 星火象限</span>
+    </div>
+    <div class="mag-charts">
+      <div class="mag-chart-box">
+        <h3>全站高赞 TOP 10 落差</h3>
+        <p>点按柱条直达对应笔记或视频原链接</p>
+        <div class="echart-canvas" id="chart-top-comments"></div>
+      </div>
+      <div class="mag-chart-box">
+        <h3>热门弹幕面积占比（TOP 12 矩形树图）</h3>
+        <p>格子面积正比于热门视频中的实际出现次数</p>
+        <div class="echart-canvas" id="chart-danmaku"></div>
+      </div>
+      <div class="mag-chart-box wide">
+        <h3>GitHub 开源热度象限（总星数 × 今日新增 Star）</h3>
+        <p>横轴为历史总星数（对数），纵轴为今日新增 Star，气泡大小对应 Fork 数；点击气泡直达仓库</p>
+        <div class="echart-canvas tall" id="chart-github"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mag-sec" id="sec-github" style="border-bottom: none;">
+    <div class="mag-sec-head">
+      <h2>GitHub Trending 开源星火目录</h2>
+      <span class="sub" id="gh-sub">上榜项目按今日新增 Star 排序 / 星数经 gh API 交叉验证</span>
+    </div>
+    <div class="gh-controls">
+      <div class="lang-pills" id="lang-pills"></div>
+      <button class="mag-btn" id="gh-sort-btn" type="button" style="min-height:38px;padding:5px 14px">当前排序：今日新增 Star</button>
+    </div>
+    <div class="gh-grid" id="gh-grid"></div>
+  </section>
+
+  <footer>
+    <span id="footer-note">评论区日报 / 数据日期 2026-12-03 星期四 / 采集底座 MediaCrawler + 公开接口，仅供学习研究</span>
+    <span><a href="https://github.com/x6832281/20260316_test" target="_blank" rel="noopener">github.com/x6832281/20260316_test</a></span>
+  </footer>
+</div>
+
+<div class="tweaks-wrap" id="tweaks-wrap">
+  <button class="tweaks-trigger" id="tweaks-open" type="button">版式微调</button>
+  <div class="tweaks-panel" id="tweaks-panel" hidden>
+    <div class="tweaks-head">
+      <strong>版式微调</strong>
+      <button class="tweaks-close" id="tweaks-close" type="button" aria-label="关闭微调面板">×</button>
+    </div>
+    <div class="tw-group">
+      <span class="tw-label">纸张色温</span>
+      <div class="tw-opts">
+        <button class="tw-opt" data-tw-theme="light" type="button">银石纸</button>
+        <button class="tw-opt" data-tw-theme="warm" type="button">暖宣纸</button>
+        <button class="tw-opt" data-tw-theme="dark" type="button">暗室</button>
+      </div>
+    </div>
+    <div class="tw-group">
+      <span class="tw-label">正文字号</span>
+      <div class="tw-opts">
+        <button class="tw-opt" data-tw-size="15" type="button">标准 15</button>
+        <button class="tw-opt" data-tw-size="16.5" type="button">舒适 16.5</button>
+        <button class="tw-opt" data-tw-size="18" type="button">大字 18</button>
+      </div>
+    </div>
+    <div class="tw-group">
+      <span class="tw-label">热评默认展开</span>
+      <div class="tw-opts">
+        <button class="tw-opt" data-tw-density="5" type="button">精选 5 条</button>
+        <button class="tw-opt" data-tw-density="12" type="button">展开 12 条</button>
+        <button class="tw-opt" data-tw-density="all" type="button">全部</button>
+      </div>
+    </div>
+    <button class="tw-reset" id="tweaks-reset" type="button">恢复默认版式</button>
   </div>
 </div>
 
-<header class="masthead">
-  <div class="container">
-    <h1 class="paper-title">评论区日报<span class="seal" aria-hidden="true">热评</span></h1>
-    <p class="paper-en">COMMENT SECTION DAILY · EDITORIAL DIGEST</p>
-    <div class="dateline">
-      <span class="dl-item">2026年9月5日 星期六</span><span class="dl-sep">/</span>
-      <span class="dl-item">数据日期 2026-12-02</span><span class="dl-sep">/</span>
-      <span class="dl-item">每日 09:00 自动刊发</span>
-    </div>
-    <nav class="qlinks" aria-label="常用站点">
-      <a class="bili" href="https://www.bilibili.com" target="_blank" rel="noopener"><span class="lk-dot"></span>B站</a>
-      <a class="yandex" href="https://yandex.com" target="_blank" rel="noopener"><span class="lk-dot"></span>Yandex</a>
-      <a class="github" href="https://github.com" target="_blank" rel="noopener"><span class="lk-dot"></span>GitHub</a>
-      <a class="doubao" href="https://www.doubao.com" target="_blank" rel="noopener"><span class="lk-dot"></span>豆包</a>
-      <a class="weibo" href="https://s.weibo.com/top/summary" target="_blank" rel="noopener"><span class="lk-dot"></span>微博热榜</a>
-      <a class="zhihu" href="https://www.zhihu.com/hot" target="_blank" rel="noopener"><span class="lk-dot"></span>知乎热榜</a>
-      <a class="life" href="./how-to-live-better/" target="_blank"><span class="lk-dot"></span>高性价比人生指南</a>
-    </nav>
-  </div>
-  <div class="wenwu" aria-hidden="true"></div>
-</header>
-
-<main>
-  <section class="frontpage">
-    <div class="container">
-      <!-- SYNC:HERO -->
-      <figure class="hero">
-        <div class="hero-kicker">今日最高赞评论<span class="ptag bili">B站</span></div>
-        <blockquote class="hero-text"><span class="q">「</span>太感动了[大哭]明天上街，戴头盔的也罚二十<span class="q">」</span></blockquote>
-        <figcaption class="hero-by">
-          <span class="heart big">♥ 7,769</span><span class="by-sep">·</span>
-          <span>若you人兮</span><span class="by-sep">·</span>
-          <span><a class="cm-link" href="https://www.bilibili.com/video/BV1Ps19zREjd" target="_blank" rel="noopener">出自《都是因为漫画，才让我遇见你啊》</a> · 播放 87.3万</span>
-        </figcaption>
-      </figure>
-      <!-- /SYNC:HERO -->
-
-      <!-- SYNC:STATS -->
-      <div class="deck">
-        <div class="ds"><span class="ds-n xhs">2,156</span><span class="ds-l">条小红书评论（两轮采集）</span></div>
-        <div class="ds"><span class="ds-n bili">62,956</span><span class="ds-l">条B站弹幕（50 个视频聚合）</span></div>
-        <div class="ds"><span class="ds-n gh">16</span><span class="ds-l">个GitHub热门项目</span></div>
-        <div class="ds"><span class="ds-n ink">72</span><span class="ds-l">条高赞评论入选（小红书 22 + B站 50）</span></div>
-      </div>
-      <!-- /SYNC:STATS -->
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-no">贰</span>
-        <h2>小红书热评</h2>
-        <span class="sec-sub">「手机」关键词 · 热度与时间两种排序</span>
-      </div>
-      <p class="sec-desc">以下为 2026-12-02 实际采集结果的头部内容，完整榜单见 <strong>data/</strong> 目录下的当日日报。</p>
-      <div class="cm-grid">
-        <!-- SYNC:CARD1 -->
-        <div class="col">
-          <div class="col-head">
-            <span class="ptag xhs">小红书 · 经典高赞</span>
-            <span class="col-meta">2,156 条评论，入选 22 条（≥50 赞）</span>
-          </div>
-          <article class="cm">
-            <div class="cm-stats"><span class="heart">♥ 3,703</span><span class="cm-user">卡***拉</span></div>
-            <p class="cm-text">主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app</p>
-            <p class="cm-src"><a class="cm-link" href="https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&amp;xsec_source=pc_search" target="_blank" rel="noopener">出自《终于理解为啥越来越多人使用两台手机了》</a> · 笔记点赞 8259</p>
-          </article>
-          <article class="cm">
-            <div class="cm-stats"><span class="heart">♥ 959</span><span class="cm-user">林*</span></div>
-            <p class="cm-text">好久没有这么从头到尾看一个完整的视频了，真的能感受到处处都有用心在做</p>
-            <p class="cm-src"><a class="cm-link" href="https://www.xiaohongshu.com/explore/6aaa8bd8000000002b011713?xsec_token=ABs8hP3a6CwLG6aBqn3k9kWwzcc13-_mj5cyuDXBgUUYk=&amp;xsec_source=pc_search" target="_blank" rel="noopener">出自《一镜到底。iPhone 18 Pro首发体验》</a> · 笔记点赞 3.8万</p>
-          </article>
-          <article class="cm">
-            <div class="cm-stats"><span class="heart">♥ 683</span><span class="cm-user">D***s</span></div>
-            <p class="cm-text">双持永远是安卓折叠+苹果才是最完美，微信平板模式太重要。</p>
-            <p class="cm-src"><a class="cm-link" href="https://www.xiaohongshu.com/explore/6ad9a2ad000000002c0222ac?xsec_token=ABOUlenQtzRyC-rLSM6Mpzd5oC3nDspYNbVDqmJEtTvL4=&amp;xsec_source=pc_search" target="_blank" rel="noopener">出自《2026年最爽双持手机》</a> · 笔记点赞 8018</p>
-          </article>
-        </div>
-        <!-- /SYNC:CARD1 -->
-
-        <!-- SYNC:CARD2 -->
-        <div class="col">
-          <div class="col-head">
-            <span class="ptag xhs">小红书 · 今日最新</span>
-            <span class="col-meta">时间排序新笔记，入选 10 条（≥20 赞）· 仅近 24 小时发布</span>
-          </div>
-          <article class="cm">
-            <div class="cm-stats"><span class="heart">♥ 1,352</span><span class="cm-user">苦***事</span></div>
-            <p class="cm-text">大半夜脑子乱乱的写也乱乱的，反正就是万人嫌右位假装失忆试探所有人发现没人在意他于是乎决定去亖……</p>
-            <p class="cm-src"><a href="https://www.xiaohongshu.com/explore/6a9afa38000000002b00221d?xsec_token=ABWbLj4SC99ktl33dmJNWVn9fU3s81nh8eovsYrjg-vcA=&xsec_source=pc_search" target="_blank" rel="noopener">出自《身不由己的万人嫌决定去亖1️⃣》</a> · 今日 01:12</p>
-          </article>
-          <article class="cm">
-            <div class="cm-stats"><span class="heart">♥ 675</span><span class="cm-user">暮*</span></div>
-            <p class="cm-text">[抽泣R]小苦瓜，和句号两个小苦瓜，让他俩私奔吧</p>
-            <p class="cm-src"><a href="https://www.xiaohongshu.com/explore/6a9afa38000000002b00221d?xsec_token=ABWbLj4SC99ktl33dmJNWVn9fU3s81nh8eovsYrjg-vcA=&xsec_source=pc_search" target="_blank" rel="noopener">出自《身不由己的万人嫌决定去亖1️⃣》</a> · 今日 01:23</p>
-          </article>
-          <article class="cm">
-            <div class="cm-stats"><span class="heart">♥ 236</span><span class="cm-user">提***叽</span></div>
-            <p class="cm-text">我tm在xhs住下了</p>
-            <p class="cm-src"><a href="https://www.xiaohongshu.com/explore/6a9ba965000000002803821a?xsec_token=ABJh0GNjXjFMa6bb6szpePpE9eC19iUvxJEBG2rVc65Cg=&xsec_source=pc_search" target="_blank" rel="noopener">出自《手机要冒烟了》</a> · 今日 13:42</p>
-          </article>
-        </div>
-        <!-- /SYNC:CARD2 -->
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-no">叁</span>
-        <h2>B站热评</h2>
-        <span class="sec-sub">20 个热门/排行榜视频 · 高赞评论与弹幕聚合</span>
-      </div>
-      <div class="dm-strip" aria-hidden="true">
-        <div class="dm-track">
-          <span class="hot-top1">失踪人口回归<b class="dm-badge seal">TOP 1</b></span>
-          <span class="hot-top2">生日快乐<b class="dm-badge bili">TOP 2</b></span>
-          <span class="hot-top3">虞书欣<b class="dm-badge bili">TOP 3</b></span>
-          <span>r.i.p</span><span>锁暝不歪，玩到关服</span><span>前方高能</span>
-          <span>火钳刘明</span><span>爷青回</span><span>见证历史</span><span>kksk</span>
-          <span>优雅，实在是太优雅了</span><span>太真实了</span><span>泪目</span>
-          <span class="hot-top1">失踪人口回归<b class="dm-badge seal">TOP 1</b></span>
-          <span class="hot-top2">生日快乐<b class="dm-badge bili">TOP 2</b></span>
-          <span class="hot-top3">虞书欣<b class="dm-badge bili">TOP 3</b></span>
-          <span>r.i.p</span><span>锁暝不歪，玩到关服</span><span>前方高能</span>
-          <span>火钳刘明</span><span>爷青回</span><span>见证历史</span><span>kksk</span>
-          <span>优雅，实在是太优雅了</span><span>太真实了</span><span>泪目</span>
-        </div>
-      </div>
-      <div class="cm-grid">
-        <!-- SYNC:CARD3 -->
-        <div class="col">
-          <div class="col-head">
-            <span class="ptag bili">B站 · 高赞评论</span>
-            <span class="col-meta">50 个热门/排行榜视频，入选 50 条（≥30 赞）· 标题可点击直达视频</span>
-          </div>
-          <article class="cm">
-            <div class="cm-stats"><span class="heart">♥ 7,769</span><span class="cm-user">若you人兮</span></div>
-            <p class="cm-text">太感动了[大哭]明天上街，戴头盔的也罚二十</p>
-            <p class="cm-src"><a class="cm-link" href="https://www.bilibili.com/video/BV1Ps19zREjd" target="_blank" rel="noopener">出自《都是因为漫画，才让我遇见你啊》</a> · 播放 87.3万</p>
-          </article>
-          <article class="cm">
-            <div class="cm-stats"><span class="heart">♥ 6,031</span><span class="cm-user">欣凯利</span></div>
-            <p class="cm-text">这个图已经实现2/3了，什么时候实现全部？[星星眼]</p>
-            <p class="cm-src"><a class="cm-link" href="https://www.bilibili.com/video/BV1oa1SzYESK" target="_blank" rel="noopener">出自《《绝区零》知更鸟角色展示 | 幕间飞行》</a> · 播放 310.9万</p>
-          </article>
-          <article class="cm">
-            <div class="cm-stats"><span class="heart">♥ 5,303</span><span class="cm-user">董朝旭</span></div>
-            <p class="cm-text">希望有力气和手段</p>
-            <p class="cm-src"><a class="cm-link" href="https://www.bilibili.com/video/BV1oa1SzYESK" target="_blank" rel="noopener">出自《《绝区零》知更鸟角色展示 | 幕间飞行》</a> · 播放 310.9万</p>
-          </article>
-        </div>
-        <!-- /SYNC:CARD3 -->
-
-        <!-- SYNC:CARD4 -->
-        <div class="col">
-          <div class="col-head">
-            <span class="ptag bili">B站 · 热门弹幕</span>
-            <span class="col-meta">62,956 条弹幕聚合 · 三层噪声过滤（时间梗/灌水/纯语气）</span>
-          </div>
-          <article class="cm">
-            <div class="cm-stats"><span class="dm-count">1053 次</span><span class="cm-user">全场刷屏</span></div>
-            <p class="cm-text">节哀</p>
-            <p class="cm-src">跨 50 个视频聚合 · 去噪后频次第 1 名</p>
-          </article>
-          <article class="cm">
-            <div class="cm-stats"><span class="dm-count">981 次</span><span class="cm-user">全场刷屏</span></div>
-            <p class="cm-text">这下听懂了</p>
-            <p class="cm-src">跨 50 个视频聚合 · 去噪后频次第 2 名</p>
-          </article>
-          <article class="cm">
-            <div class="cm-stats"><span class="dm-count">525 次</span><span class="cm-user">全场刷屏</span></div>
-            <p class="cm-text">变得更强</p>
-            <p class="cm-src">跨 50 个视频聚合 · 去噪后频次第 3 名</p>
-          </article>
-        </div>
-        <!-- /SYNC:CARD4 -->
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-no">肆</span>
-        <h2>开源行情</h2>
-        <span class="sec-sub">GitHub Trending · 每日星火榜单</span>
-      </div>
-      <!-- SYNC:GHTABLE -->
-      <div class="gh-head">
-        <span class="ptag gh">GitHub · 今日热门</span>
-        <span class="col-meta">Trending 全站榜 · 16 个项目 · 按今日新增 Star 排序 · 星数经 gh API 交叉验证</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th style="width:36px">#</th><th>项目</th><th style="width:90px">语言</th><th style="width:110px">今日 Star</th><th style="width:90px">总星数</th><th>简介</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>1</td><td class="gh-repo"><a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a></td><td>Python</td><td class="gh-stars"><span class="today">+1,587</span></td><td class="gh-stars"><span class="total">31,782</span></td><td class="gh-desc">A Claude Code skill bundle for bug hunting and external red-team work - 85 skill…</td></tr>
-            <tr><td>2</td><td class="gh-repo"><a href="https://github.com/obra/superpowers">obra/superpowers</a></td><td>Shell</td><td class="gh-stars"><span class="today">+1,022</span></td><td class="gh-stars"><span class="total">330,599</span></td><td class="gh-desc">An agentic skills framework &amp;amp; software development methodology that works.</td></tr>
-            <tr><td>3</td><td class="gh-repo"><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a></td><td>Python</td><td class="gh-stars"><span class="today">+618</span></td><td class="gh-stars"><span class="total">69,443</span></td><td class="gh-desc">"CLI-Anything: Making ALL Software Agent-Native" -- CLI-Hub: https://clianything…</td></tr>
-            <tr><td>4</td><td class="gh-repo"><a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a></td><td>Python</td><td class="gh-stars"><span class="today">+699</span></td><td class="gh-stars"><span class="total">74,300</span></td><td class="gh-desc">🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.</td></tr>
-            <tr><td>5</td><td class="gh-repo"><a href="https://github.com/cursor/plugins">cursor/plugins</a></td><td>TypeScript</td><td class="gh-stars"><span class="today">+228</span></td><td class="gh-stars"><span class="total">20,857</span></td><td class="gh-desc">Cursor plugin specification and official plugins</td></tr>
-            <tr><td>6</td><td class="gh-repo"><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a></td><td>TypeScript</td><td class="gh-stars"><span class="today">+814</span></td><td class="gh-stars"><span class="total">214,568</span></td><td class="gh-desc">Firecrawl is the knowledge infrastructure to make your agents smarter. It connec…</td></tr>
-            <tr><td>7</td><td class="gh-repo"><a href="https://github.com/nginx/nginx">nginx/nginx</a></td><td>C</td><td class="gh-stars"><span class="today">+145</span></td><td class="gh-stars"><span class="total">34,153</span></td><td class="gh-desc">The official NGINX Open Source repository.</td></tr>
-            <tr><td>8</td><td class="gh-repo"><a href="https://github.com/openvinotoolkit/openvino">openvinotoolkit/openvino</a></td><td>C++</td><td class="gh-stars"><span class="today">+164</span></td><td class="gh-stars"><span class="total">13,475</span></td><td class="gh-desc">OpenVINO™ is an open source toolkit for optimizing and deploying AI inference</td></tr>
-            <tr><td>9</td><td class="gh-repo"><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a></td><td>HTML</td><td class="gh-stars"><span class="today">+897</span></td><td class="gh-stars"><span class="total">77,174</span></td><td class="gh-desc">38 种编辑级图表模板，自包含 HTML + SVG，无需 Mermaid</td></tr>
-            <tr><td>10</td><td class="gh-repo"><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td><td>Python</td><td class="gh-stars"><span class="today">+757</span></td><td class="gh-stars"><span class="total">78,958</span></td><td class="gh-desc">AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymark…</td></tr>
-            <tr><td>11</td><td class="gh-repo"><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></td><td>TypeScript</td><td class="gh-stars"><span class="today">+465</span></td><td class="gh-stars"><span class="total">15,285</span></td><td class="gh-desc">A library of Agent Skills designed to work with the Stitch MCP server. Each skil…</td></tr>
-            <tr><td>12</td><td class="gh-repo"><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a></td><td>Shell</td><td class="gh-stars"><span class="today">+571</span></td><td class="gh-stars"><span class="total">10,206</span></td><td class="gh-desc">Avoid common App Store and Google Play rejections. Open playbook and pre-submiss…</td></tr>
-            <tr><td>13</td><td class="gh-repo"><a href="https://github.com/Tracer-Cloud/opensre">Tracer-Cloud/opensre</a></td><td>Python</td><td class="gh-stars"><span class="today">+314</span></td><td class="gh-stars"><span class="total">17,335</span></td><td class="gh-desc">The open-source agent for CI/CD reliability.</td></tr>
-            <tr><td>14</td><td class="gh-repo"><a href="https://github.com/toeverything/AFFiNE">toeverything/AFFiNE</a></td><td>TypeScript</td><td class="gh-stars"><span class="today">+485</span></td><td class="gh-stars"><span class="total">81,315</span></td><td class="gh-desc">There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-ge…</td></tr>
-            <tr><td>15</td><td class="gh-repo"><a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">XiaoYouChR/Ghost-Downloader-3</a></td><td>Python</td><td class="gh-stars"><span class="today">+821</span></td><td class="gh-stars"><span class="total">22,733</span></td><td class="gh-desc">The only downloader you need. 下载器的集大成者。</td></tr>
-            <tr><td>16</td><td class="gh-repo"><a href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka/autoclip</a></td><td>Python</td><td class="gh-stars"><span class="today">+799</span></td><td class="gh-stars"><span class="total">20,218</span></td><td class="gh-desc">AutoClip｜The open-source OpusClip alternative — local-first AI clipping &amp;amp; MC…</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <!-- /SYNC:GHTABLE -->
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-no">伍</span>
-        <h2>数据图表</h2>
-        <span class="sec-sub">点赞数为采集时刻接口原值 · 弹幕频次为去噪聚合计数</span>
-      </div>
-
-      <figure class="chart-figure">
-        <div class="chart-head">
-          <span class="chart-title">今日全站最高赞评论 TOP 10</span>
-          <span class="chart-note">朱砂为小红书，石青为 B站 · 单位：赞 · 点击柱条直达原链接</span>
-        </div>
-        <div id="chart-top-comments" style="width:100%;min-height:460px"></div>
-      </figure>
-
-      <figure class="chart-figure">
-        <div class="chart-head">
-          <span class="chart-title">B站热门弹幕频次 TOP 12</span>
-          <span class="chart-note">跨 50 个热门视频聚合 · 单位：出现次数</span>
-        </div>
-        <div id="chart-danmaku" style="width:100%;min-height:480px"></div>
-      </figure>
-
-      <figure class="chart-figure">
-        <div class="chart-head">
-          <span class="chart-title">GitHub Trending 今日新增星数 TOP 10</span>
-          <span class="chart-note">2026-12-02 全站榜 · 单位：今日新增 Star</span>
-        </div>
-        <div id="chart-github" style="width:100%;min-height:460px"></div>
-      </figure>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <p>数据日期：2026-09-05 · 仅供学习研究，请遵守各平台服务条款，勿用于商业用途。</p>
-    <p>仓库：<a href="https://github.com/x6832281/20260316_test" target="_blank" rel="noopener">github.com/x6832281/20260316_test</a> · 采集底座基于开源项目 MediaCrawler · 本页由流水线每日自动排印</p>
-  </div>
-</footer>
-
+<!-- SYNC:DATA -->
+<script id="daily-data">
+window.__DAILY_DATA__ = {"date": "2026-12-03", "weekday": "星期四", "xhs_total": 2156, "xhs_selected": 22, "xhs_min_likes": 50, "xhs": [{"rank": 1, "likes": 3703, "user": "卡***拉", "time": "2025-09-07 09:17", "content": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "note": "终于理解为啥越来越多人使用两台手机了", "note_likes": "8259", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"}, {"rank": 2, "likes": 959, "user": "林*", "time": "2026-09-16 23:32", "content": "好久没有这么从头到尾看一个完整的视频了，真的能感受到处处都有用心在做", "note": "一镜到底。iPhone 18 Pro首发体验", "note_likes": "3.8万", "url": "https://www.xiaohongshu.com/explore/6aaa8bd8000000002b011713?xsec_token=ABs8hP3a6CwLG6aBqn3k9kWwzcc13-_mj5cyuDXBgUUYk=&xsec_source=pc_search"}, {"rank": 3, "likes": 683, "user": "D***s", "time": "2026-10-23 04:22", "content": "双持永远是安卓折叠+苹果才是最完美，微信平板模式太重要。", "note": "2026年最爽双持手机", "note_likes": "8018", "url": "https://www.xiaohongshu.com/explore/6ad9a2ad000000002c0222ac?xsec_token=ABOUlenQtzRyC-rLSM6Mpzd5oC3nDspYNbVDqmJEtTvL4=&xsec_source=pc_search"}, {"rank": 4, "likes": 672, "user": "L***c", "time": "2026-06-21 23:43", "content": "个人觉得X这代 不是最清晰的 但氛围感好", "note": "iPhone·收藏每一代", "note_likes": "7818", "url": "https://www.xiaohongshu.com/explore/6a379ac9000000001102c036?xsec_token=ABBcpI0sM7M0Pz3Rx8PQv3N32PwaXXETvk4FyBckRNNyk=&xsec_source=pc_search"}, {"rank": 5, "likes": 632, "user": "唔***我", "time": "2025-09-07 14:16", "content": "这是主备用颠倒的用法...", "note": "终于理解为啥越来越多人使用两台手机了", "note_likes": "8259", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"}, {"rank": 6, "likes": 350, "user": "Y***r", "time": "2025-10-28 02:38", "content": "有一个问题，5月卖了，9月才发布新手机，在这期间没手机用什么呀？", "note": "手机一年一换竟然更省钱", "note_likes": "7760", "url": "https://www.xiaohongshu.com/explore/68ff43bf0000000004003b37?xsec_token=ABx5wWxupsbhNDPETZNuMPuiLnpwMYFgaHohBGivIJmss=&xsec_source=pc_search"}, {"rank": 7, "likes": 319, "user": "珊***逸", "time": "2026-09-25 07:01", "content": "可以说是目前看过的最好的iPhone18Pro的评测视频了，看得出来博主及其团队制作的用心程度，比那种千篇一律干讲参数、干聊对比的评测有趣多了", "note": "一镜到底。iPhone 18 Pro首发体验", "note_likes": "3.8万", "url": "https://www.xiaohongshu.com/explore/6aaa8bd8000000002b011713?xsec_token=ABs8hP3a6CwLG6aBqn3k9kWwzcc13-_mj5cyuDXBgUUYk=&xsec_source=pc_search"}, {"rank": 8, "likes": 311, "user": "V***6", "time": "2025-10-28 02:58", "content": "有沒有一種可能是 9 月發佈新手機 但是不換  等到明年的 5 五月份手上的賣了買新的  應該剛發布肯定貴  但是明年 5 月份最便宜  [doge]", "note": "手机一年一换竟然更省钱", "note_likes": "7760", "url": "https://www.xiaohongshu.com/explore/68ff43bf0000000004003b37?xsec_token=ABx5wWxupsbhNDPETZNuMPuiLnpwMYFgaHohBGivIJmss=&xsec_source=pc_search"}, {"rank": 9, "likes": 262, "user": "m***o", "time": "2025-10-28 21:14", "content": "永远用旧一代", "note": "手机一年一换竟然更省钱", "note_likes": "7760", "url": "https://www.xiaohongshu.com/explore/68ff43bf0000000004003b37?xsec_token=ABx5wWxupsbhNDPETZNuMPuiLnpwMYFgaHohBGivIJmss=&xsec_source=pc_search"}, {"rank": 10, "likes": 229, "user": "百***乐", "time": "2026-09-16 22:19", "content": "听到信号这个点，在犹豫要不要退货了", "note": "一镜到底。iPhone 18 Pro首发体验", "note_likes": "3.8万", "url": "https://www.xiaohongshu.com/explore/6aaa8bd8000000002b011713?xsec_token=ABs8hP3a6CwLG6aBqn3k9kWwzcc13-_mj5cyuDXBgUUYk=&xsec_source=pc_search"}, {"rank": 11, "likes": 169, "user": "E***🏰", "time": "2025-09-09 07:15", "content": "下班了就静音，哥哥，估计你是世界有名的私企，否则下班就失联只会发生在电视剧里", "note": "终于理解为啥越来越多人使用两台手机了", "note_likes": "8259", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"}, {"rank": 12, "likes": 99, "user": "浪***至", "time": "2025-09-07 12:33", "content": "本末倒置了[坏笑R]生活娱乐才是主力，工作只配备用🐔", "note": "终于理解为啥越来越多人使用两台手机了", "note_likes": "8259", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"}, {"rank": 13, "likes": 97, "user": "用***销", "time": "2026-06-21 17:42", "content": "这些手机加起来可以买一套房子，[doge]", "note": "iPhone·收藏每一代", "note_likes": "7818", "url": "https://www.xiaohongshu.com/explore/6a379ac9000000001102c036?xsec_token=ABBcpI0sM7M0Pz3Rx8PQv3N32PwaXXETvk4FyBckRNNyk=&xsec_source=pc_search"}, {"rank": 14, "likes": 88, "user": "沈***城", "time": "2026-10-23 19:58", "content": "[派对R][派对R][派对R][派对R][派对R][派对R][派对R]不要在这层盖楼", "note": "15周年宠粉🎁 iPhone Duo‼️", "note_likes": "9099", "url": "https://www.xiaohongshu.com/explore/6adb41f6000000002a03a4f6?xsec_token=ABd8qcaqp_eHlZGpvNcrTNFuvxazyOyYmbMmmYN8ehquo=&xsec_source=pc_search"}, {"rank": 15, "likes": 79, "user": "岁***觉", "time": "2026-09-16 23:03", "content": "但是看到散热跟电池又犹豫了", "note": "一镜到底。iPhone 18 Pro首发体验", "note_likes": "3.8万", "url": "https://www.xiaohongshu.com/explore/6aaa8bd8000000002b011713?xsec_token=ABs8hP3a6CwLG6aBqn3k9kWwzcc13-_mj5cyuDXBgUUYk=&xsec_source=pc_search"}, {"rank": 16, "likes": 76, "user": "阳***春", "time": "2026-10-23 06:25", "content": "点了，我就是三星大折叠加苹果16P[派对R]", "note": "2026年最爽双持手机", "note_likes": "8018", "url": "https://www.xiaohongshu.com/explore/6ad9a2ad000000002c0222ac?xsec_token=ABOUlenQtzRyC-rLSM6Mpzd5oC3nDspYNbVDqmJEtTvL4=&xsec_source=pc_search"}, {"rank": 17, "likes": 71, "user": "西***o", "time": "2026-06-21 23:40", "content": "拍照最好看的是哪个型号呀", "note": "iPhone·收藏每一代", "note_likes": "7818", "url": "https://www.xiaohongshu.com/explore/6a379ac9000000001102c036?xsec_token=ABBcpI0sM7M0Pz3Rx8PQv3N32PwaXXETvk4FyBckRNNyk=&xsec_source=pc_search"}, {"rank": 18, "likes": 57, "user": "9***i", "time": "2026-09-16 21:27", "content": "你要看更小灵动岛的原因，是因为他的点光摄像头做成了屏下且不影响你实际体验。说明再过一段时间的迭代或者就是20周年的iphone就可以做到几乎不影响使用的屏下前置摄像头了。", "note": "一镜到底。iPhone 18 Pro首发体验", "note_likes": "3.8万", "url": "https://www.xiaohongshu.com/explore/6aaa8bd8000000002b011713?xsec_token=ABs8hP3a6CwLG6aBqn3k9kWwzcc13-_mj5cyuDXBgUUYk=&xsec_source=pc_search"}, {"rank": 19, "likes": 56, "user": "M***🙊", "time": "2026-09-16 23:25", "content": "我怎么感觉这次iPhone18Pro好无聊，并没有什么突破升级", "note": "一镜到底。iPhone 18 Pro首发体验", "note_likes": "3.8万", "url": "https://www.xiaohongshu.com/explore/6aaa8bd8000000002b011713?xsec_token=ABs8hP3a6CwLG6aBqn3k9kWwzcc13-_mj5cyuDXBgUUYk=&xsec_source=pc_search"}, {"rank": 20, "likes": 53, "user": "很***痕", "time": "2026-10-23 07:49", "content": "平板模式就像用平板登录微信，登同一个号且不会掉线。", "note": "2026年最爽双持手机", "note_likes": "8018", "url": "https://www.xiaohongshu.com/explore/6ad9a2ad000000002c0222ac?xsec_token=ABOUlenQtzRyC-rLSM6Mpzd5oC3nDspYNbVDqmJEtTvL4=&xsec_source=pc_search"}, {"rank": 21, "likes": 51, "user": "剑***云", "time": "2026-09-16 21:24", "content": "最大亮点:支持Apple AI[派对R]", "note": "一镜到底。iPhone 18 Pro首发体验", "note_likes": "3.8万", "url": "https://www.xiaohongshu.com/explore/6aaa8bd8000000002b011713?xsec_token=ABs8hP3a6CwLG6aBqn3k9kWwzcc13-_mj5cyuDXBgUUYk=&xsec_source=pc_search"}, {"rank": 22, "likes": 50, "user": "隔***钏", "time": "2025-11-05 17:52", "content": "每年都用旧机，当然便宜", "note": "手机一年一换竟然更省钱", "note_likes": "7760", "url": "https://www.xiaohongshu.com/explore/68ff43bf0000000004003b37?xsec_token=ABx5wWxupsbhNDPETZNuMPuiLnpwMYFgaHohBGivIJmss=&xsec_source=pc_search"}], "xhs_today_selected": 0, "xhs_today_min_likes": 10, "xhs_today": [], "bili_videos": 40, "bili_selected": 50, "bili_min_likes": 30, "bili": [{"rank": 1, "likes": 5567, "user": "来人啊我要报警", "time": "2026-12-01 21:45", "content": "大扔男一见钟情后立马开屏，又是展示手工，又是畅聊原生家庭，笑得我", "video": "“我是辛德瑞拉的恶毒继姐，在挽救主线的过程中偶遇了我的自卑大扔crush！！！”", "view": 298893, "url": "https://www.bilibili.com/video/BV1Ga1ezEEFr"}, {"rank": 2, "likes": 3385, "user": "Dreffy-", "time": "2026-12-01 01:14", "content": "这才是养眼的设计啊，而不是把裙子倒过来穿。", "video": "XiPalette秀场🎨艺术大师𝑑𝑒春日调色盘", "view": 828190, "url": "https://www.bilibili.com/video/BV1As19zREpx"}, {"rank": 3, "likes": 2679, "user": "古月喵喵不熬夜", "time": "2026-12-01 23:41", "content": "太感动了😭明天上班带头盔的也罚二十", "video": "【原创动画】her｜自由与毅然 OC动画", "view": 258575, "url": "https://www.bilibili.com/video/BV11t12zzEFG"}, {"rank": 4, "likes": 2538, "user": "萤火渡星洲", "time": "2026-12-01 22:19", "content": "得亏有互联网，这技术放以前你不伺候个半年一年的够呛能教你[吃瓜]", "video": "摆摊卖烤冷面教程，演示一下我是怎么做的。", "view": 1320409, "url": "https://www.bilibili.com/video/BV1FR1azREJk"}, {"rank": 5, "likes": 2495, "user": "杰克小兔", "time": "2026-12-02 12:05", "content": "去纽约肯定不能去景点 拉宝你是对的[给心心]", "video": "如果去纽约旅游但不去任何景点！还好不好玩？", "view": 936788, "url": "https://www.bilibili.com/video/BV19g1vzHEMb"}, {"rank": 6, "likes": 2305, "user": "蒂花之Br", "time": "2026-12-02 14:06", "content": "中国人特有的讲悲痛的时候个个都是大文豪[大哭]", "video": "爸爸你一路走好吧，不孝子对你有亏欠，下辈再还你", "view": 611954, "url": "https://www.bilibili.com/video/BV1zB1YzsESv"}, {"rank": 7, "likes": 2255, "user": "半烟3", "time": "2026-12-01 23:12", "content": "这个有那味儿[呲牙]", "video": "被爸爸打扮成了他那个年代的非主流短发版", "view": 739911, "url": "https://www.bilibili.com/video/BV1PX1izkE4w"}, {"rank": 8, "likes": 1872, "user": "我们镇唯一的Arzt", "time": "2026-12-01 12:28", "content": "诶！强砸", "video": "多 动 症 4.0（宋老虎番外篇）", "view": 2733742, "url": "https://www.bilibili.com/video/BV1dhyrzME9J"}, {"rank": 9, "likes": 1665, "user": "粉碎希望卿", "time": "2026-12-01 23:44", "content": "有时候不得不感慨科技和生产力的变化。这个视频如果放在18年，至少2000多万播放量，至少霸顶般的存在", "video": "多 动 症 4.0（宋老虎番外篇）", "view": 2733742, "url": "https://www.bilibili.com/video/BV1dhyrzME9J"}, {"rank": 10, "likes": 1412, "user": "MoneylessHui", "time": "2026-12-01 12:04", "content": "观  后  感", "video": "多 动 症 4.0（宋老虎番外篇）", "view": 2733742, "url": "https://www.bilibili.com/video/BV1dhyrzME9J"}, {"rank": 11, "likes": 1367, "user": "ll忘忧ll", "time": "2026-12-01 18:21", "content": "00:03 这一身真像紫菜泡发，蕨类苔藓[脸红]", "video": "XiPalette秀场🎨艺术大师𝑑𝑒春日调色盘", "view": 828190, "url": "https://www.bilibili.com/video/BV1As19zREpx"}, {"rank": 12, "likes": 1313, "user": "Yzh2333Rockwall", "time": "2026-12-01 23:42", "content": "唉，节哀吧，我母亲今年11月份去世的，明明9月份的时候还能跑能跳能吃能喝的，短短两个月就走了。我父亲之前又是肾衰竭，又是白内障，又是癫痫，又是静脉血栓，折腾了两年多，今年好不容易情况稳定了，我也找到工作了刚干了不到半年，结果母亲住院的时候我又把工作辞了医院家里两头跑。父亲要稳定透析现在更是离不了人，母亲连做饭都没来得及教会我，我现在还在自己找视频学。到今天我还感觉自己像做了一场梦，只要醒过来一切就还是和上半年一样。母亲生前偶尔抱怨没了她，我们爷俩怎么活。结果她真的丢下我们先走了。现在她就在她房间的衣柜顶上。母亲辛苦了一辈子，结果一天清福都没有享上就走了。我酝酿了半天却除了叹气什么话都说不出来。", "video": "爸爸你一路走好吧，不孝子对你有亏欠，下辈再还你", "view": 611954, "url": "https://www.bilibili.com/video/BV1zB1YzsESv"}, {"rank": 13, "likes": 1287, "user": "瞄喵妙脆角", "time": "2026-12-02 13:16", "content": "这大概就是语文老师常说的，写文章要贴近生活，但又可以赋予浪漫的色彩，小朋友天真的视角藏不住整个家庭对生活的热爱[25年度表情包_坏笑][25年度表情包_点个赞]", "video": "历时8个月，记录了小鱼儿一年级的荷花种植作业（完整篇）", "view": 146099, "url": "https://www.bilibili.com/video/BV1gG1hzvEFQ"}, {"rank": 14, "likes": 1284, "user": "打老虎98", "time": "2026-12-01 21:15", "content": "嫂子不是我挑事，哥的初恋就这个造型", "video": "被爸爸打扮成了他那个年代的非主流短发版", "view": 739911, "url": "https://www.bilibili.com/video/BV1PX1izkE4w"}, {"rank": 15, "likes": 1249, "user": "言语墨绿", "time": "2026-12-02 14:40", "content": "手劲大、会调试，以后干不了化学这一行可以转职调酒师或者去奶茶店[doge]", "video": "DMSO为什么总是除不掉?", "view": 1144169, "url": "https://www.bilibili.com/video/BV1es1RzCEHr"}, {"rank": 16, "likes": 1230, "user": "墨墨想要练好字", "time": "2026-12-02 09:53", "content": "听到心里去了[doge]", "video": "《我乘着风飞过来》素不相识的网友一人一句", "view": 1045243, "url": "https://www.bilibili.com/video/BV1Mr1ezGEva"}, {"rank": 17, "likes": 1152, "user": "喜欢小红点的张顺飞", "time": "2026-11-30 19:48", "content": "看着他们，我灭霸都感觉我没那么扎啤了", "video": "⚡逆 天 擎 天 柱⚡", "view": 2643582, "url": "https://www.bilibili.com/video/BV1Ua1XzcEdN"}, {"rank": 18, "likes": 1139, "user": "凋白呀", "time": "2026-12-02 17:20", "content": "嘴角上升两个像素点", "video": "循环歌单|【AIZO】|“【会议战争の小曲】”", "view": 523706, "url": "https://www.bilibili.com/video/BV1zJ1ez4Egt"}, {"rank": 19, "likes": 1055, "user": "抚剑长歌行", "time": "2026-12-02 10:51", "content": "🐋：敢问前辈，这化形之法如何修炼？", "video": "大肥鱼适合做女朋友吗？（4）", "view": 479055, "url": "https://www.bilibili.com/video/BV15e1BzeEoj"}, {"rank": 20, "likes": 962, "user": "叩果奶", "time": "2026-12-01 11:59", "content": "超时空呢，救一下啊[大哭]", "video": "爸爸你一路走好吧，不孝子对你有亏欠，下辈再还你", "view": 611954, "url": "https://www.bilibili.com/video/BV1zB1YzsESv"}, {"rank": 21, "likes": 959, "user": "阳光开朗大男孩祖国人", "time": "2026-12-02 13:59", "content": "摇晃液体手法好熟练，难怪化学生失业摇的奶茶这么好喝[吃瓜]", "video": "DMSO为什么总是除不掉?", "view": 1144169, "url": "https://www.bilibili.com/video/BV1es1RzCEHr"}, {"rank": 22, "likes": 896, "user": "水异人", "time": "2026-12-02 13:14", "content": "这才是老师布置作业的意义，亲子一起完成一件有意义的事，对孩子的成长多有益啊，多好的陪伴啊[打call][打call][打call]小宝真棒[支持][支持][支持]", "video": "历时8个月，记录了小鱼儿一年级的荷花种植作业（完整篇）", "view": 146099, "url": "https://www.bilibili.com/video/BV1gG1hzvEFQ"}, {"rank": 23, "likes": 666, "user": "星辰趣味屋", "time": "2026-12-02 18:23", "content": "吃什么呢[doge_金箍][doge_金箍]", "video": "民主党还没正式登台，美国政府停摆危机再度来临？", "view": 606851, "url": "https://www.bilibili.com/video/BV1KF1CzwE1x"}, {"rank": 24, "likes": 621, "user": "小螺号滴滴滴丶", "time": "2026-12-02 15:01", "content": "是因为国家强大了[doge]跟那啥技法关系不大", "video": "中餐申遗成功！饱饱们，一不小心咱成了非遗传承人了？！", "view": 391261, "url": "https://www.bilibili.com/video/BV1Qa1CzuEgu"}, {"rank": 25, "likes": 573, "user": "邪恶老威", "time": "2026-12-02 23:10", "content": "后来女孩做了手术，能听到声音了，男孩也学会了流畅说话，两人成为了最好的朋友", "video": "我…不是故意要骂你的…", "view": 120803, "url": "https://www.bilibili.com/video/BV1971zzAEb8"}, {"rank": 26, "likes": 569, "user": "300plus", "time": "2026-12-02 23:04", "content": "固态降价了，再提醒一下：如果买到库存货，比如 26 年买到生产日期是 24 年或者 25 年的，一定要带税号的正规发票，收据无效。 因为厂家，特别是个人送保的厂家，如果没有发票，是按出厂日期给你算质保的。 比如固态质保一般 3 年，如果囤货囤了两年，你手上固态的质保日期就只有一年。 千万千万注意。", "video": "倒退13年：技嘉推出新款DDR3主板｜显卡日报12月3日", "view": 214070, "url": "https://www.bilibili.com/video/BV1xpkvzYEHQ"}, {"rank": 27, "likes": 562, "user": "Solid-Block", "time": "2026-12-02 12:43", "content": "“今年中日韩分别申遗中餐、书道和韩纸，在此之前中国书法、日本和食也已经申遗成功，我估计韩国也会之后推动把韩餐拉去申遗的。” 也就是说，中日韩三国的餐饮、书法和纸，总共9个全都要申遗了？[笑哭][笑哭]", "video": "会场实况：中餐申遗成功！但为啥日本书道也能申遗？", "view": 361153, "url": "https://www.bilibili.com/video/BV1qZ1rzCEPx"}, {"rank": 28, "likes": 551, "user": "雪落月皎皎", "time": "2026-12-02 18:03", "content": "有一种看小孩作文的感觉，好有意思啊", "video": "历时8个月，记录了小鱼儿一年级的荷花种植作业（完整篇）", "view": 146099, "url": "https://www.bilibili.com/video/BV1gG1hzvEFQ"}, {"rank": 29, "likes": 548, "user": "不乐得", "time": "2026-12-02 22:01", "content": "秒赤[鸣潮·致予新世界动态表情包_知道啦~]", "video": "【大鸣王潮1566】大的来了", "view": 186255, "url": "https://www.bilibili.com/video/BV1LAkvzjEnb"}, {"rank": 30, "likes": 535, "user": "小梅在此", "time": "2026-12-02 12:24", "content": "太好了，翻一下评论区还在疑惑为什么没有大肥鱼了，然后发现阿山开了7天可发言_(≧∇≦」∠)_，虽然评论会少很多，但是都是粉丝在讨论的感觉很舒服呢", "video": "请出示证件！你面对的可能不是人类！", "view": 745913, "url": "https://www.bilibili.com/video/BV1Yo1qzZEYh"}, {"rank": 31, "likes": 476, "user": "拉嘿布雷亚", "time": "2026-12-02 11:30", "content": "捂嘴对味了，那个年代，男的没有左眼，女的没有嘴[doge]", "video": "被爸爸打扮成了他那个年代的非主流短发版", "view": 739911, "url": "https://www.bilibili.com/video/BV1PX1izkE4w"}, {"rank": 32, "likes": 460, "user": "拂晓辉耀", "time": "2026-12-02 17:01", "content": "其实最大的糟点是每年每国限额，导致中国只能合起来申，这就看上去次生二创一直在申，而中国只能合起来申，好东西太多为了效率只能一起打包", "video": "会场实况：中餐申遗成功！但为啥日本书道也能申遗？", "view": 361153, "url": "https://www.bilibili.com/video/BV1qZ1rzCEPx"}, {"rank": 33, "likes": 450, "user": "hina好老公", "time": "2026-12-01 17:35", "content": "前倨而后恭，思之令人发笑", "video": "一条视频看11月：黄仁勋失业又上岗，欧洲掀桌难独立，中国给大家找机会【地球村月刊】", "view": 1191844, "url": "https://www.bilibili.com/video/BV1181vzBEPD"}, {"rank": 34, "likes": 415, "user": "D_raven阿迪", "time": "2026-12-02 15:11", "content": "中国蒸煮文化从哪体现的？妖怪想吃唐僧都先想蒸着吃[doge]", "video": "中餐申遗成功！饱饱们，一不小心咱成了非遗传承人了？！", "view": 391261, "url": "https://www.bilibili.com/video/BV1Qa1CzuEgu"}, {"rank": 35, "likes": 395, "user": "西伯利亚地瓜条老板", "time": "2026-12-02 18:21", "content": "这么快就复活啦？[嘟嘟][喜欢]", "video": "民主党还没正式登台，美国政府停摆危机再度来临？", "view": 606851, "url": "https://www.bilibili.com/video/BV1KF1CzwE1x"}, {"rank": 36, "likes": 383, "user": "什么猫cat", "time": "2026-12-02 20:21", "content": "我不行了我这个真是原声直出的", "video": "KDA女团❌凑企鹅女团✅", "view": 631928, "url": "https://www.bilibili.com/video/BV1MZkvzzESB"}, {"rank": 37, "likes": 366, "user": "佐克_内洛法", "time": "2026-12-02 17:15", "content": "神了，把应用区都删了还没防住，你还不如把应用区弄回来呢[笑哭]", "video": "紧急紧急 不要下壁纸 不要下壁纸", "view": 641528, "url": "https://www.bilibili.com/video/BV1fj1CzJEhY"}, {"rank": 38, "likes": 343, "user": "稻香花甜", "time": "2026-12-02 10:13", "content": "蛋神，怎么竖屏一次刷你两视频[笑哭]", "video": "循环歌单|【AIZO】|“【会议战争の小曲】”", "view": 523706, "url": "https://www.bilibili.com/video/BV1zJ1ez4Egt"}, {"rank": 39, "likes": 322, "user": "取名咋太难", "time": "2026-12-02 19:36", "content": "fairy，帮我注销这个人的绝区零账号", "video": "朋友挽昼卡池十连五金，这是真吓哭了", "view": 485686, "url": "https://www.bilibili.com/video/BV1Vx1Cz5EtR"}, {"rank": 40, "likes": 312, "user": "A到M", "time": "2026-12-02 17:58", "content": "开饭啦家人们，一人一个不许贪心[doge]", "video": "民主党还没正式登台，美国政府停摆危机再度来临？", "view": 606851, "url": "https://www.bilibili.com/video/BV1KF1CzwE1x"}, {"rank": 41, "likes": 310, "user": "德君音乐基地", "time": "2026-12-02 10:25", "content": "行驶速度最慢的一期，却是毫无尿点的一期", "video": "无敌装载机，最强NPC", "view": 319618, "url": "https://www.bilibili.com/video/BV1581iztE93"}, {"rank": 42, "likes": 296, "user": "冷门手法老黑信仰者", "time": "2026-12-02 16:21", "content": "大绷VS小绷[doge]", "video": "循环歌单|【AIZO】|“【会议战争の小曲】”", "view": 523706, "url": "https://www.bilibili.com/video/BV1zJ1ez4Egt"}, {"rank": 43, "likes": 293, "user": "原神第一C", "time": "2026-12-02 18:17", "content": "请问买推广是这个界面吗[生气]", "video": "朋友挽昼卡池十连五金，这是真吓哭了", "view": 485686, "url": "https://www.bilibili.com/video/BV1Vx1Cz5EtR"}, {"rank": 44, "likes": 283, "user": "YYL♂龙", "time": "2026-12-02 17:11", "content": "你说她千斤她笑笑就过去了，你说她130斤她可就要揍你了[doge]", "video": "百 斤 装 千 金", "view": 625836, "url": "https://www.bilibili.com/video/BV1JV1CzpE7N"}, {"rank": 45, "likes": 282, "user": "星布谷他", "time": "2026-12-02 09:08", "content": "一次教太多了我记不住啊", "video": "摆摊卖烤冷面教程，演示一下我是怎么做的。", "view": 1320409, "url": "https://www.bilibili.com/video/BV1FR1azREJk"}, {"rank": 46, "likes": 280, "user": "南之霂", "time": "2026-12-02 18:29", "content": "怎么和日本网友解释belike：", "video": "大肥鱼：“今天吃橘子、玉米和布丁！”", "view": 515002, "url": "https://www.bilibili.com/video/BV1KB1rztE4P"}, {"rank": 47, "likes": 272, "user": "奇奇怪怪的名称增加了", "time": "2026-12-02 15:25", "content": "为什么我会突然认为男主会因为赶时间而被车撞死[笑哭]", "video": "我…不是故意要骂你的…", "view": 120803, "url": "https://www.bilibili.com/video/BV1971zzAEb8"}, {"rank": 48, "likes": 259, "user": "ちょうだ磁場", "time": "2026-12-02 11:41", "content": "攻击你童，不是因为你年龄小，而是因为你的思维就像个儿童[笑哭]跟你多大没有关系。", "video": "童站视频：为什么现在骂人喜欢说“童”？“童”是个坏事吗？【梗外之音22】", "view": 273962, "url": "https://www.bilibili.com/video/BV1vo1zziEmU"}, {"rank": 49, "likes": 256, "user": "你的信念正在遭受考验", "time": "2026-12-02 19:08", "content": "处置报告 #016 · 变身器 ×5 书呆听说灰雀变了一次魔法少女，一直以“受伤期间不能影响战术复盘”的理由反复向后勤索要录像，未批准。", "video": "发狂的魔法少女！这种偶像如何处置？【小廉速运篇#2】", "view": 262148, "url": "https://www.bilibili.com/video/BV1gY1CzzEfh"}, {"rank": 50, "likes": 249, "user": "来人喂公子吃豆角", "time": "2026-12-02 15:07", "content": "我将严肃传承", "video": "中餐申遗成功！饱饱们，一不小心咱成了非遗传承人了？！", "view": 391261, "url": "https://www.bilibili.com/video/BV1Qa1CzuEgu"}], "dm_videos": 40, "dm_total": 39667, "danmaku": [{"rank": 1, "count": 1049, "text": "节哀"}, {"rank": 2, "count": 994, "text": "变得更强"}, {"rank": 3, "count": 629, "text": "哔哩哔哩 ( ゜- ゜)つロ 乾杯~"}, {"rank": 4, "count": 475, "text": "古人"}, {"rank": 5, "count": 386, "text": "恭喜"}, {"rank": 6, "count": 253, "text": "谢谢老师"}, {"rank": 7, "count": 197, "text": "吸吸吸"}, {"rank": 8, "count": 194, "text": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibili"}, {"rank": 9, "count": 157, "text": "哔哩哔哩(゜-゜)つロ干杯~-bilibili"}, {"rank": 10, "count": 129, "text": "她不一样"}, {"rank": 11, "count": 85, "text": "够童"}, {"rank": 12, "count": 81, "text": "变得更强！"}, {"rank": 13, "count": 74, "text": "还真是"}, {"rank": 14, "count": 52, "text": "kksk"}, {"rank": 15, "count": 45, "text": "恭喜！"}, {"rank": 16, "count": 42, "text": "哦对了"}, {"rank": 17, "count": 39, "text": "没绷住"}, {"rank": 18, "count": 39, "text": "笑死我了"}, {"rank": 19, "count": 35, "text": "恭喜恭喜"}, {"rank": 20, "count": 34, "text": "今夕是何年"}, {"rank": 21, "count": 32, "text": "吓哭了"}, {"rank": 22, "count": 29, "text": "绷不住了"}, {"rank": 23, "count": 29, "text": "退退退"}, {"rank": 24, "count": 28, "text": "啊？"}, {"rank": 25, "count": 28, "text": "吸吸吸吸吸吸吸"}, {"rank": 26, "count": 27, "text": "要来力"}, {"rank": 27, "count": 24, "text": "换一批"}, {"rank": 28, "count": 24, "text": "秒吃"}, {"rank": 29, "count": 23, "text": "吸吸吸吸吸"}, {"rank": 30, "count": 20, "text": "第一个看完"}, {"rank": 31, "count": 20, "text": "缺德舅"}, {"rank": 32, "count": 20, "text": "太臭啦"}, {"rank": 33, "count": 19, "text": "看完了"}, {"rank": 34, "count": 18, "text": "没人讨论游戏何意味"}, {"rank": 35, "count": 18, "text": "回收开头"}, {"rank": 36, "count": 18, "text": "可爱捏"}, {"rank": 37, "count": 17, "text": "泪目了"}, {"rank": 38, "count": 17, "text": "吸吸吸吸吸吸"}, {"rank": 39, "count": 16, "text": "炸绷了"}, {"rank": 40, "count": 16, "text": "难绷"}, {"rank": 41, "count": 16, "text": "难说"}, {"rank": 42, "count": 16, "text": "不然呢"}, {"rank": 43, "count": 15, "text": "热乎的"}, {"rank": 44, "count": 15, "text": "火钳刘明"}, {"rank": 45, "count": 15, "text": "kkskkkskkkskkkkskkkskkkkskkskkkskkkskkskkkskkkskkskkkskkskkkskkkskkskkkskkskkkskkskkkskkskkkskkkskks"}, {"rank": 46, "count": 14, "text": "来了来了"}, {"rank": 47, "count": 14, "text": "炸崩了"}, {"rank": 48, "count": 14, "text": "我的刀盾"}, {"rank": 49, "count": 14, "text": "这是好事啊"}, {"rank": 50, "count": 14, "text": "吸吸吸吸吸吸吸吸吸"}], "gh_count": 16, "github": [{"rank": 1, "repo": "elementalsouls/Claude-BugHunter", "url": "https://github.com/elementalsouls/Claude-BugHunter", "stars_today": 1595, "total_stars": 33198, "forks": 3307, "lang": "Python", "desc": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.", "desc_zh": ""}, {"rank": 2, "repo": "obra/superpowers", "url": "https://github.com/obra/superpowers", "stars_today": 973, "total_stars": 331458, "forks": 29658, "lang": "Shell", "desc": "An agentic skills framework &amp; software development methodology that works.", "desc_zh": ""}, {"rank": 3, "repo": "HKUDS/CLI-Anything", "url": "https://github.com/HKUDS/CLI-Anything", "stars_today": 577, "total_stars": 69989, "forks": 6563, "lang": "Python", "desc": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/", "desc_zh": ""}, {"rank": 4, "repo": "jingyaogong/minimind", "url": "https://github.com/jingyaogong/minimind", "stars_today": 557, "total_stars": 74832, "forks": 9911, "lang": "Python", "desc": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.", "desc_zh": ""}, {"rank": 5, "repo": "cursor/plugins", "url": "https://github.com/cursor/plugins", "stars_today": 232, "total_stars": 21105, "forks": 2509, "lang": "TypeScript", "desc": "Cursor plugin specification and official plugins", "desc_zh": ""}, {"rank": 6, "repo": "firecrawl/firecrawl", "url": "https://github.com/firecrawl/firecrawl", "stars_today": 839, "total_stars": 215453, "forks": 11485, "lang": "TypeScript", "desc": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.", "desc_zh": ""}, {"rank": 7, "repo": "nginx/nginx", "url": "https://github.com/nginx/nginx", "stars_today": 132, "total_stars": 34253, "forks": 8691, "lang": "C", "desc": "The official NGINX Open Source repository.", "desc_zh": ""}, {"rank": 8, "repo": "openvinotoolkit/openvino", "url": "https://github.com/openvinotoolkit/openvino", "stars_today": 157, "total_stars": 13615, "forks": 4038, "lang": "C++", "desc": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference", "desc_zh": ""}, {"rank": 9, "repo": "cathrynlavery/diagram-design", "url": "https://github.com/cathrynlavery/diagram-design", "stars_today": 809, "total_stars": 77910, "forks": 5427, "lang": "HTML", "desc": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.", "desc_zh": "38 种编辑级图表模板，自包含 HTML + SVG，无需 Mermaid"}, {"rank": 10, "repo": "mvanhorn/last30days-skill", "url": "https://github.com/mvanhorn/last30days-skill", "stars_today": 693, "total_stars": 79605, "forks": 7275, "lang": "Python", "desc": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket &amp; 15+ sources.", "desc_zh": ""}, {"rank": 11, "repo": "google-labs-code/stitch-skills", "url": "https://github.com/google-labs-code/stitch-skills", "stars_today": 400, "total_stars": 15725, "forks": 1856, "lang": "TypeScript", "desc": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.", "desc_zh": ""}, {"rank": 12, "repo": "mjmirza/app-store-compliance", "url": "https://github.com/mjmirza/app-store-compliance", "stars_today": 396, "total_stars": 10612, "forks": 879, "lang": "Shell", "desc": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.", "desc_zh": ""}, {"rank": 13, "repo": "Tracer-Cloud/opensre", "url": "https://github.com/Tracer-Cloud/opensre", "stars_today": 302, "total_stars": 17616, "forks": 2397, "lang": "Python", "desc": "The open-source agent for CI/CD reliability.", "desc_zh": ""}, {"rank": 14, "repo": "toeverything/AFFiNE", "url": "https://github.com/toeverything/AFFiNE", "stars_today": 463, "total_stars": 81763, "forks": 6132, "lang": "TypeScript", "desc": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.", "desc_zh": ""}, {"rank": 15, "repo": "XiaoYouChR/Ghost-Downloader-3", "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3", "stars_today": 771, "total_stars": 23557, "forks": 1656, "lang": "Python", "desc": "The only downloader you need. 下载器的集大成者。", "desc_zh": ""}, {"rank": 16, "repo": "zhouxiaoka/autoclip", "url": "https://github.com/zhouxiaoka/autoclip", "stars_today": 790, "total_stars": 20999, "forks": 2937, "lang": "Python", "desc": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping &amp; MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。", "desc_zh": ""}]};
+</script>
+<!-- /SYNC:DATA -->
 <script src="./_shared/js/echarts.min.js"></script>
+<script src="./assets/charts.js"></script>
 <script>
+(function () {
+  var D = window.__DAILY_DATA__;
+  if (!D) return;
 
-  // 主题切换交互
-  var toggleBtn = document.getElementById('theme-toggle');
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', function () {
-      var current = document.documentElement.getAttribute('data-theme') || 'light';
-      var next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('comments_daily_theme', next);
-      window.dispatchEvent(new Event('themeChanged'));
+  function esc(s) {
+    var clean = String(s || '')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"');
+    return clean.replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
+
+  function cut(s, n) {
+    return s.length > n ? s.slice(0, n) + '…' : s;
+  }
+
+  function fmtWan(v) {
+    return v >= 10000 ? (v / 10000).toFixed(1) + '万' : String(v);
+  }
+
+  var DEFAULTS = { theme: 'light', fontScale: 15, density: '5' };
+  function loadTweaks() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('comments_daily_tweaks') || '{}');
+      var legacy = localStorage.getItem('comments_daily_theme');
+      var out = Object.assign({}, DEFAULTS, saved);
+      if (!saved.theme && legacy) out.theme = legacy;
+      return out;
+    } catch (e) {
+      return Object.assign({}, DEFAULTS);
+    }
+  }
+
+  var tweaks = loadTweaks();
+  var state = {
+    query: '',
+    xhsTab: 'classic',
+    xhsExpanded: tweaks.density === 'all',
+    biliExpanded: tweaks.density === 'all',
+    dmExpanded: false,
+    curLang: '全部',
+    ghSort: 'today'
+  };
+
+  function applyTweaks(save) {
+    document.documentElement.setAttribute('data-theme', tweaks.theme);
+    document.documentElement.style.setProperty('--body-size', tweaks.fontScale + 'px');
+    if (save) {
+      try {
+        localStorage.setItem('comments_daily_tweaks', JSON.stringify(tweaks));
+        localStorage.setItem('comments_daily_theme', tweaks.theme === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    }
+    var tBtn = document.getElementById('theme-toggle');
+    if (tBtn) tBtn.textContent = tweaks.theme === 'dark' ? '纸本模式' : '暗室模式';
+    document.querySelectorAll('[data-tw-theme]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-tw-theme') === tweaks.theme));
+    });
+    document.querySelectorAll('[data-tw-size]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-tw-size')) === Number(tweaks.fontScale)));
+    });
+    document.querySelectorAll('[data-tw-density]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-tw-density') === String(tweaks.density)));
+    });
+    if (window.renderDailyCharts) window.renderDailyCharts();
+  }
+
+  function renderHeaderAndMatrix() {
+    var issueEl = document.getElementById('run-issue');
+    if (issueEl) issueEl.textContent = 'COMMENT SECTION DAILY / 数据日期 ' + D.date + (D.weekday ? ' ' + D.weekday : '');
+    var mDate = document.getElementById('matrix-date');
+    if (mDate) mDate.textContent = D.date + ' 实时口径';
+    var fNote = document.getElementById('footer-note');
+    if (fNote) fNote.textContent = '评论区日报 / 数据日期 ' + D.date + ' / 采集底座 MediaCrawler + 公开接口，仅供学习研究';
+
+    // 计算头号评论与9个矩阵指标
+    var allC = [].concat(
+      (D.xhs || []).map(function (e) { return { plat: '小红书', likes: e.likes, user: e.user, content: e.content, title: e.note, url: e.url, extra: '笔记赞 ' + e.note_likes }; }),
+      (D.bili || []).map(function (e) { return { plat: 'B站', likes: e.likes, user: e.user, content: e.content, title: e.video, url: e.url, extra: '播放 ' + fmtWan(e.view) }; })
+    );
+    allC.sort(function (a, b) { return b.likes - a.likes; });
+    var topC = allC[0];
+    var topGh = (D.github || []).slice().sort(function (a, b) { return b.stars_today - a.stars_today; })[0];
+    var topDm = (D.danmaku || [])[0];
+    var topXhs = (D.xhs || [])[0];
+
+    var heroEl = document.getElementById('hero-spread');
+    if (heroEl && topC) {
+      var txt = topC.content;
+      var splitIdx = Math.max(txt.lastIndexOf('，'), txt.lastIndexOf('。'), txt.lastIndexOf('？'));
+      var headHtml = splitIdx > 4 && splitIdx < txt.length - 3
+        ? esc(txt.slice(0, splitIdx + 1)) + '<span class="hl-mark">' + esc(txt.slice(splitIdx + 1)) + '</span>'
+        : '<span class="hl-mark">' + esc(txt) + '</span>';
+      var badgeCls = topC.plat === '小红书' ? 'badge xhs' : 'badge';
+      var ghNote = topGh ? '；开源榜由 ' + esc(topGh.repo) + '（+' + topGh.stars_today.toLocaleString() + ' ★）领跑' : '';
+      heroEl.innerHTML =
+        '<div class="spread-tag"><span class="' + badgeCls + '">头版高赞</span> ' + esc(topC.plat) + '热门内容评论区摘编</div>' +
+        '<h1 class="spread-headline">「' + headHtml + '」</h1>' +
+        '<p class="editor-note">编者手记：' + esc(D.date) + ' 全网最高赞落在 ' + esc(topC.plat) + '《' + esc(cut(topC.title, 26)) + '》（' + esc(topC.extra) + '），' + esc(topC.user) + ' 收获 ' + topC.likes.toLocaleString() + ' 次共鸣' + ghNote + '。</p>' +
+        '<div class="spread-meta">' +
+          '<span>作者：<strong>' + esc(topC.user) + '</strong> / 出自 <a href="' + esc(topC.url) + '" target="_blank" rel="noopener">《' + esc(cut(topC.title, 28)) + '》</a></span>' +
+          '<span class="spread-likes">♥ ' + topC.likes.toLocaleString() + ' 赞</span>' +
+        '</div>';
+    }
+
+    var cells = [
+      { idx: '#1', cls: 'is-ink', num: topC ? topC.likes.toLocaleString() : '—', lbl: '全场单评最高赞（' + (topC ? topC.plat : '') + '）' },
+      { idx: '#2', cls: 'is-marker', num: Number(D.dm_total || 0).toLocaleString(), lbl: 'B站弹幕采集总量' },
+      { idx: '#3', cls: '', num: Number(D.xhs_total || 0).toLocaleString(), lbl: '小红书采集评论数' },
+      { idx: '#4', cls: '', num: String((D.xhs_selected || 0) + (D.bili_selected || 0)), lbl: '入选高赞总条数（' + (D.xhs_selected || 0) + '+' + (D.bili_selected || 0) + '）' },
+      { idx: '#5', cls: 'is-marker', num: topGh ? '+' + topGh.stars_today.toLocaleString() : '—', lbl: 'GitHub 今日领跑 Star' },
+      { idx: '#6', cls: '', num: String(D.gh_count || (D.github || []).length), lbl: 'GitHub 上榜项目数' },
+      { idx: '#7', cls: '', num: topDm ? topDm.count.toLocaleString() : '—', lbl: topDm ? '头号弹幕「' + cut(topDm.text, 6) + '」频次' : '头号弹幕频次' },
+      { idx: '#8', cls: '', num: String(D.dm_videos || D.bili_videos || 0), lbl: '聚合扫描 B 站热门视频' },
+      { idx: '#9', cls: '', num: topXhs ? topXhs.likes.toLocaleString() : '—', lbl: '小红书单评最高赞' }
+    ];
+    document.getElementById('matrix-grid').innerHTML = cells.map(function (c) {
+      return '<div class="m-cell ' + c.cls + '">' +
+        '<span class="m-idx">' + c.idx + '</span>' +
+        '<div class="m-num">' + esc(c.num) + '</div>' +
+        '<div class="m-lbl">' + esc(c.lbl) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderTracks() {
+    var q = state.query.trim().toLowerCase();
+    var defaultLimit = tweaks.density === 'all' ? 999 : (Number(tweaks.density) || 5);
+
+    // 小红书 Tab 统计
+    var xClassic = D.xhs || [];
+    var xToday = D.xhs_today || [];
+    document.getElementById('tab-xhs-classic').textContent = '经典高赞 (' + xClassic.length + ')';
+    document.getElementById('tab-xhs-today').textContent = '今日最新 (' + xToday.length + ')';
+    document.getElementById('tab-xhs-classic').setAttribute('aria-pressed', String(state.xhsTab === 'classic'));
+    document.getElementById('tab-xhs-today').setAttribute('aria-pressed', String(state.xhsTab === 'today'));
+
+    var xSource = state.xhsTab === 'today' ? xToday : xClassic;
+    document.getElementById('xhs-meta').textContent = state.xhsTab === 'today'
+      ? '时间排序新笔记 / 入选 ' + xToday.length + ' 条（≥' + (D.xhs_today_min_likes || 10) + ' 赞）'
+      : Number(D.xhs_total || 0).toLocaleString() + ' 条入池 / 入选 ' + (D.xhs_selected || xClassic.length) + ' 条（≥' + (D.xhs_min_likes || 50) + ' 赞）';
+
+    var xList = xSource.filter(function (e) {
+      if (!q) return true;
+      return e.content.toLowerCase().indexOf(q) !== -1 || e.note.toLowerCase().indexOf(q) !== -1 || e.user.toLowerCase().indexOf(q) !== -1;
+    });
+
+    var xFeatEl = document.getElementById('xhs-featured');
+    var xListEl = document.getElementById('xhs-list');
+    var xMoreBtn = document.getElementById('xhs-more');
+
+    if (!xList.length) {
+      xFeatEl.innerHTML = '';
+      xListEl.innerHTML = '<li class="status-callout">' + (state.xhsTab === 'today' && !q
+        ? '24 小时新帖观察窗：' + esc(D.date) + ' 时间排序新笔记中符合点赞门槛的评论为 0 条，此处诚实保留空态，不混入往期缓存。'
+        : '当前检索关键词下无匹配的小红书热评。') + '</li>';
+      xMoreBtn.style.display = 'none';
+    } else {
+      var x0 = xList[0];
+      xFeatEl.innerHTML =
+        '<div class="featured-pick">' +
+          '<div class="fp-top"><span>#' + x0.rank + ' / ' + esc(x0.user) + '</span><span class="fp-likes">♥ ' + x0.likes.toLocaleString() + '</span></div>' +
+          '<p class="fp-quote">「' + esc(x0.content) + '」</p>' +
+          '<div class="fp-src"><a href="' + esc(x0.url) + '" target="_blank" rel="noopener">出自《' + esc(cut(x0.note, 26)) + '》</a> / 笔记赞 ' + esc(x0.note_likes) + '</div>' +
+        '</div>';
+      var xLimit = state.xhsExpanded ? xList.length : Math.min(1 + defaultLimit, xList.length);
+      xListEl.innerHTML = xList.slice(1, xLimit).map(function (e) {
+        return '<li class="rank-item">' +
+          '<span class="rank-no">#' + e.rank + '</span>' +
+          '<div class="rank-body">' +
+            '<p class="rank-quote">' + esc(e.content) + '</p>' +
+            '<div class="rank-info"><span class="rank-likes">♥ ' + e.likes.toLocaleString() + '</span><span>' + esc(e.user) + '</span><a href="' + esc(e.url) + '" target="_blank" rel="noopener">《' + esc(cut(e.note, 22)) + '》</a></div>' +
+          '</div>' +
+        '</li>';
+      }).join('');
+      if (xList.length > 1 + defaultLimit) {
+        xMoreBtn.style.display = 'inline-block';
+        xMoreBtn.textContent = state.xhsExpanded ? '收起小红书列表' : '展开全部 ' + xList.length + ' 条小红书热评';
+      } else {
+        xMoreBtn.style.display = 'none';
+      }
+    }
+
+    // B 站列
+    document.getElementById('bili-meta').textContent = (D.bili_videos || 50) + ' 个热门视频 / 入选 ' + (D.bili_selected || (D.bili || []).length) + ' 条（≥' + (D.bili_min_likes || 30) + ' 赞）';
+    var bList = (D.bili || []).filter(function (e) {
+      if (!q) return true;
+      return e.content.toLowerCase().indexOf(q) !== -1 || e.video.toLowerCase().indexOf(q) !== -1 || e.user.toLowerCase().indexOf(q) !== -1;
+    });
+    var bFeatEl = document.getElementById('bili-featured');
+    var bListEl = document.getElementById('bili-list');
+    var bMoreBtn = document.getElementById('bili-more');
+
+    if (!bList.length) {
+      bFeatEl.innerHTML = '';
+      bListEl.innerHTML = '<li class="status-callout">当前检索关键词下无匹配的 B 站热评。</li>';
+      bMoreBtn.style.display = 'none';
+    } else {
+      var b0 = bList[0];
+      bFeatEl.innerHTML =
+        '<div class="featured-pick">' +
+          '<div class="fp-top"><span>#' + b0.rank + ' / ' + esc(b0.user) + '</span><span class="fp-likes">♥ ' + b0.likes.toLocaleString() + '</span></div>' +
+          '<p class="fp-quote">「' + esc(b0.content) + '」</p>' +
+          '<div class="fp-src"><a href="' + esc(b0.url) + '" target="_blank" rel="noopener">出自《' + esc(cut(b0.video, 26)) + '》</a> / 播放 ' + fmtWan(b0.view) + '</div>' +
+        '</div>';
+      var bLimit = state.biliExpanded ? bList.length : Math.min(1 + defaultLimit, bList.length);
+      bListEl.innerHTML = bList.slice(1, bLimit).map(function (e) {
+        return '<li class="rank-item">' +
+          '<span class="rank-no">#' + e.rank + '</span>' +
+          '<div class="rank-body">' +
+            '<p class="rank-quote">' + esc(e.content) + '</p>' +
+            '<div class="rank-info"><span class="rank-likes">♥ ' + e.likes.toLocaleString() + '</span><span>' + esc(e.user) + '</span><a href="' + esc(e.url) + '" target="_blank" rel="noopener">《' + esc(cut(e.video, 22)) + '》</a></div>' +
+          '</div>' +
+        '</li>';
+      }).join('');
+      if (bList.length > 1 + defaultLimit) {
+        bMoreBtn.style.display = 'inline-block';
+        bMoreBtn.textContent = state.biliExpanded ? '收起 B 站列表' : '展开全部 ' + bList.length + ' 条 B 站热评';
+      } else {
+        bMoreBtn.style.display = 'none';
+      }
+    }
+  }
+
+  function renderHeatmap() {
+    var q = state.query.trim().toLowerCase();
+    var allDm = (D.danmaku || []).filter(function (d) {
+      return !q || d.text.toLowerCase().indexOf(q) !== -1;
+    });
+    var shown = state.dmExpanded ? allDm : allDm.slice(0, 24);
+    var grid = document.getElementById('heat-grid');
+    if (!shown.length) {
+      grid.innerHTML = '<div class="status-callout" style="grid-column:1/-1">无匹配弹幕记录。</div>';
+    } else {
+      grid.innerHTML = shown.map(function (d) {
+        var lv = d.count >= 500 ? 'lv4' : (d.count >= 150 ? 'lv3' : (d.count >= 60 ? 'lv2' : 'lv1'));
+        return '<button type="button" class="heat-brick ' + lv + '" data-rank="' + d.rank + '" data-count="' + d.count + '" data-text="' + esc(d.text) + '">' +
+          '<span class="hb-txt">' + esc(cut(d.text, 14)) + '</span>' +
+          '<span class="hb-cnt">#' + d.rank + ' / ' + d.count + ' 次</span>' +
+        '</button>';
+      }).join('');
+      grid.querySelectorAll('.heat-brick').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('dm-inspect').innerHTML =
+            '第 <strong>' + btn.dataset.rank + '</strong> 名弹幕：「<strong>' + esc(btn.dataset.text) + '</strong>」—— 跨 ' + (D.dm_videos || 50) + ' 个热门视频累计出现 <strong>' + btn.dataset.count + '</strong> 次';
+        });
+      });
+    }
+    var dmMore = document.getElementById('dm-more');
+    if (allDm.length > 24) {
+      dmMore.style.display = 'inline-block';
+      dmMore.textContent = state.dmExpanded ? '收起至前 24 条' : '展开全部 ' + allDm.length + ' 条弹幕';
+    } else {
+      dmMore.style.display = 'none';
+    }
+  }
+
+  function renderGithub() {
+    var q = state.query.trim().toLowerCase();
+    var langs = ['全部'];
+    (D.github || []).forEach(function (g) { if (g.lang && langs.indexOf(g.lang) === -1) langs.push(g.lang); });
+    var pills = document.getElementById('lang-pills');
+    pills.innerHTML = langs.map(function (l) {
+      return '<button type="button" class="lang-pill" aria-pressed="' + (l === state.curLang) + '" data-lang="' + esc(l) + '">' + esc(l) + '</button>';
+    }).join('');
+    pills.querySelectorAll('.lang-pill').forEach(function (b) {
+      b.addEventListener('click', function () { state.curLang = b.dataset.lang; renderGithub(); });
+    });
+
+    var list = (D.github || []).filter(function (g) {
+      if (state.curLang !== '全部' && g.lang !== state.curLang) return false;
+      if (!q) return true;
+      var desc = (g.desc_zh || g.desc || '').toLowerCase();
+      return g.repo.toLowerCase().indexOf(q) !== -1 || desc.indexOf(q) !== -1 || (g.lang || '').toLowerCase().indexOf(q) !== -1;
+    });
+    if (state.ghSort === 'today') {
+      list.sort(function (a, b) { return b.stars_today - a.stars_today; });
+    } else {
+      list.sort(function (a, b) { return b.total_stars - a.total_stars; });
+    }
+
+    var ghGrid = document.getElementById('gh-grid');
+    if (!list.length) {
+      ghGrid.innerHTML = '<div class="status-callout" style="grid-column:1/-1">当前筛选条件下无匹配仓库。</div>';
+      return;
+    }
+    ghGrid.innerHTML = list.map(function (g) {
+      var desc = g.desc_zh || g.desc || '';
+      return '<article class="gh-entry">' +
+        '<div class="gh-entry-top">' +
+          '<a class="gh-entry-name" href="' + esc(g.url) + '" target="_blank" rel="noopener">#' + g.rank + ' ' + esc(g.repo) + '</a>' +
+          '<span class="gh-entry-star">+' + g.stars_today.toLocaleString() + ' ★</span>' +
+        '</div>' +
+        '<p class="gh-entry-desc">' + esc(cut(desc, 96)) + '</p>' +
+        '<div class="gh-entry-foot"><span>语言 ' + esc(g.lang) + '</span><span>总星 ' + g.total_stars.toLocaleString() + '</span><span>Fork ' + g.forks.toLocaleString() + '</span></div>' +
+      '</article>';
+    }).join('');
+  }
+
+  // 事件绑定
+  document.getElementById('global-search').addEventListener('input', function (e) {
+    state.query = e.target.value;
+    renderTracks();
+    renderHeatmap();
+    renderGithub();
+  });
+
+  document.getElementById('tab-xhs-classic').addEventListener('click', function () {
+    state.xhsTab = 'classic'; state.xhsExpanded = false; renderTracks();
+  });
+  document.getElementById('tab-xhs-today').addEventListener('click', function () {
+    state.xhsTab = 'today'; state.xhsExpanded = false; renderTracks();
+  });
+  document.getElementById('xhs-more').addEventListener('click', function () {
+    state.xhsExpanded = !state.xhsExpanded; renderTracks();
+  });
+  document.getElementById('bili-more').addEventListener('click', function () {
+    state.biliExpanded = !state.biliExpanded; renderTracks();
+  });
+  document.getElementById('dm-more').addEventListener('click', function () {
+    state.dmExpanded = !state.dmExpanded; renderHeatmap();
+  });
+  document.getElementById('gh-sort-btn').addEventListener('click', function () {
+    state.ghSort = state.ghSort === 'today' ? 'total' : 'today';
+    this.textContent = state.ghSort === 'today' ? '当前排序：今日新增 Star' : '当前排序：全网总星数';
+    renderGithub();
+  });
+
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    tweaks.theme = tweaks.theme === 'dark' ? 'light' : 'dark';
+    applyTweaks(true);
+  });
+
+  // Tweaks 面板控制
+  var twOpen = document.getElementById('tweaks-open');
+  var twPanel = document.getElementById('tweaks-panel');
+  var twClose = document.getElementById('tweaks-close');
+  twOpen.addEventListener('click', function () { twOpen.hidden = true; twPanel.hidden = false; });
+  twClose.addEventListener('click', function () { twPanel.hidden = true; twOpen.hidden = false; });
+
+  document.querySelectorAll('[data-tw-theme]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tweaks.theme = btn.getAttribute('data-tw-theme');
+      applyTweaks(true);
+    });
+  });
+  document.querySelectorAll('[data-tw-size]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tweaks.fontScale = Number(btn.getAttribute('data-tw-size'));
+      applyTweaks(true);
+    });
+  });
+  document.querySelectorAll('[data-tw-density]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tweaks.density = btn.getAttribute('data-tw-density');
+      state.xhsExpanded = tweaks.density === 'all';
+      state.biliExpanded = tweaks.density === 'all';
+      applyTweaks(true);
+      renderTracks();
+    });
+  });
+  document.getElementById('tweaks-reset').addEventListener('click', function () {
+    tweaks = Object.assign({}, DEFAULTS);
+    state.xhsExpanded = false;
+    state.biliExpanded = false;
+    try { localStorage.removeItem('comments_daily_tweaks'); } catch (e) {}
+    applyTweaks(false);
+    renderTracks();
+  });
+
+  renderHeaderAndMatrix();
+  renderTracks();
+  renderHeatmap();
+  renderGithub();
+  applyTweaks(false);
+})();
 </script>
-<script src="assets/charts.js"></script>
 </body>
 </html>

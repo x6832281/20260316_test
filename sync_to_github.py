@@ -56,6 +56,7 @@ def parse_xhs(path: Path) -> dict | None:
     head = re.search(r"评论总数: ([\d,]+) \(去重后入选 (\d+) 条, 最低 (\d+) 赞\)", text)
     if not head:
         return None
+    selected = int(head.group(2))
     entries = []
     pat = re.compile(
         r"^#(\d+)\s+\[([\d,]+) 赞\]\s+(\S+)\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*$\n"
@@ -72,10 +73,10 @@ def parse_xhs(path: Path) -> dict | None:
             "time": m.group(4), "content": content,
             "note": note, "note_likes": m.group("nl").strip(), "url": m.group("url"),
         })
-    if not entries:
+    if selected > 0 and not entries:
         return None
     return {
-        "total": to_int(head.group(1)), "selected": int(head.group(2)),
+        "total": to_int(head.group(1)), "selected": selected,
         "min_likes": int(head.group(3)), "entries": entries,
     }
 
@@ -327,6 +328,102 @@ def build_stats(data: dict, html_text: str) -> str:
     return "\n".join(lines)
 
 
+WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
+
+
+def weekday_cn(date_str: str) -> str:
+    try:
+        return WEEKDAYS[datetime.strptime(date_str, "%Y-%m-%d").weekday()]
+    except ValueError:
+        return ""
+
+
+def build_hero_v2(data: dict, date_str: str) -> str:
+    candidates = []
+    if data.get("xhs_classic"):
+        for e in data["xhs_classic"]["entries"]:
+            candidates.append(("xhs", "小红书", e["likes"], e["user"], e["content"],
+                               e["note"], f"笔记赞 {e['note_likes']}", e.get("url", "")))
+    if data.get("bili_comments"):
+        for e in data["bili_comments"]["entries"]:
+            candidates.append(("bili", "B站", e["likes"], e["user"], e["content"],
+                               e["video"], f"播放 {fmt_wan(e['view'])}", e.get("url", "")))
+    if not candidates:
+        raise ValueError("无可用头条数据")
+    tag_cls, plat, likes, user, text, src_title, extra, url = max(candidates, key=lambda c: c[2])
+
+    split_idx = max(text.rfind("，"), text.rfind("。"), text.rfind("？"))
+    if 4 < split_idx < len(text) - 3:
+        head_html = f'{esc(text[:split_idx + 1])}<span class="hl-mark">{esc(text[split_idx + 1:])}</span>'
+    else:
+        head_html = f'<span class="hl-mark">{esc(text)}</span>'
+
+    badge_cls = "badge xhs" if tag_cls == "xhs" else "badge"
+    gh_note = ""
+    if data.get("github") and data["github"]["entries"]:
+        top_gh = max(data["github"]["entries"], key=lambda g: g["stars_today"])
+        gh_note = f"；开源榜由 {esc(top_gh['repo'])}（+{top_gh['stars_today']:,} ★）领跑"
+
+    return (
+        '    <div class="spread-left" id="hero-spread">\n'
+        f'      <div class="spread-tag"><span class="{badge_cls}">头版高赞</span> {plat}热门内容评论区摘编</div>\n'
+        f'      <h1 class="spread-headline">「{head_html}」</h1>\n'
+        f'      <p class="editor-note">编者手记：{esc(date_str)} 全网最高赞落在 {plat}《{esc(cut(src_title, 26))}》（{esc(extra)}），{esc(user)} 收获 {likes:,} 次共鸣{gh_note}。</p>\n'
+        '      <div class="spread-meta">\n'
+        f'        <span>作者：<strong>{esc(user)}</strong> / 出自 {src_link(url, f"《{esc(cut(src_title, 28))}》")}</span>\n'
+        f'        <span class="spread-likes">♥ {likes:,} 赞</span>\n'
+        '      </div>\n'
+        '    </div>'
+    )
+
+
+def build_daily_data_js(data: dict, zh: dict, date_str: str, prev_html: str) -> str:
+    prev_obj = {}
+    m = re.search(r"window\.__DAILY_DATA__\s*=\s*(\{.*?\});", prev_html, re.S)
+    if m:
+        try:
+            prev_obj = json.loads(m.group(1))
+        except json.JSONDecodeError:
+            prev_obj = {}
+
+    out = dict(prev_obj)
+    out["date"] = date_str
+    out["weekday"] = weekday_cn(date_str)
+
+    xc = data.get("xhs_classic")
+    if xc:
+        out["xhs_total"] = xc["total"]
+        out["xhs_selected"] = xc["selected"]
+        out["xhs_min_likes"] = xc["min_likes"]
+        out["xhs"] = xc["entries"]
+
+    xt = data.get("xhs_today")
+    if xt is not None:
+        out["xhs_today_selected"] = xt["selected"]
+        out["xhs_today_min_likes"] = xt["min_likes"]
+        out["xhs_today"] = xt["entries"]
+
+    bc = data.get("bili_comments")
+    if bc:
+        out["bili_videos"] = bc["videos"]
+        out["bili_selected"] = bc["selected"]
+        out["bili_min_likes"] = bc["min_likes"]
+        out["bili"] = bc["entries"]
+
+    dm = data.get("danmaku")
+    if dm:
+        out["dm_videos"] = dm["videos"]
+        out["dm_total"] = dm["total"]
+        out["danmaku"] = dm["entries"]
+
+    gh = data.get("github")
+    if gh:
+        out["gh_count"] = gh["count"]
+        out["github"] = [dict(e, desc_zh=zh.get(e["repo"], "")) for e in gh["entries"]]
+
+    return "window.__DAILY_DATA__ = " + json.dumps(out, ensure_ascii=False) + ";"
+
+
 def build_hero(data: dict) -> str:
     candidates = []
     if data.get("xhs_classic"):
@@ -385,6 +482,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="日报自动同步 GitHub 并更新 Pages")
     ap.add_argument("--date", default=datetime.now().strftime("%Y-%m-%d"))
     ap.add_argument("--dry-run", action="store_true", help="只打印将要做的改动")
+    ap.add_argument("--no-push", action="store_true", help="只更新本地页面与数据，不执行 git commit/push")
     args = ap.parse_args()
 
     daily_dir = ROOT / "daily" / args.date
@@ -403,29 +501,40 @@ def main() -> int:
     idx_path = REPO / "index.html"
     text = idx_path.read_text(encoding="utf-8")
 
-    text = re.sub(r"数据日期 \d{4}-\d{2}-\d{2}", f"数据日期 {args.date}", text)
+    wd = weekday_cn(args.date)
+    text = re.sub(r"数据日期 \d{4}-\d{2}-\d{2}(?:\s+星期[一二三四五六日])?",
+                  f"数据日期 {args.date}" + (f" {wd}" if wd else ""), text)
     text = re.sub(r"以下为 \d{4}-\d{2}-\d{2} 实际采集结果", f"以下为 {args.date} 实际采集结果", text)
     text = re.sub(r"\d{4}-\d{2}-\d{2} 全站榜", f"{args.date} 全站榜", text)
     if data["danmaku"]:
         text = re.sub(r"跨 \d+ 个热门视频聚合", f"跨 {data['danmaku']['videos']} 个热门视频聚合", text)
 
-    text = replace_anchor(text, "STATS", build_stats(data, text))
-    if data["xhs_classic"] or data["bili_comments"]:
-        try:
-            text = replace_anchor(text, "HERO", build_hero(data))
-        except ValueError:
-            pass
-    if data["xhs_classic"]:
+    zh_path = ROOT / "gh_desc_zh.json"
+    zh = json.loads(zh_path.read_text(encoding="utf-8")) if zh_path.exists() else {}
+
+    if "<!-- SYNC:DATA -->" in text:
+        data_js = '<script id="daily-data">\n' + build_daily_data_js(data, zh, args.date, text) + "\n</script>"
+        text = replace_anchor(text, "DATA", data_js)
+
+    if "<!-- SYNC:HERO -->" in text:
+        if data["xhs_classic"] or data["bili_comments"]:
+            try:
+                hero_html = build_hero_v2(data, args.date) if 'id="hero-spread"' in text else build_hero(data)
+                text = replace_anchor(text, "HERO", hero_html)
+            except ValueError:
+                pass
+
+    if "<!-- SYNC:STATS -->" in text:
+        text = replace_anchor(text, "STATS", build_stats(data, text))
+    if "<!-- SYNC:CARD1 -->" in text and data["xhs_classic"]:
         text = replace_anchor(text, "CARD1", build_card1(data["xhs_classic"]))
-    if data["xhs_today"]:
+    if "<!-- SYNC:CARD2 -->" in text and data["xhs_today"] and data["xhs_today"]["entries"]:
         text = replace_anchor(text, "CARD2", build_card2(data["xhs_today"], args.date))
-    if data["bili_comments"]:
+    if "<!-- SYNC:CARD3 -->" in text and data["bili_comments"]:
         text = replace_anchor(text, "CARD3", build_card3(data["bili_comments"]))
-    if data["danmaku"]:
+    if "<!-- SYNC:CARD4 -->" in text and data["danmaku"]:
         text = replace_anchor(text, "CARD4", build_card4(data["danmaku"]))
-    if data["github"]:
-        zh_path = ROOT / "gh_desc_zh.json"
-        zh = json.loads(zh_path.read_text(encoding="utf-8")) if zh_path.exists() else {}
+    if "<!-- SYNC:GHTABLE -->" in text and data["github"]:
         text = replace_anchor(text, "GHTABLE", build_ghtable(data["github"], zh))
 
     charts_path = REPO / "assets" / "charts.js"
@@ -494,6 +603,10 @@ def main() -> int:
         (SITE_MIRROR / "hot-comments-site.html").write_text(text, encoding="utf-8", newline="")
         (SITE_MIRROR / "assets").mkdir(exist_ok=True)
         (SITE_MIRROR / "assets" / "charts.js").write_text(js, encoding="utf-8", newline="")
+
+    if args.no_push:
+        print("no-push 模式：已写入本地文件，跳过 git commit/push")
+        return 0
 
     ok, out = run_git("add", "-A")
     if not ok:

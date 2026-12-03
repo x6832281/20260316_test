@@ -1,300 +1,322 @@
 (function () {
-  // --- Chart 1: 今日全站最高赞评论 TOP 10 ---
+  // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "太感动了[大哭]明天上街，戴头盔的也罚二十", "value": 7769, "platform": "B站", "url": "https://www.bilibili.com/video/BV1Ps19zREjd"},
-    {"name": "这个图已经实现2/3了，什么时候实现全部？[星星眼]", "value": 6031, "platform": "B站", "url": "https://www.bilibili.com/video/BV1oa1SzYESK"},
-    {"name": "希望有力气和手段", "value": 5303, "platform": "B站", "url": "https://www.bilibili.com/video/BV1oa1SzYESK"},
-    {"name": "✋🏻[大哭]🤚🏻", "value": 4976, "platform": "B站", "url": "https://www.bilibili.com/video/BV1g31hzKE31"},
-    {"name": "前两天刚刚在上海偶遇康神，所以xlg在上海也有基地是吧", "value": 4542, "platform": "B站", "url": "https://www.bilibili.com/video/BV1FM1XzmEep"},
-    {"name": "这才是ai的意义，而不是生成蚁人走在紫色通道内的画面", "value": 4378, "platform": "B站", "url": "https://www.bilibili.com/video/BV1HY1GzMEBB"},
-    {"name": "看过其他视频，这个举报人有吸毒史。后面戒毒了。 所以对大麻一类的非常敏感，后面还…", "value": 4225, "platform": "B站", "url": "https://www.bilibili.com/video/BV13f12zEERX"},
-    {"name": "这才是音乐啊", "value": 4062, "platform": "B站", "url": "https://www.bilibili.com/video/BV1oa1SzYESK"},
+    {"name": "大扔男一见钟情后立马开屏，又是展示手工，又是畅聊原生家庭，笑得我", "value": 5567, "platform": "B站", "url": "https://www.bilibili.com/video/BV1Ga1ezEEFr"},
     {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "耶！", "value": 3561, "platform": "B站", "url": "https://www.bilibili.com/video/BV1ha1az6EBe"}
+    {"name": "这才是养眼的设计啊，而不是把裙子倒过来穿。", "value": 3385, "platform": "B站", "url": "https://www.bilibili.com/video/BV1As19zREpx"},
+    {"name": "太感动了😭明天上班带头盔的也罚二十", "value": 2679, "platform": "B站", "url": "https://www.bilibili.com/video/BV11t12zzEFG"},
+    {"name": "得亏有互联网，这技术放以前你不伺候个半年一年的够呛能教你[吃瓜]", "value": 2538, "platform": "B站", "url": "https://www.bilibili.com/video/BV1FR1azREJk"},
+    {"name": "去纽约肯定不能去景点 拉宝你是对的[给心心]", "value": 2495, "platform": "B站", "url": "https://www.bilibili.com/video/BV19g1vzHEMb"},
+    {"name": "中国人特有的讲悲痛的时候个个都是大文豪[大哭]", "value": 2305, "platform": "B站", "url": "https://www.bilibili.com/video/BV1zB1YzsESv"},
+    {"name": "这个有那味儿[呲牙]", "value": 2255, "platform": "B站", "url": "https://www.bilibili.com/video/BV1PX1izkE4w"},
+    {"name": "诶！强砸", "value": 1872, "platform": "B站", "url": "https://www.bilibili.com/video/BV1dhyrzME9J"},
+    {"name": "有时候不得不感慨科技和生产力的变化。这个视频如果放在18年，至少2000多万播放…", "value": 1665, "platform": "B站", "url": "https://www.bilibili.com/video/BV1dhyrzME9J"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "节哀", "value": 1053},
-    {"name": "这下听懂了", "value": 981},
-    {"name": "变得更强", "value": 525},
-    {"name": "【你无法粘贴此弹幕】", "value": 460},
-    {"name": "恭喜", "value": 243},
-    {"name": "加油", "value": 155},
-    {"name": "懂你意思", "value": 129},
-    {"name": "吓哭了", "value": 120},
-    {"name": "哔哩哔哩(゜-゜)つロ乾杯~-bilibili", "value": 114},
-    {"name": "注意力惊人", "value": 90},
-    {"name": "相信", "value": 82},
-    {"name": "妙啊", "value": 73}
+    {"name": "节哀", "value": 1049},
+    {"name": "变得更强", "value": 994},
+    {"name": "哔哩哔哩 ( ゜- ゜)つロ 乾杯~", "value": 629},
+    {"name": "古人", "value": 475},
+    {"name": "恭喜", "value": 386},
+    {"name": "谢谢老师", "value": 253},
+    {"name": "吸吸吸", "value": 197},
+    {"name": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibil…", "value": 194},
+    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 157},
+    {"name": "她不一样", "value": 129},
+    {"name": "够童", "value": 85},
+    {"name": "变得更强！", "value": 81}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
   var ghTrending = [
-    {"name": "elementalsouls/Claude-BugHunter", "value": 1587, "lang": "Python", "total": "31,782"},
-    {"name": "obra/superpowers", "value": 1022, "lang": "Shell", "total": "330,599"},
-    {"name": "cathrynlavery/diagram-design", "value": 897, "lang": "HTML", "total": "77,174"},
-    {"name": "XiaoYouChR/Ghost-Downloader-3", "value": 821, "lang": "Python", "total": "22,733"},
-    {"name": "firecrawl/firecrawl", "value": 814, "lang": "TypeScript", "total": "214,568"},
-    {"name": "zhouxiaoka/autoclip", "value": 799, "lang": "Python", "total": "20,218"},
-    {"name": "mvanhorn/last30days-skill", "value": 757, "lang": "Python", "total": "78,958"},
-    {"name": "jingyaogong/minimind", "value": 699, "lang": "Python", "total": "74,300"},
-    {"name": "HKUDS/CLI-Anything", "value": 618, "lang": "Python", "total": "69,443"},
-    {"name": "mjmirza/app-store-compliance", "value": 571, "lang": "Shell", "total": "10,206"}
+    {"name": "elementalsouls/Claude-BugHunter", "value": 1595, "lang": "Python", "total": "33,198"},
+    {"name": "obra/superpowers", "value": 973, "lang": "Shell", "total": "331,458"},
+    {"name": "firecrawl/firecrawl", "value": 839, "lang": "TypeScript", "total": "215,453"},
+    {"name": "cathrynlavery/diagram-design", "value": 809, "lang": "HTML", "total": "77,910"},
+    {"name": "zhouxiaoka/autoclip", "value": 790, "lang": "Python", "total": "20,999"},
+    {"name": "XiaoYouChR/Ghost-Downloader-3", "value": 771, "lang": "Python", "total": "23,557"},
+    {"name": "mvanhorn/last30days-skill", "value": 693, "lang": "Python", "total": "79,605"},
+    {"name": "HKUDS/CLI-Anything", "value": 577, "lang": "Python", "total": "69,989"},
+    {"name": "jingyaogong/minimind", "value": 557, "lang": "Python", "total": "74,832"},
+    {"name": "toeverything/AFFiNE", "value": 463, "lang": "TypeScript", "total": "81,763"}
   ].reverse();
 
   var chart1 = null, chart2 = null, chart3 = null;
 
-  function renderCharts() {
-    var style = getComputedStyle(document.documentElement);
-    var xhs = (style.getPropertyValue('--xhs') || '#C73E3A').trim();
-    var bili = (style.getPropertyValue('--bili') || '#2679B2').trim();
-    var gh = (style.getPropertyValue('--gh') || '#5A488A').trim();
-    var ink = (style.getPropertyValue('--ink') || '#1F1B18').trim();
-    var muted = (style.getPropertyValue('--muted') || '#615B54').trim();
-    var rule = (style.getPropertyValue('--rule') || '#E5E0D8').trim();
-    var paper = (style.getPropertyValue('--paper') || '#FAF8F5').trim();
-    var wash = (style.getPropertyValue('--wash') || '#F3EFE8').trim();
+  function escHtml(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
 
-    var tooltipBase = {
-      trigger: 'axis',
-      axisPointer: { type: 'shadow', shadowStyle: { color: wash, opacity: 0.6 } },
-      appendToBody: true,
-      backgroundColor: paper,
-      borderColor: rule,
+  function cut(s, n) {
+    return s.length > n ? s.slice(0, n) + '…' : s;
+  }
+
+  function getChartSources() {
+    var dd = window.__DAILY_DATA__;
+    if (!dd) {
+      return {
+        top10: topComments.slice(),
+        dm12: danmaku.slice().reverse(),
+        ghList: ghTrending.slice().map(function (g) {
+          return {
+            repo: g.name,
+            stars_today: g.value,
+            total_stars: Number(String(g.total || '0').replace(/,/g, '')) || 1000,
+            forks: 1000,
+            lang: g.lang,
+            url: 'https://github.com/' + g.name
+          };
+        })
+      };
+    }
+
+    var merged = [];
+    (dd.xhs || []).forEach(function (e) {
+      merged.push({ name: e.content, value: e.likes, platform: '小红书', url: e.url || '' });
+    });
+    (dd.bili || []).forEach(function (e) {
+      merged.push({ name: e.content, value: e.likes, platform: 'B站', url: e.url || '' });
+    });
+    merged.sort(function (a, b) { return b.value - a.value; });
+    var top10 = merged.slice(0, 10).reverse();
+
+    var dm12 = (dd.danmaku || []).slice(0, 12).map(function (d) {
+      return { name: d.text, value: d.count };
+    });
+
+    var ghList = (dd.github || []).slice();
+    return { top10: top10, dm12: dm12, ghList: ghList };
+  }
+
+  function renderCharts() {
+    if (typeof echarts === 'undefined') return;
+    var cs = getComputedStyle(document.documentElement);
+    var ink = (cs.getPropertyValue('--ink') || '#181A1C').trim();
+    var muted = (cs.getPropertyValue('--muted') || '#4A4E54').trim();
+    var card = (cs.getPropertyValue('--card') || '#FAFAF6').trim();
+    var ruleLight = (cs.getPropertyValue('--rule-light') || '#D7D7CE').trim();
+    var xhs = (cs.getPropertyValue('--xhs') || '#B42318').trim();
+    var bili = (cs.getPropertyValue('--bili') || '#1D5C96').trim();
+    var gh = (cs.getPropertyValue('--gh') || '#5A459C').trim();
+    var marker = (cs.getPropertyValue('--marker') || '#F2CC3D').trim();
+    var theme = document.documentElement.getAttribute('data-theme') || 'light';
+
+    var src = getChartSources();
+    var isMobile = window.innerWidth < 600;
+    var labelFont = "-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    var tooltipStyle = {
+      backgroundColor: card,
+      borderColor: ink,
       borderWidth: 1,
       padding: [10, 14],
-      textStyle: { color: ink, fontSize: 13, fontFamily: "-apple-system, 'PingFang SC', sans-serif" },
-      extraCssText: 'box-shadow: 0 8px 24px rgba(0,0,0,0.12); border-radius: 6px; backdrop-filter: blur(8px);'
+      textStyle: { color: ink, fontSize: 13 }
     };
 
-    var labelBase = {
-      show: true, position: 'right',
-      color: muted, fontSize: 12,
-      fontFamily: "'JetBrainsMono', -apple-system, sans-serif"
-    };
-
-    // --- Chart 1: 今日全站最高赞评论 TOP 10 ---
+    // --- Chart 1: 全站高赞评论 TOP 10 ---
     var el1 = document.getElementById('chart-top-comments');
     if (el1) {
       if (!chart1) {
         chart1 = echarts.init(el1, null, { renderer: 'svg' });
-        chart1.on('click', function (params) {
-          if (params.data && params.data.url) {
-            window.open(params.data.url, '_blank', 'noopener');
-          }
+        chart1.on('click', function (p) {
+          if (p.data && p.data.url) window.open(p.data.url, '_blank', 'noopener');
         });
       }
       chart1.setOption({
         animation: false,
-        tooltip: Object.assign({}, tooltipBase, {
-          formatter: function (params) {
-            var p = params[0];
+        tooltip: Object.assign({ trigger: 'axis' }, tooltipStyle, {
+          formatter: function (ps) {
+            var p = ps[0];
             var col = p.data.platform === '小红书' ? xhs : bili;
-            return '<span style="font-weight:700;color:' + col + '">' +
-                   p.data.platform + '</span> · <span style="font-weight:700">' + p.data.likes + ' 赞</span><br>' +
-                   '<span style="font-size:12.5px;opacity:0.9;margin-top:6px;display:inline-block;max-width:340px;line-height:1.5;white-space:normal">' +
-                   (p.data.full || p.name) + '</span>';
+            return '<b style="color:' + col + '">' + escHtml(p.data.platform) + ' · ♥ ' + p.value.toLocaleString() + '</b><br>' +
+              '<span style="display:inline-block;max-width:320px;white-space:normal;line-height:1.5;margin-top:4px">' + escHtml(p.data.full) + '</span>';
           }
         }),
-        grid: { left: 8, right: 88, top: 12, bottom: 12, containLabel: true },
+        grid: { left: 8, right: isMobile ? 54 : 64, top: 10, bottom: 20, containLabel: true },
         xAxis: {
           type: 'value',
-          axisLabel: { color: muted, fontFamily: "'JetBrainsMono', monospace", fontSize: 11 },
-          splitLine: { lineStyle: { color: rule, type: [3, 4], dashOffset: 1 } }
+          axisLabel: { color: muted, fontFamily: labelFont, fontSize: 12 },
+          splitLine: { lineStyle: { color: ruleLight } }
         },
         yAxis: {
           type: 'category',
-          data: topComments.map(function (d) { return d.name; }),
-          axisLabel: {
-            color: ink, fontSize: 12.5,
-            width: 360, overflow: 'truncate',
-            formatter: function (v) { return v.length > 26 ? v.slice(0, 26) + '…' : v; }
-          },
-          axisLine: { lineStyle: { color: rule } },
+          data: src.top10.map(function (d) { return cut(d.name, isMobile ? 11 : 20); }),
+          axisLabel: { color: ink, fontSize: 12.5, fontFamily: labelFont },
+          axisLine: { lineStyle: { color: ink } },
           axisTick: { show: false }
         },
         series: [{
           type: 'bar',
-          data: topComments.map(function (d) {
-            var col = d.platform === '小红书' ? xhs : bili;
+          barMaxWidth: 18,
+          data: src.top10.map(function (d) {
             return {
               value: d.value,
-              platform: d.platform,
               full: d.name,
-              likes: d.value.toLocaleString(),
+              platform: d.platform,
               url: d.url || '',
-              itemStyle: {
-                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                  { offset: 0, color: col + '44' },
-                  { offset: 1, color: col }
-                ]),
-                borderColor: col,
-                borderWidth: 0.8,
-                borderRadius: [0, 4, 4, 0]
-              },
-              emphasis: {
-                itemStyle: {
-                  color: col,
-                  shadowBlur: 8,
-                  shadowColor: col + '66'
-                }
-              }
+              itemStyle: { color: d.platform === '小红书' ? xhs : bili }
             };
           }),
-          label: Object.assign({}, labelBase, {
-            formatter: function (p) { return p.data.likes + ' 赞'; }
-          }),
-          barMaxWidth: 18
+          label: {
+            show: true,
+            position: 'right',
+            color: ink,
+            fontFamily: labelFont,
+            fontSize: 12,
+            formatter: function (p) { return p.value.toLocaleString(); }
+          }
         }]
-      });
+      }, true);
     }
 
-    // --- Chart 2: B站热门弹幕频次 TOP 12 ---
+    // --- Chart 2: B站热门弹幕面积占比 (Treemap) ---
     var el2 = document.getElementById('chart-danmaku');
     if (el2) {
       if (!chart2) {
         chart2 = echarts.init(el2, null, { renderer: 'svg' });
       }
+      var isDark = theme === 'dark';
       chart2.setOption({
         animation: false,
-        tooltip: Object.assign({}, tooltipBase, {
-          formatter: function (params) {
-            var p = params[0];
-            return '<span style="font-weight:700;color:' + bili + '">热门弹幕</span><br>' +
-                   '<span style="font-size:13px;font-weight:600">' + p.name + '</span> · <b>' + p.value.toLocaleString() + ' 次</b>';
+        tooltip: Object.assign({ trigger: 'item' }, tooltipStyle, {
+          formatter: function (p) {
+            return '弹幕「<b>' + escHtml(p.data.full) + '</b>」<br>出现 <b>' + p.value.toLocaleString() + '</b> 次';
           }
         }),
-        grid: { left: 8, right: 88, top: 12, bottom: 12, containLabel: true },
-        xAxis: {
-          type: 'value',
-          axisLabel: { color: muted, fontFamily: "'JetBrainsMono', monospace", fontSize: 11 },
-          splitLine: { lineStyle: { color: rule, type: [3, 4], dashOffset: 1 } }
-        },
-        yAxis: {
-          type: 'category',
-          data: danmaku.map(function (d) { return d.name; }),
-          axisLabel: { color: ink, fontSize: 12.5 },
-          axisLine: { lineStyle: { color: rule } },
-          axisTick: { show: false }
-        },
         series: [{
-          type: 'bar',
-          data: danmaku.map(function (d) {
+          type: 'treemap',
+          width: '100%',
+          height: '100%',
+          roam: false,
+          nodeClick: false,
+          breadcrumb: { show: false },
+          itemStyle: { borderColor: card, borderWidth: 2, gapWidth: 2 },
+          label: { show: true, fontSize: 12.5, overflow: 'truncate', ellipsis: '…' },
+          data: src.dm12.map(function (d, idx) {
+            var bg, tc;
+            if (isDark) {
+              bg = idx === 0 ? '#EAECE8' : (idx < 4 ? marker : (idx < 8 ? '#2A303C' : '#1F242E'));
+              tc = idx < 4 ? '#131518' : '#EAECE8';
+            } else {
+              bg = idx === 0 ? '#181A1C' : (idx < 4 ? marker : (idx < 8 ? '#E7DFC6' : '#DCE4EC'));
+              tc = idx === 0 ? '#FAFAF6' : '#181A1C';
+            }
             return {
+              name: cut(d.name, 9),
+              full: d.name,
               value: d.value,
-              itemStyle: {
-                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                  { offset: 0, color: bili + (d.value > 300 ? '44' : '22') },
-                  { offset: 1, color: bili + (d.value > 300 ? 'ff' : 'bb') }
-                ]),
-                borderColor: bili,
-                borderWidth: d.value > 300 ? 0.8 : 0.4,
-                borderRadius: [0, 4, 4, 0]
-              },
-              emphasis: {
-                itemStyle: {
-                  color: bili,
-                  shadowBlur: 8,
-                  shadowColor: bili + '66'
-                }
+              itemStyle: { color: bg },
+              label: {
+                color: tc,
+                fontWeight: idx < 4 ? 700 : 500,
+                formatter: idx < 8 ? '{b}\n{c}次' : '{b}'
               }
             };
-          }),
-          label: Object.assign({}, labelBase, {
-            formatter: function (p) { return p.value.toLocaleString() + ' 次'; }
-          }),
-          barMaxWidth: 18
+          })
         }]
-      });
+      }, true);
     }
 
-    // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
+    // --- Chart 3: GitHub Trending 今日新增 × 总星数象限 ---
     var el3 = document.getElementById('chart-github');
     if (el3) {
       if (!chart3) {
         chart3 = echarts.init(el3, null, { renderer: 'svg' });
+        chart3.on('click', function (p) {
+          if (p.data && p.data.url) window.open(p.data.url, '_blank', 'noopener');
+        });
       }
       chart3.setOption({
         animation: false,
-        tooltip: Object.assign({}, tooltipBase, {
-          formatter: function (params) {
-            var p = params[0];
-            return '<span style="font-weight:700;color:' + gh + '">' + p.data.repo + '</span><br>' +
-                   '今日新增 <b>+' + p.value.toLocaleString() + ' Star</b> · ' + p.data.lang +
-                   (p.data.total ? '<br><span style="opacity:0.8;font-size:12px">全网总星数 ' + p.data.total + '</span>' : '');
+        tooltip: Object.assign({ trigger: 'item' }, tooltipStyle, {
+          formatter: function (p) {
+            var d = p.data;
+            return '<b style="color:' + gh + '">' + escHtml(d.repo) + '</b> (' + escHtml(d.lang) + ')<br>' +
+              '今日新增 <b>+' + d.value[1].toLocaleString() + ' ★</b> / 总星 ' + d.value[0].toLocaleString() +
+              (d.forks ? ' / Fork ' + d.forks.toLocaleString() : '');
           }
         }),
-        grid: { left: 8, right: 96, top: 12, bottom: 12, containLabel: true },
+        grid: { left: isMobile ? 46 : 56, right: 24, top: 28, bottom: 44 },
         xAxis: {
-          type: 'value',
-          axisLabel: { color: muted, fontFamily: "'JetBrainsMono', monospace", fontSize: 11 },
-          splitLine: { lineStyle: { color: rule, type: [3, 4], dashOffset: 1 } }
+          type: 'log',
+          name: '全网总星数（对数坐标）',
+          nameLocation: 'middle',
+          nameGap: 26,
+          nameTextStyle: { color: muted, fontSize: 12 },
+          axisLabel: {
+            color: muted,
+            fontFamily: labelFont,
+            fontSize: 12,
+            formatter: function (v) { return v >= 10000 ? (v / 10000) + '万' : v; }
+          },
+          splitLine: { lineStyle: { color: ruleLight } }
         },
         yAxis: {
-          type: 'category',
-          data: ghTrending.map(function (d) { return d.name; }),
-          axisLabel: { color: ink, fontSize: 12, fontFamily: "'JetBrainsMono', monospace" },
-          axisLine: { lineStyle: { color: rule } },
-          axisTick: { show: false }
+          type: 'value',
+          name: '今日 +Star',
+          nameTextStyle: { color: muted, fontSize: 12 },
+          axisLabel: { color: muted, fontFamily: labelFont, fontSize: 12 },
+          splitLine: { lineStyle: { color: ruleLight } }
         },
         series: [{
-          type: 'bar',
-          data: ghTrending.map(function (d) {
+          type: 'scatter',
+          labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
+          data: src.ghList.map(function (g) {
+            var forks = g.forks || 1000;
             return {
-              value: d.value,
-              repo: d.name,
-              lang: d.lang,
-              total: d.total,
+              value: [Math.max(100, g.total_stars), g.stars_today],
+              repo: g.repo,
+              lang: g.lang || '—',
+              forks: forks,
+              url: g.url || ('https://github.com/' + g.repo),
+              symbolSize: Math.max(12, Math.min(38, Math.sqrt(forks) * 0.25 + 8)),
               itemStyle: {
-                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                  { offset: 0, color: gh + (d.value > 1000 ? '44' : '22') },
-                  { offset: 1, color: gh + (d.value > 1000 ? 'ff' : 'bb') }
-                ]),
-                borderColor: gh,
-                borderWidth: d.value > 1000 ? 0.8 : 0.4,
-                borderRadius: [0, 4, 4, 0]
-              },
-              emphasis: {
-                itemStyle: {
-                  color: gh,
-                  shadowBlur: 8,
-                  shadowColor: gh + '66'
-                }
+                color: g.stars_today >= 800 ? xhs : gh,
+                opacity: 0.86,
+                borderColor: ink,
+                borderWidth: 1.2
               }
             };
           }),
-          label: Object.assign({}, labelBase, {
-            formatter: function (p) { return '+' + p.value.toLocaleString() + ' ★'; }
-          }),
-          barMaxWidth: 18
+          label: {
+            show: true,
+            position: 'top',
+            fontSize: 12,
+            fontFamily: labelFont,
+            color: ink,
+            formatter: function (p) {
+              return p.data.value[1] >= 810 || p.data.value[0] >= 200000 ? p.data.repo.split('/')[1] : '';
+            }
+          }
         }]
-      });
+      }, true);
     }
   }
 
-  // Initial render
+  window.renderDailyCharts = renderCharts;
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', renderCharts);
   } else {
     renderCharts();
   }
 
-  // Resize handler
   window.addEventListener('resize', function () {
     if (chart1) chart1.resize();
     if (chart2) chart2.resize();
     if (chart3) chart3.resize();
   });
 
-  // Watch for theme changes on html attribute
   var observer = new MutationObserver(function (mutations) {
     mutations.forEach(function (m) {
-      if (m.attributeName === 'data-theme') {
+      if (m.attributeName === 'data-theme' || m.attributeName === 'data-font-scale') {
         renderCharts();
       }
     });
   });
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-font-scale'] });
   window.addEventListener('themeChanged', renderCharts);
 })();
