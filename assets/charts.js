@@ -1,46 +1,46 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "库洛的当务之急是加一个dps显示，这才是核心玩法", "value": 13672, "platform": "B站", "url": "https://www.bilibili.com/video/BV1Y11kzrEMd"},
-    {"name": "✋🏻[大哭]🤚🏻", "value": 7316, "platform": "B站", "url": "https://www.bilibili.com/video/BV1g31hzKE31"},
-    {"name": "这个图已经实现2/3了，什么时候实现全部？[星星眼]", "value": 6302, "platform": "B站", "url": "https://www.bilibili.com/video/BV1oa1SzYESK"},
-    {"name": "希望有力气和手段", "value": 5890, "platform": "B站", "url": "https://www.bilibili.com/video/BV1oa1SzYESK"},
-    {"name": "Wow", "value": 4782, "platform": "B站", "url": "https://www.bilibili.com/video/BV12j1kzhEDu"},
-    {"name": "前两天刚刚在上海偶遇康神，所以xlg在上海也有基地是吧", "value": 4722, "platform": "B站", "url": "https://www.bilibili.com/video/BV1FM1XzmEep"},
-    {"name": "这才是音乐啊", "value": 4399, "platform": "B站", "url": "https://www.bilibili.com/video/BV1oa1SzYESK"},
-    {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "尊重你的选择，再见到贤，一定要再见啊[Mygo表情包_大哭]", "value": 3404, "platform": "B站", "url": "https://www.bilibili.com/video/BV1mgkkz9EgY"},
-    {"name": "xlg纸面数据很豪华，不知道真打起比赛会咋样，还得看看队伍的化学反应[吃瓜]", "value": 3196, "platform": "B站", "url": "https://www.bilibili.com/video/BV1FM1XzmEep"}
+    {"name": "冷知识：神之心将交由摩拉克斯使用，是怕我们过不了海灯节", "value": 13223, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
+    {"name": "你现在的当务之急是给这个纸壳子套个这个皮肤，然后让它在水上转起来[doge]", "value": 6516, "platform": "B站", "url": "https://www.bilibili.com/video/BV1GEkrz8EJo"},
+    {"name": "出来以后以为网贷是免费领钱的地方[笑哭]", "value": 5347, "platform": "B站", "url": "https://www.bilibili.com/video/BV1EJ1ez4E5G"},
+    {"name": "那个高跷和下一个接衣服的镜头真的好搭,这个视频思路天才来的", "value": 4273, "platform": "B站", "url": "https://www.bilibili.com/video/BV1tRkyzaEgi"},
+    {"name": "意气风发啊用的新模型就是[doge_金箍]", "value": 4024, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
+    {"name": "一开始没有火神之心，会不会真的是靠反主和空执的帮助，在另外一个时空找到了火神之心", "value": 3857, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
+    {"name": "男子出来后看到房东", "value": 3774, "platform": "B站", "url": "https://www.bilibili.com/video/BV1EJ1ez4E5G"},
+    {"name": "完美的解决了兄弟在河中间上厕所没纸的问题[思考][思考][思考]", "value": 2571, "platform": "B站", "url": "https://www.bilibili.com/video/BV1GEkrz8EJo"},
+    {"name": "各位指挥官、漂泊者、燃烧者报道[鸣潮2周年同人绘画_对的]来见证历史辣[鸣潮·致…", "value": 2457, "platform": "B站", "url": "https://www.bilibili.com/video/BV1Y11kzrEMd"},
+    {"name": "摇滚不死，但是玲珑死了，玲珑还是不够摇滚[OK]", "value": 2022, "platform": "B站", "url": "https://www.bilibili.com/video/BV1c3kpzpEFx"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "这下听懂了", "value": 954},
-    {"name": "合影", "value": 805},
-    {"name": "谢谢老师", "value": 571},
-    {"name": "哔哩哔哩 ( ゜- ゜)つロ 乾杯~", "value": 396},
-    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 335},
-    {"name": "见证历史", "value": 299},
-    {"name": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibil…", "value": 297},
-    {"name": "《 起 飞 》", "value": 249},
-    {"name": "早日康复", "value": 217},
-    {"name": "一切顺利", "value": 107},
-    {"name": "阿姨早日康复", "value": 106},
-    {"name": "懂你意思", "value": 97}
+    {"name": "谢谢老师", "value": 996},
+    {"name": "合影", "value": 978},
+    {"name": "《 起 飞 》", "value": 720},
+    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 607},
+    {"name": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibil…", "value": 457},
+    {"name": "我们终将重逢", "value": 388},
+    {"name": "哔哩哔哩 ( ゜- ゜)つロ 乾杯~", "value": 345},
+    {"name": "吓哭了", "value": 320},
+    {"name": "助力百万", "value": 184},
+    {"name": "逝者安息", "value": 164},
+    {"name": "下一季见！", "value": 83},
+    {"name": "rip", "value": 81}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
   var ghTrending = [
-    {"name": "elementalsouls/Claude-BugHunter", "value": 1422, "lang": "Python", "total": "34,486"},
-    {"name": "firecrawl/firecrawl", "value": 966, "lang": "TypeScript", "total": "216,273"},
-    {"name": "obra/superpowers", "value": 904, "lang": "Shell", "total": "332,277"},
-    {"name": "XiaoYouChR/Ghost-Downloader-3", "value": 833, "lang": "Python", "total": "24,284"},
-    {"name": "cathrynlavery/diagram-design", "value": 759, "lang": "HTML", "total": "78,594"},
-    {"name": "zhouxiaoka/autoclip", "value": 694, "lang": "Python", "total": "21,588"},
-    {"name": "mvanhorn/last30days-skill", "value": 689, "lang": "Python", "total": "80,237"},
-    {"name": "HKUDS/CLI-Anything", "value": 585, "lang": "Python", "total": "70,559"},
-    {"name": "jingyaogong/minimind", "value": 513, "lang": "Python", "total": "75,300"},
-    {"name": "google-labs-code/stitch-skills", "value": 490, "lang": "TypeScript", "total": "16,143"}
+    {"name": "Niko1221/Strata", "value": 787, "lang": "C++", "total": "51,402"},
+    {"name": "mattpocock/skills", "value": 694, "lang": "Shell", "total": "339,970"},
+    {"name": "VoltAgent/awesome-design-md", "value": 687, "lang": "—", "total": "133,960"},
+    {"name": "Alishahryar1/free-claude-code", "value": 388, "lang": "Python", "total": "76,847"},
+    {"name": "cursor/plugins", "value": 276, "lang": "TypeScript", "total": "21,767"},
+    {"name": "thesysdev/openui", "value": 231, "lang": "TypeScript", "total": "17,640"},
+    {"name": "unslothai/unsloth", "value": 175, "lang": "Python", "total": "80,950"},
+    {"name": "ggml-org/llama.cpp", "value": 169, "lang": "C++", "total": "137,379"},
+    {"name": "ChromeDevTools/chrome-devtools-mcp", "value": 158, "lang": "TypeScript", "total": "60,770"},
+    {"name": "ArnasDon/wacrm", "value": 156, "lang": "TypeScript", "total": "3,050"}
   ].reverse();
 
   var chart1 = null, chart2 = null, chart3 = null;

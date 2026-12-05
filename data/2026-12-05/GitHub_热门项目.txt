@@ -1,0 +1,74 @@
+﻿============================================================
+GitHub Trending 今日热门项目
+项目数: 14 | 生成时间: 2026-12-05 19:11:51
+============================================================
+
+#1  Infisical/infisical
+    今日 +66 星 | 总星 31,568 | Fork 2,632 | TypeScript
+    简介: Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.
+    链接: https://github.com/Infisical/infisical
+
+#2  jundot/omlx
+    今日 +75 星 | 总星 24,305 | Fork 2,287 | Python
+    简介: LLM inference server with continuous batching &amp; SSD caching for Apple Silicon — managed from the macOS menu bar
+    链接: https://github.com/jundot/omlx
+
+#3  unslothai/unsloth
+    今日 +175 星 | 总星 80,950 | Fork 7,583 | Python
+    简介: Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.
+    链接: https://github.com/unslothai/unsloth
+
+#4  mattpocock/skills
+    今日 +694 星 | 总星 339,970 | Fork 28,794 | Shell
+    简介: Skills for Real Engineers. Straight from my .agents directory.
+    链接: https://github.com/mattpocock/skills
+
+#5  bitcoin/bitcoin
+    今日 +49 星 | 总星 91,160 | Fork 39,584 | C++
+    简介: Bitcoin Core integration/staging tree
+    链接: https://github.com/bitcoin/bitcoin
+
+#6  Niko1221/Strata
+    今日 +787 星 | 总星 51,402 | Fork 5,894 | C++
+    简介: Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.
+    链接: https://github.com/Niko1221/Strata
+
+#7  ggml-org/llama.cpp
+    今日 +169 星 | 总星 137,379 | Fork 26,563 | C++
+    简介: LLM inference in C/C++
+    链接: https://github.com/ggml-org/llama.cpp
+
+#8  cursor/plugins
+    今日 +276 星 | 总星 21,767 | Fork 2,683 | TypeScript
+    简介: Cursor plugin specification and official plugins
+    链接: https://github.com/cursor/plugins
+
+#9  thesysdev/openui
+    今日 +231 星 | 总星 17,640 | Fork 1,252 | TypeScript
+    简介: The Open Standard for Generative UI
+    链接: https://github.com/thesysdev/openui
+
+#10  Alishahryar1/free-claude-code
+    今日 +388 星 | 总星 76,847 | Fork 11,966 | Python
+    简介: Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)
+    链接: https://github.com/Alishahryar1/free-claude-code
+
+#11  figma/mcp-server-guide
+    今日 +7 星 | 总星 2,282 | Fork 230 | Python
+    简介: A guide on how to use the Figma MCP server
+    链接: https://github.com/figma/mcp-server-guide
+
+#12  ChromeDevTools/chrome-devtools-mcp
+    今日 +158 星 | 总星 60,770 | Fork 4,956 | TypeScript
+    简介: Chrome DevTools for coding agents
+    链接: https://github.com/ChromeDevTools/chrome-devtools-mcp
+
+#13  VoltAgent/awesome-design-md
+    今日 +687 星 | 总星 133,960 | Fork 14,680
+    简介: A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.
+    链接: https://github.com/VoltAgent/awesome-design-md
+
+#14  ArnasDon/wacrm
+    今日 +156 星 | 总星 3,050 | Fork 7,245 | TypeScript
+    简介: Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.
+    链接: https://github.com/ArnasDon/wacrm
