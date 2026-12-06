@@ -1,32 +1,32 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "冷知识：神之心将交由摩拉克斯使用，是怕我们过不了海灯节", "value": 13223, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
-    {"name": "你现在的当务之急是给这个纸壳子套个这个皮肤，然后让它在水上转起来[doge]", "value": 6516, "platform": "B站", "url": "https://www.bilibili.com/video/BV1GEkrz8EJo"},
-    {"name": "出来以后以为网贷是免费领钱的地方[笑哭]", "value": 5347, "platform": "B站", "url": "https://www.bilibili.com/video/BV1EJ1ez4E5G"},
-    {"name": "那个高跷和下一个接衣服的镜头真的好搭,这个视频思路天才来的", "value": 4273, "platform": "B站", "url": "https://www.bilibili.com/video/BV1tRkyzaEgi"},
-    {"name": "意气风发啊用的新模型就是[doge_金箍]", "value": 4024, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
-    {"name": "一开始没有火神之心，会不会真的是靠反主和空执的帮助，在另外一个时空找到了火神之心", "value": 3857, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
-    {"name": "男子出来后看到房东", "value": 3774, "platform": "B站", "url": "https://www.bilibili.com/video/BV1EJ1ez4E5G"},
-    {"name": "完美的解决了兄弟在河中间上厕所没纸的问题[思考][思考][思考]", "value": 2571, "platform": "B站", "url": "https://www.bilibili.com/video/BV1GEkrz8EJo"},
-    {"name": "各位指挥官、漂泊者、燃烧者报道[鸣潮2周年同人绘画_对的]来见证历史辣[鸣潮·致…", "value": 2457, "platform": "B站", "url": "https://www.bilibili.com/video/BV1Y11kzrEMd"},
-    {"name": "摇滚不死，但是玲珑死了，玲珑还是不够摇滚[OK]", "value": 2022, "platform": "B站", "url": "https://www.bilibili.com/video/BV1c3kpzpEFx"}
+    {"name": "注意：机器人的三个部分是可以独立操纵移动的，也就是说你宏哥的雷霆大脑能同时开三线…", "value": 9761, "platform": "B站", "url": "https://www.bilibili.com/video/BV1KikCzdEk1"},
+    {"name": "目前钟离的身份推断如下：", "value": 7625, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
+    {"name": "出来以后以为网贷是免费领钱的地方[笑哭]", "value": 7515, "platform": "B站", "url": "https://www.bilibili.com/video/BV1EJ1ez4E5G"},
+    {"name": "一秒就接受了有个雷霆黑衣人在自己门前跳舞[笑哭]", "value": 6966, "platform": "B站", "url": "https://www.bilibili.com/video/BV1takazfERb"},
+    {"name": "女皇陛下的武器是弓，身为至冬堡的主人 简称：冰弓主", "value": 5367, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
+    {"name": "攻略已提炼", "value": 5111, "platform": "B站", "url": "https://www.bilibili.com/video/BV1Y5CwzXEMk"},
+    {"name": "上海不愧是魔都，连小小打印店都能请到世界第一网红做地推。", "value": 4869, "platform": "B站", "url": "https://www.bilibili.com/video/BV1takazfERb"},
+    {"name": "说起来某季节性up是不是快复活了", "value": 4836, "platform": "B站", "url": "https://www.bilibili.com/video/BV1241vz6EE3"},
+    {"name": "一开始没有火神之心，会不会真的是靠反主和空执的帮助，在另外一个时空找到了火神之心", "value": 4214, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
+    {"name": "为什么不出二 不是还有家人没死呢吗", "value": 4199, "platform": "B站", "url": "https://www.bilibili.com/video/BV1KikCzdEk1"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "谢谢老师", "value": 996},
-    {"name": "合影", "value": 978},
-    {"name": "《 起 飞 》", "value": 720},
-    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 607},
-    {"name": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibil…", "value": 457},
-    {"name": "我们终将重逢", "value": 388},
-    {"name": "哔哩哔哩 ( ゜- ゜)つロ 乾杯~", "value": 345},
-    {"name": "吓哭了", "value": 320},
-    {"name": "助力百万", "value": 184},
-    {"name": "逝者安息", "value": 164},
-    {"name": "下一季见！", "value": 83},
-    {"name": "rip", "value": 81}
+    {"name": "欢迎回家", "value": 1444},
+    {"name": "谢谢老师", "value": 1116},
+    {"name": "《 起 飞 》", "value": 929},
+    {"name": "精彩", "value": 832},
+    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 586},
+    {"name": "我们终将重逢", "value": 561},
+    {"name": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibil…", "value": 437},
+    {"name": "哔哩哔哩 ( ゜- ゜)つロ 乾杯~", "value": 392},
+    {"name": "吓哭了", "value": 336},
+    {"name": "讲究", "value": 323},
+    {"name": "逝者安息", "value": 307},
+    {"name": "过年了", "value": 287}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
