@@ -1,0 +1,63 @@
+﻿============================================================
+GitHub Trending 今日热门项目
+项目数: 12 | 生成时间: 2026-12-07 09:23:57
+============================================================
+
+#1  Niko1221/Strata
+    今日 +1170 星 | 总星 53,937 | Fork 6,213 | C++
+    简介: Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.
+    链接: https://github.com/Niko1221/Strata
+
+#2  bitcoin/bitcoin
+    今日 +276 星 | 总星 91,707 | Fork 39,717 | C++
+    简介: Bitcoin Core integration/staging tree
+    链接: https://github.com/bitcoin/bitcoin
+
+#3  andrewyng/openworker
+    今日 +427 星 | 总星 21,383 | Fork 3,127 | Python
+    链接: https://github.com/andrewyng/openworker
+
+#4  jundot/omlx
+    今日 +306 星 | 总星 24,763 | Fork 2,425 | Python
+    简介: LLM inference server with continuous batching &amp; SSD caching for Apple Silicon — managed from the macOS menu bar
+    链接: https://github.com/jundot/omlx
+
+#5  jesdga95/basalt
+    今日 +304 星 | 总星 3,429 | Fork 623 | C++
+    简介: Local inference engine optimized for NVIDIA Blackwell
+    链接: https://github.com/jesdga95/basalt
+
+#6  Infisical/infisical
+    今日 +702 星 | 总星 32,603 | Fork 2,794 | TypeScript
+    简介: Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.
+    链接: https://github.com/Infisical/infisical
+
+#7  ChromeDevTools/chrome-devtools-mcp
+    今日 +405 星 | 总星 61,357 | Fork 5,094 | TypeScript
+    简介: Chrome DevTools for coding agents
+    链接: https://github.com/ChromeDevTools/chrome-devtools-mcp
+
+#8  RinDig/icm-architect
+    今日 +2723 星 | 总星 7,339 | Fork 641 | Python
+    简介: Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one
+    链接: https://github.com/RinDig/icm-architect
+
+#9  unslothai/unsloth
+    今日 +476 星 | 总星 81,680 | Fork 7,732 | Python
+    简介: Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.
+    链接: https://github.com/unslothai/unsloth
+
+#10  thesysdev/openui
+    今日 +1056 星 | 总星 19,340 | Fork 1,428 | TypeScript
+    简介: The Open Standard for Generative UI
+    链接: https://github.com/thesysdev/openui
+
+#11  ArnasDon/wacrm
+    今日 +357 星 | 总星 3,590 | Fork 7,462 | TypeScript
+    简介: Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.
+    链接: https://github.com/ArnasDon/wacrm
+
+#12  BitterSecurity/Decepticon
+    今日 +73 星 | 总星 7,846 | Fork 1,566 | Python
+    简介: Autonomous Hacking Agent for Red Team
+    链接: https://github.com/BitterSecurity/Decepticon

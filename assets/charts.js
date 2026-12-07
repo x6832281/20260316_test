@@ -1,46 +1,46 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "注意：机器人的三个部分是可以独立操纵移动的，也就是说你宏哥的雷霆大脑能同时开三线…", "value": 9761, "platform": "B站", "url": "https://www.bilibili.com/video/BV1KikCzdEk1"},
-    {"name": "目前钟离的身份推断如下：", "value": 7625, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
-    {"name": "出来以后以为网贷是免费领钱的地方[笑哭]", "value": 7515, "platform": "B站", "url": "https://www.bilibili.com/video/BV1EJ1ez4E5G"},
-    {"name": "一秒就接受了有个雷霆黑衣人在自己门前跳舞[笑哭]", "value": 6966, "platform": "B站", "url": "https://www.bilibili.com/video/BV1takazfERb"},
-    {"name": "女皇陛下的武器是弓，身为至冬堡的主人 简称：冰弓主", "value": 5367, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
-    {"name": "攻略已提炼", "value": 5111, "platform": "B站", "url": "https://www.bilibili.com/video/BV1Y5CwzXEMk"},
-    {"name": "上海不愧是魔都，连小小打印店都能请到世界第一网红做地推。", "value": 4869, "platform": "B站", "url": "https://www.bilibili.com/video/BV1takazfERb"},
-    {"name": "说起来某季节性up是不是快复活了", "value": 4836, "platform": "B站", "url": "https://www.bilibili.com/video/BV1241vz6EE3"},
-    {"name": "一开始没有火神之心，会不会真的是靠反主和空执的帮助，在另外一个时空找到了火神之心", "value": 4214, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eTkxzQEo7"},
-    {"name": "为什么不出二 不是还有家人没死呢吗", "value": 4199, "platform": "B站", "url": "https://www.bilibili.com/video/BV1KikCzdEk1"}
+    {"name": "上海不愧是魔都，连小小打印店都能请到世界第一网红做地推。", "value": 6762, "platform": "B站", "url": "https://www.bilibili.com/video/BV1takazfERb"},
+    {"name": "后面预判弹幕这段说得太好了。。。", "value": 6588, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
+    {"name": "权益要自己争取，正确的", "value": 6083, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qRCPzPENa"},
+    {"name": "你狐主任不愧是科普界的goat[doge_金箍]都猜到弹幕会说什么", "value": 4803, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
+    {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
+    {"name": "这个和藏狐共生的鸟是什么啊[星星眼]", "value": 3311, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
+    {"name": "古典犬儒主义的致命漏洞就是他还承认生存本能，还需要木桶，还需要乞讨的来的食物，还…", "value": 2493, "platform": "B站", "url": "https://www.bilibili.com/video/BV1bekezKEF5"},
+    {"name": "刘姐开头忘记放这个了", "value": 2136, "platform": "B站", "url": "https://www.bilibili.com/video/BV1PnCNzjEHE"},
+    {"name": "你起码得把门都打开喊一声赶紧跑，然后你第一个跑了，我都不说你有责任", "value": 2103, "platform": "B站", "url": "https://www.bilibili.com/video/BV1nvCuzpEhf"},
+    {"name": "刚刚看到的，《没有该评论》", "value": 2074, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qPC3zHE4F"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "欢迎回家", "value": 1444},
-    {"name": "谢谢老师", "value": 1116},
-    {"name": "《 起 飞 》", "value": 929},
-    {"name": "精彩", "value": 832},
-    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 586},
-    {"name": "我们终将重逢", "value": 561},
-    {"name": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibil…", "value": 437},
-    {"name": "哔哩哔哩 ( ゜- ゜)つロ 乾杯~", "value": 392},
-    {"name": "吓哭了", "value": 336},
-    {"name": "讲究", "value": 323},
-    {"name": "逝者安息", "value": 307},
-    {"name": "过年了", "value": 287}
+    {"name": "《 起 飞 》", "value": 928},
+    {"name": "爷们", "value": 854},
+    {"name": "精彩", "value": 789},
+    {"name": "爷们！", "value": 535},
+    {"name": "抖森牛逼", "value": 450},
+    {"name": "我们终将重逢", "value": 446},
+    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 385},
+    {"name": "完结撒花", "value": 345},
+    {"name": "吓哭了", "value": 289},
+    {"name": "过年了", "value": 271},
+    {"name": "藏狐", "value": 233},
+    {"name": "过年了？", "value": 197}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
   var ghTrending = [
-    {"name": "Niko1221/Strata", "value": 787, "lang": "C++", "total": "51,402"},
-    {"name": "mattpocock/skills", "value": 694, "lang": "Shell", "total": "339,970"},
-    {"name": "VoltAgent/awesome-design-md", "value": 687, "lang": "—", "total": "133,960"},
-    {"name": "Alishahryar1/free-claude-code", "value": 388, "lang": "Python", "total": "76,847"},
-    {"name": "cursor/plugins", "value": 276, "lang": "TypeScript", "total": "21,767"},
-    {"name": "thesysdev/openui", "value": 231, "lang": "TypeScript", "total": "17,640"},
-    {"name": "unslothai/unsloth", "value": 175, "lang": "Python", "total": "80,950"},
-    {"name": "ggml-org/llama.cpp", "value": 169, "lang": "C++", "total": "137,379"},
-    {"name": "ChromeDevTools/chrome-devtools-mcp", "value": 158, "lang": "TypeScript", "total": "60,770"},
-    {"name": "ArnasDon/wacrm", "value": 156, "lang": "TypeScript", "total": "3,050"}
+    {"name": "RinDig/icm-architect", "value": 2723, "lang": "Python", "total": "7,339"},
+    {"name": "Niko1221/Strata", "value": 1170, "lang": "C++", "total": "53,937"},
+    {"name": "thesysdev/openui", "value": 1056, "lang": "TypeScript", "total": "19,340"},
+    {"name": "Infisical/infisical", "value": 702, "lang": "TypeScript", "total": "32,603"},
+    {"name": "unslothai/unsloth", "value": 476, "lang": "Python", "total": "81,680"},
+    {"name": "andrewyng/openworker", "value": 427, "lang": "Python", "total": "21,383"},
+    {"name": "ChromeDevTools/chrome-devtools-mcp", "value": 405, "lang": "TypeScript", "total": "61,357"},
+    {"name": "ArnasDon/wacrm", "value": 357, "lang": "TypeScript", "total": "3,590"},
+    {"name": "jundot/omlx", "value": 306, "lang": "Python", "total": "24,763"},
+    {"name": "jesdga95/basalt", "value": 304, "lang": "C++", "total": "3,429"}
   ].reverse();
 
   var chart1 = null, chart2 = null, chart3 = null;
