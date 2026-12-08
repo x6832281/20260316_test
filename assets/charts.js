@@ -1,32 +1,32 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "上海不愧是魔都，连小小打印店都能请到世界第一网红做地推。", "value": 6762, "platform": "B站", "url": "https://www.bilibili.com/video/BV1takazfERb"},
-    {"name": "后面预判弹幕这段说得太好了。。。", "value": 6588, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
-    {"name": "权益要自己争取，正确的", "value": 6083, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qRCPzPENa"},
-    {"name": "你狐主任不愧是科普界的goat[doge_金箍]都猜到弹幕会说什么", "value": 4803, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
+    {"name": "就算是提前背的我也认了，这才学几个月啊就说这么清楚了", "value": 9284, "platform": "B站", "url": "https://www.bilibili.com/video/BV19RkDzdERE"},
+    {"name": "后面预判弹幕这段说得太好了。。。", "value": 7296, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
+    {"name": "就应该这么科普，如果要解释就必须严谨，有错误就要纠正，不能让语言库被错误的说法污…", "value": 6558, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
+    {"name": "可以教左手中文发音了", "value": 5824, "platform": "B站", "url": "https://www.bilibili.com/video/BV19RkDzdERE"},
     {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "这个和藏狐共生的鸟是什么啊[星星眼]", "value": 3311, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
-    {"name": "古典犬儒主义的致命漏洞就是他还承认生存本能，还需要木桶，还需要乞讨的来的食物，还…", "value": 2493, "platform": "B站", "url": "https://www.bilibili.com/video/BV1bekezKEF5"},
-    {"name": "刘姐开头忘记放这个了", "value": 2136, "platform": "B站", "url": "https://www.bilibili.com/video/BV1PnCNzjEHE"},
-    {"name": "你起码得把门都打开喊一声赶紧跑，然后你第一个跑了，我都不说你有责任", "value": 2103, "platform": "B站", "url": "https://www.bilibili.com/video/BV1nvCuzpEhf"},
-    {"name": "刚刚看到的，《没有该评论》", "value": 2074, "platform": "B站", "url": "https://www.bilibili.com/video/BV1qPC3zHE4F"}
+    {"name": "不知道是耐心差的人真多还是有人真听不明白话，怎么这么多急着说狐主任挑刺，耐心多看…", "value": 3631, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
+    {"name": "在直播间看了看[哦呼]和王瀚哲基本无障碍中文交流，有点厉害啊", "value": 3469, "platform": "B站", "url": "https://www.bilibili.com/video/BV19RkDzdERE"},
+    {"name": "看见这个能忍住不选[doge]", "value": 2682, "platform": "B站", "url": "https://www.bilibili.com/video/BV1dPkxz9EKa"},
+    {"name": "这构图，简直神了[星星眼]有没有懂的[傲娇]", "value": 2523, "platform": "B站", "url": "https://www.bilibili.com/video/BV193kUz7EL5"},
+    {"name": "新植物眼睛be like:", "value": 2136, "platform": "B站", "url": "https://www.bilibili.com/video/BV1CRCGzKETo"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "《 起 飞 》", "value": 928},
-    {"name": "爷们", "value": 854},
-    {"name": "精彩", "value": 789},
-    {"name": "爷们！", "value": 535},
-    {"name": "抖森牛逼", "value": 450},
-    {"name": "我们终将重逢", "value": 446},
-    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 385},
-    {"name": "完结撒花", "value": 345},
-    {"name": "吓哭了", "value": 289},
-    {"name": "过年了", "value": 271},
-    {"name": "藏狐", "value": 233},
-    {"name": "过年了？", "value": 197}
+    {"name": "上岸", "value": 1923},
+    {"name": "接接接", "value": 1627},
+    {"name": "精彩", "value": 817},
+    {"name": "爷们", "value": 805},
+    {"name": "爷们！", "value": 694},
+    {"name": "上岸！", "value": 585},
+    {"name": "恭迎天后", "value": 424},
+    {"name": "藏狐", "value": 286},
+    {"name": "过年了", "value": 250},
+    {"name": "过年了？", "value": 169},
+    {"name": "阿一古", "value": 137},
+    {"name": "基坝", "value": 124}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
