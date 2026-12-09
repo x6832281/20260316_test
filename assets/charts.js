@@ -1,32 +1,32 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "就算是提前背的我也认了，这才学几个月啊就说这么清楚了", "value": 9284, "platform": "B站", "url": "https://www.bilibili.com/video/BV19RkDzdERE"},
-    {"name": "后面预判弹幕这段说得太好了。。。", "value": 7296, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
-    {"name": "就应该这么科普，如果要解释就必须严谨，有错误就要纠正，不能让语言库被错误的说法污…", "value": 6558, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
-    {"name": "可以教左手中文发音了", "value": 5824, "platform": "B站", "url": "https://www.bilibili.com/video/BV19RkDzdERE"},
+    {"name": "谢谢你们，愿意为素未谋面的孩子，认真写下回信。那些分享的经历、知识、勇气与热爱，…", "value": 12367, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vjkXzhEKC"},
+    {"name": "孩子们，我观测了114514种未来，无论在哪种未来，网易的运营都会带给我们无比的…", "value": 9255, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"},
+    {"name": "内置网易云[思考]", "value": 6147, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"},
+    {"name": "我每次遇到装货，都会学他说话语气和动作，周围人都会跟着一起笑", "value": 5942, "platform": "B站", "url": "https://www.bilibili.com/video/BV1wdkmzbENz"},
+    {"name": "踏马的怎么期期都这么会写剧情，真踏马的好看卧槽了", "value": 4889, "platform": "B站", "url": "https://www.bilibili.com/video/BV1TACczGEoD"},
+    {"name": "给信 （给信，谐音Genshin，也就是原神的英文名，令人忍俊不禁）", "value": 4609, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vjkXzhEKC"},
     {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "不知道是耐心差的人真多还是有人真听不明白话，怎么这么多急着说狐主任挑刺，耐心多看…", "value": 3631, "platform": "B站", "url": "https://www.bilibili.com/video/BV1sF1rzWERJ"},
-    {"name": "在直播间看了看[哦呼]和王瀚哲基本无障碍中文交流，有点厉害啊", "value": 3469, "platform": "B站", "url": "https://www.bilibili.com/video/BV19RkDzdERE"},
-    {"name": "看见这个能忍住不选[doge]", "value": 2682, "platform": "B站", "url": "https://www.bilibili.com/video/BV1dPkxz9EKa"},
-    {"name": "这构图，简直神了[星星眼]有没有懂的[傲娇]", "value": 2523, "platform": "B站", "url": "https://www.bilibili.com/video/BV193kUz7EL5"},
-    {"name": "新植物眼睛be like:", "value": 2136, "platform": "B站", "url": "https://www.bilibili.com/video/BV1CRCGzKETo"}
+    {"name": "看见这个能忍住不选[doge]", "value": 3174, "platform": "B站", "url": "https://www.bilibili.com/video/BV1dPkxz9EKa"},
+    {"name": "这个哈气的样子做的也太像了，up主真是提示词大王", "value": 2828, "platform": "B站", "url": "https://www.bilibili.com/video/BV1TACczGEoD"},
+    {"name": "你们环字辈和无限字辈是什么两大宗门吗？ 火环、异环、归环、虚环 无限大，无限速，…", "value": 2686, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "上岸", "value": 1923},
-    {"name": "接接接", "value": 1627},
-    {"name": "精彩", "value": 817},
-    {"name": "爷们", "value": 805},
-    {"name": "爷们！", "value": 694},
-    {"name": "上岸！", "value": 585},
-    {"name": "恭迎天后", "value": 424},
-    {"name": "藏狐", "value": 286},
-    {"name": "过年了", "value": 250},
-    {"name": "过年了？", "value": 169},
-    {"name": "阿一古", "value": 137},
-    {"name": "基坝", "value": 124}
+    {"name": "晚安", "value": 2091},
+    {"name": "谢谢", "value": 229},
+    {"name": "完全中国GTA", "value": 228},
+    {"name": "你要好好长大，不要输给风，不要输给雨，不要输给冬…", "value": 208},
+    {"name": "0115 上线期待", "value": 189},
+    {"name": "rip", "value": 159},
+    {"name": "麻枝準さん、ありがとう　麻枝準さん、ありがとう　…", "value": 158},
+    {"name": "一路走好", "value": 50},
+    {"name": "啊？", "value": 48},
+    {"name": "牢大快公测了，1128815802本群氛围和谐友…", "value": 48},
+    {"name": "留不住？", "value": 48},
+    {"name": "我必须立刻开饭", "value": 47}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
