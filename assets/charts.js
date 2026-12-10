@@ -1,46 +1,46 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "谢谢你们，愿意为素未谋面的孩子，认真写下回信。那些分享的经历、知识、勇气与热爱，…", "value": 12367, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vjkXzhEKC"},
-    {"name": "孩子们，我观测了114514种未来，无论在哪种未来，网易的运营都会带给我们无比的…", "value": 9255, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"},
-    {"name": "内置网易云[思考]", "value": 6147, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"},
-    {"name": "我每次遇到装货，都会学他说话语气和动作，周围人都会跟着一起笑", "value": 5942, "platform": "B站", "url": "https://www.bilibili.com/video/BV1wdkmzbENz"},
-    {"name": "踏马的怎么期期都这么会写剧情，真踏马的好看卧槽了", "value": 4889, "platform": "B站", "url": "https://www.bilibili.com/video/BV1TACczGEoD"},
-    {"name": "给信 （给信，谐音Genshin，也就是原神的英文名，令人忍俊不禁）", "value": 4609, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vjkXzhEKC"},
-    {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "看见这个能忍住不选[doge]", "value": 3174, "platform": "B站", "url": "https://www.bilibili.com/video/BV1dPkxz9EKa"},
-    {"name": "这个哈气的样子做的也太像了，up主真是提示词大王", "value": 2828, "platform": "B站", "url": "https://www.bilibili.com/video/BV1TACczGEoD"},
-    {"name": "你们环字辈和无限字辈是什么两大宗门吗？ 火环、异环、归环、虚环 无限大，无限速，…", "value": 2686, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"}
+    {"name": "注意：机器人的三个部分是可以独立操纵移动的，也就是说你宏哥的雷霆大脑能同时开三线…", "value": 17616, "platform": "B站", "url": "https://www.bilibili.com/video/BV1KikCzdEk1"},
+    {"name": "谢谢你们，愿意为素未谋面的孩子，认真写下回信。那些分享的经历、知识、勇气与热爱，…", "value": 16362, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vjkXzhEKC"},
+    {"name": "孩子们，我观测了114514种未来，无论在哪种未来，网易的运营都会带给我们无比的…", "value": 10802, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"},
+    {"name": "这位是真可以在简历上写精通Excel[doge]", "value": 9522, "platform": "B站", "url": "https://www.bilibili.com/video/BV1bGC8zZEyL"},
+    {"name": "这个哈气的样子做的也太像了，up主真是提示词大王", "value": 8090, "platform": "B站", "url": "https://www.bilibili.com/video/BV1TACczGEoD"},
+    {"name": "如果村民真的这样，史蒂夫就要启动村支书模式了", "value": 7777, "platform": "B站", "url": "https://www.bilibili.com/video/BV1WGkSziEtC"},
+    {"name": "影视飓风可以开一辑「回了一趟」系列，就去各位同事的家乡，回故乡看一看本土的人文风…", "value": 7608, "platform": "B站", "url": "https://www.bilibili.com/video/BV1BUCiztE9z"},
+    {"name": "内置网易云[思考]", "value": 6805, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"},
+    {"name": "以后只剩UP孤独的住在冰冷的大房子里，没人敢在上门[笑哭]", "value": 5994, "platform": "B站", "url": "https://www.bilibili.com/video/BV13zCvz1E9S"},
+    {"name": "给信 （给信，谐音Genshin，也就是原神的英文名，令人忍俊不禁）", "value": 5330, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vjkXzhEKC"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "晚安", "value": 2091},
-    {"name": "谢谢", "value": 229},
-    {"name": "完全中国GTA", "value": 228},
-    {"name": "你要好好长大，不要输给风，不要输给雨，不要输给冬…", "value": 208},
-    {"name": "0115 上线期待", "value": 189},
-    {"name": "rip", "value": 159},
-    {"name": "麻枝準さん、ありがとう　麻枝準さん、ありがとう　…", "value": 158},
-    {"name": "一路走好", "value": 50},
-    {"name": "啊？", "value": 48},
-    {"name": "牢大快公测了，1128815802本群氛围和谐友…", "value": 48},
-    {"name": "留不住？", "value": 48},
-    {"name": "我必须立刻开饭", "value": 47}
+    {"name": "晚安", "value": 2292},
+    {"name": "辛苦了，达妮卡", "value": 514},
+    {"name": "我要玩归环", "value": 323},
+    {"name": "达妮卡不歪，玩到关服！", "value": 276},
+    {"name": "出必还愿", "value": 214},
+    {"name": "给我资格", "value": 208},
+    {"name": "你要好好长大，不要输给风，不要输给雨，不要输给冬…", "value": 185},
+    {"name": "来支持了", "value": 181},
+    {"name": "完全中国GTA", "value": 165},
+    {"name": "这次一定", "value": 133},
+    {"name": "麻枝準さん、ありがとう　麻枝準さん、ありがとう　…", "value": 129},
+    {"name": "0115 上线期待", "value": 116}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
   var ghTrending = [
-    {"name": "RinDig/icm-architect", "value": 2723, "lang": "Python", "total": "7,339"},
-    {"name": "Niko1221/Strata", "value": 1170, "lang": "C++", "total": "53,937"},
-    {"name": "thesysdev/openui", "value": 1056, "lang": "TypeScript", "total": "19,340"},
-    {"name": "Infisical/infisical", "value": 702, "lang": "TypeScript", "total": "32,603"},
-    {"name": "unslothai/unsloth", "value": 476, "lang": "Python", "total": "81,680"},
-    {"name": "andrewyng/openworker", "value": 427, "lang": "Python", "total": "21,383"},
-    {"name": "ChromeDevTools/chrome-devtools-mcp", "value": 405, "lang": "TypeScript", "total": "61,357"},
-    {"name": "ArnasDon/wacrm", "value": 357, "lang": "TypeScript", "total": "3,590"},
-    {"name": "jundot/omlx", "value": 306, "lang": "Python", "total": "24,763"},
-    {"name": "jesdga95/basalt", "value": 304, "lang": "C++", "total": "3,429"}
+    {"name": "magnitudedev/magnitude", "value": 1598, "lang": "Rust", "total": "14,852"},
+    {"name": "hindsightai/hindsight", "value": 1573, "lang": "Python", "total": "68,376"},
+    {"name": "BitterSecurity/Decepticon", "value": 601, "lang": "Python", "total": "9,973"},
+    {"name": "PurpleDoubleD/locally-uncensored", "value": 504, "lang": "TypeScript", "total": "6,356"},
+    {"name": "ruvnet/ruflo", "value": 465, "lang": "TypeScript", "total": "83,813"},
+    {"name": "unslothai/unsloth", "value": 344, "lang": "Python", "total": "82,883"},
+    {"name": "langbot-app/LangBot", "value": 265, "lang": "Python", "total": "20,637"},
+    {"name": "ethanplusai/sellbird", "value": 264, "lang": "Python", "total": "9,819"},
+    {"name": "XiaomingX/ai-money-maker-handbook", "value": 232, "lang": "CSS", "total": "9,732"},
+    {"name": "elastic/elasticsearch", "value": 202, "lang": "Java", "total": "79,230"}
   ].reverse();
 
   var chart1 = null, chart2 = null, chart3 = null;
