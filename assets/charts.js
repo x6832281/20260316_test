@@ -1,46 +1,46 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "注意：机器人的三个部分是可以独立操纵移动的，也就是说你宏哥的雷霆大脑能同时开三线…", "value": 17616, "platform": "B站", "url": "https://www.bilibili.com/video/BV1KikCzdEk1"},
-    {"name": "谢谢你们，愿意为素未谋面的孩子，认真写下回信。那些分享的经历、知识、勇气与热爱，…", "value": 16362, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vjkXzhEKC"},
-    {"name": "孩子们，我观测了114514种未来，无论在哪种未来，网易的运营都会带给我们无比的…", "value": 10802, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"},
-    {"name": "这位是真可以在简历上写精通Excel[doge]", "value": 9522, "platform": "B站", "url": "https://www.bilibili.com/video/BV1bGC8zZEyL"},
-    {"name": "这个哈气的样子做的也太像了，up主真是提示词大王", "value": 8090, "platform": "B站", "url": "https://www.bilibili.com/video/BV1TACczGEoD"},
-    {"name": "如果村民真的这样，史蒂夫就要启动村支书模式了", "value": 7777, "platform": "B站", "url": "https://www.bilibili.com/video/BV1WGkSziEtC"},
-    {"name": "影视飓风可以开一辑「回了一趟」系列，就去各位同事的家乡，回故乡看一看本土的人文风…", "value": 7608, "platform": "B站", "url": "https://www.bilibili.com/video/BV1BUCiztE9z"},
-    {"name": "内置网易云[思考]", "value": 6805, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QWkXzdEAe"},
-    {"name": "以后只剩UP孤独的住在冰冷的大房子里，没人敢在上门[笑哭]", "value": 5994, "platform": "B站", "url": "https://www.bilibili.com/video/BV13zCvz1E9S"},
-    {"name": "给信 （给信，谐音Genshin，也就是原神的英文名，令人忍俊不禁）", "value": 5330, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vjkXzhEKC"}
+    {"name": "孩子们，我们也要双人形态， 须佐里面修罗炮，蓝盾里面放天照 骑着隐身变色龙，移动…", "value": 5231, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QDCEzAEfJ"},
+    {"name": "球 2（2044）→ 球 3（2066）→ 球 1（2075 木星危机）", "value": 4841, "platform": "B站", "url": "https://www.bilibili.com/video/BV16XChzJEDN"},
+    {"name": "霜仙花的花语是: 永不消逝的希望", "value": 4769, "platform": "B站", "url": "https://www.bilibili.com/video/BV15dCizXEmN"},
+    {"name": "这赚翻了呀，买一个流浪地球版权把能用的刘慈欣宇宙点子全用了", "value": 3930, "platform": "B站", "url": "https://www.bilibili.com/video/BV16XChzJEDN"},
+    {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
+    {"name": "指令：保存人类文明火种 期限：无限期 MOSS：那我把人类所有的智慧结晶数据化刻…", "value": 3396, "platform": "B站", "url": "https://www.bilibili.com/video/BV16XChzJEDN"},
+    {"name": "视频中有一段微动作演出相当传神： 坎瑞亚的灵魂与皮耶罗擦肩而过，甚至将皮耶罗撞了…", "value": 3148, "platform": "B站", "url": "https://www.bilibili.com/video/BV15dCizXEmN"},
+    {"name": "但使龙城飞将在，不教胡马度阴山。", "value": 2978, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QDCEzAEfJ"},
+    {"name": "&#34;他们会变成食死徒，就算现在不是长大了也会是！&#34; &#34;你他…", "value": 2521, "platform": "B站", "url": "https://www.bilibili.com/video/BV1uPCvzzEGC"},
+    {"name": "坎瑞亚人的灵魂像小兔子，仔细一看，丘丘人的耳朵也像兔子耳朵", "value": 2463, "platform": "B站", "url": "https://www.bilibili.com/video/BV15dCizXEmN"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "晚安", "value": 2292},
-    {"name": "辛苦了，达妮卡", "value": 514},
-    {"name": "我要玩归环", "value": 323},
-    {"name": "达妮卡不歪，玩到关服！", "value": 276},
-    {"name": "出必还愿", "value": 214},
-    {"name": "给我资格", "value": 208},
-    {"name": "你要好好长大，不要输给风，不要输给雨，不要输给冬…", "value": 185},
-    {"name": "来支持了", "value": 181},
-    {"name": "完全中国GTA", "value": 165},
-    {"name": "这次一定", "value": 133},
-    {"name": "麻枝準さん、ありがとう　麻枝準さん、ありがとう　…", "value": 129},
-    {"name": "0115 上线期待", "value": 116}
+    {"name": "（不复制这条弹幕的是给）", "value": 1363},
+    {"name": "秒吃", "value": 754},
+    {"name": "魔法", "value": 661},
+    {"name": "罗老师好", "value": 596},
+    {"name": "生日快乐", "value": 516},
+    {"name": "冰神不歪，玩到关服！", "value": 380},
+    {"name": "我要玩归环", "value": 344},
+    {"name": "无限进步", "value": 308},
+    {"name": "妈妈", "value": 239},
+    {"name": "出必还愿", "value": 218},
+    {"name": "来支持了", "value": 191},
+    {"name": "完全中国GTA", "value": 178}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
   var ghTrending = [
-    {"name": "magnitudedev/magnitude", "value": 1598, "lang": "Rust", "total": "14,852"},
-    {"name": "hindsightai/hindsight", "value": 1573, "lang": "Python", "total": "68,376"},
-    {"name": "BitterSecurity/Decepticon", "value": 601, "lang": "Python", "total": "9,973"},
-    {"name": "PurpleDoubleD/locally-uncensored", "value": 504, "lang": "TypeScript", "total": "6,356"},
-    {"name": "ruvnet/ruflo", "value": 465, "lang": "TypeScript", "total": "83,813"},
-    {"name": "unslothai/unsloth", "value": 344, "lang": "Python", "total": "82,883"},
-    {"name": "langbot-app/LangBot", "value": 265, "lang": "Python", "total": "20,637"},
-    {"name": "ethanplusai/sellbird", "value": 264, "lang": "Python", "total": "9,819"},
-    {"name": "XiaomingX/ai-money-maker-handbook", "value": 232, "lang": "CSS", "total": "9,732"},
-    {"name": "elastic/elasticsearch", "value": 202, "lang": "Java", "total": "79,230"}
+    {"name": "hindsightai/hindsight", "value": 2235, "lang": "Python", "total": "69,771"},
+    {"name": "magnitudedev/magnitude", "value": 1741, "lang": "Rust", "total": "16,666"},
+    {"name": "XiaomingX/ai-money-maker-handbook", "value": 1184, "lang": "CSS", "total": "11,243"},
+    {"name": "PurpleDoubleD/locally-uncensored", "value": 1102, "lang": "TypeScript", "total": "7,507"},
+    {"name": "zed-industries/gpui", "value": 948, "lang": "Rust", "total": "4,695"},
+    {"name": "langbot-app/LangBot", "value": 832, "lang": "Python", "total": "22,028"},
+    {"name": "mksglu/context-mode", "value": 438, "lang": "JavaScript", "total": "35,922"},
+    {"name": "NousResearch/hermes-agent", "value": 384, "lang": "Python", "total": "270,319"},
+    {"name": "koala73/worldmonitor", "value": 239, "lang": "TypeScript", "total": "92,381"},
+    {"name": "elastic/elasticsearch", "value": 238, "lang": "Java", "total": "79,448"}
   ].reverse();
 
   var chart1 = null, chart2 = null, chart3 = null;

@@ -1,0 +1,64 @@
+﻿============================================================
+GitHub Trending 今日热门项目
+项目数: 12 | 生成时间: 2026-12-11 11:35:32
+============================================================
+
+#1  langbot-app/LangBot
+    今日 +832 星 | 总星 22,028 | Fork 2,072 | Python
+    简介: AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica
+    链接: https://github.com/langbot-app/LangBot
+
+#2  magnitudedev/magnitude
+    今日 +1741 星 | 总星 16,666 | Fork 1,406 | Rust
+    简介: Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.
+    链接: https://github.com/magnitudedev/magnitude
+
+#3  mksglu/context-mode
+    今日 +438 星 | 总星 35,922 | Fork 2,454 | JavaScript
+    简介: Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
+    链接: https://github.com/mksglu/context-mode
+
+#4  forcedotcom/sf-skills
+    今日 +6 星 | 总星 1,382 | Fork 468 | Python
+    简介: Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.
+    链接: https://github.com/forcedotcom/sf-skills
+
+#5  NousResearch/hermes-agent
+    今日 +384 星 | 总星 270,319 | Fork 61,753 | Python
+    简介: The agent that grows with you
+    链接: https://github.com/NousResearch/hermes-agent
+
+#6  hindsightai/hindsight
+    今日 +2235 星 | 总星 69,771 | Fork 8,458 | Python
+    简介: Hindsight: Agent Memory That Learns
+    链接: https://github.com/hindsightai/hindsight
+
+#7  XiaomingX/ai-money-maker-handbook
+    今日 +1184 星 | 总星 11,243 | Fork 1,038 | CSS
+    简介: ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.
+    链接: https://github.com/XiaomingX/ai-money-maker-handbook
+
+#8  zed-industries/gpui
+    今日 +948 星 | 总星 4,695 | Fork 157 | Rust
+    简介: A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀
+    链接: https://github.com/zed-industries/gpui
+
+#9  koala73/worldmonitor
+    今日 +239 星 | 总星 92,381 | Fork 14,486 | TypeScript
+    简介: Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.
+    链接: https://github.com/koala73/worldmonitor
+
+#10  MiniMax-AI/minimax-code
+    今日 +201 星 | 总星 3,062 | Fork 409 | TypeScript
+    简介: MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints
+    链接: https://github.com/MiniMax-AI/minimax-code
+
+#11  elastic/elasticsearch
+    今日 +238 星 | 总星 79,448 | Fork 26,232 | Java
+    简介: Free and Open Source, Distributed, RESTful Search Engine
+    链接: https://github.com/elastic/elasticsearch
+
+#12  PurpleDoubleD/locally-uncensored
+    今日 +1102 星 | 总星 7,507 | Fork 1,069 | TypeScript
+    简介: The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.
+    链接: https://github.com/PurpleDoubleD/locally-uncensored
