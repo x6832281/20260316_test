@@ -1,0 +1,78 @@
+﻿============================================================
+GitHub Trending 今日热门项目
+项目数: 15 | 生成时间: 2026-12-12 09:24:09
+============================================================
+
+#1  mksglu/context-mode
+    今日 +468 星 | 总星 36,845 | Fork 2,495 | JavaScript
+    简介: Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
+    链接: https://github.com/mksglu/context-mode
+
+#2  cloudflare/security-audit-skill
+    今日 +462 星 | 总星 85,256 | Fork 5,878 | JavaScript
+    简介: A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings
+    链接: https://github.com/cloudflare/security-audit-skill
+
+#3  langbot-app/LangBot
+    今日 +1556 星 | 总星 23,066 | Fork 2,222 | Python
+    简介: AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica
+    链接: https://github.com/langbot-app/LangBot
+
+#4  koala73/worldmonitor
+    今日 +675 星 | 总星 92,944 | Fork 14,597 | TypeScript
+    简介: Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.
+    链接: https://github.com/koala73/worldmonitor
+
+#5  KKKKhazix/khazix-skills
+    今日 +178 星 | 总星 23,464 | Fork 2,479 | Python
+    简介: 数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex &amp; 40+ agents
+    链接: https://github.com/KKKKhazix/khazix-skills
+
+#6  hindsightai/hindsight
+    今日 +1279 星 | 总星 70,828 | Fork 8,712 | Python
+    简介: Hindsight: Agent Memory That Learns
+    链接: https://github.com/hindsightai/hindsight
+
+#7  forcedotcom/sf-skills
+    今日 +213 星 | 总星 1,515 | Fork 547 | Python
+    简介: Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.
+    链接: https://github.com/forcedotcom/sf-skills
+
+#8  MiniMax-AI/minimax-code
+    今日 +413 星 | 总星 3,339 | Fork 495 | TypeScript
+    简介: MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints
+    链接: https://github.com/MiniMax-AI/minimax-code
+
+#9  MervinPraison/PraisonAI
+    今日 +24 星 | 总星 10,048 | Fork 1,749 | Python
+    简介: Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.
+    链接: https://github.com/MervinPraison/PraisonAI
+
+#10  DietrichGebert/ponytail
+    今日 +643 星 | 总星 209,426 | Fork 12,215 | JavaScript
+    简介: Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.
+    链接: https://github.com/DietrichGebert/ponytail
+
+#11  weave-os/router
+    今日 +33 星 | 总星 6,032 | Fork 305 | Go
+    简介: Model router for agentic systems. Routes every prompt to the right model in &lt;50ms. Cut costs 40-70% with just an endpoint change.
+    链接: https://github.com/weave-os/router
+
+#12  PathOfBuildingCommunity/PathOfBuilding-PoE2
+    今日 +17 星 | 总星 2,099 | Fork 614 | Lua
+    链接: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2
+
+#13  XiaomingX/ai-money-maker-handbook
+    今日 +1312 星 | 总星 12,138 | Fork 1,139 | CSS
+    简介: ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.
+    链接: https://github.com/XiaomingX/ai-money-maker-handbook
+
+#14  zed-industries/gpui
+    今日 +1080 星 | 总星 5,416 | Fork 256 | Rust
+    简介: A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀
+    链接: https://github.com/zed-industries/gpui
+
+#15  xtool-org/xtool
+    今日 +530 星 | 总星 17,493 | Fork 1,188 | Swift
+    简介: Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, macOS.
+    链接: https://github.com/xtool-org/xtool
