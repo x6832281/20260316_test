@@ -1,32 +1,32 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "&#34;他们会变成食死徒，就算现在不是长大了也会是！&#34; &#34;你他…", "value": 4097, "platform": "B站", "url": "https://www.bilibili.com/video/BV1uPCvzzEGC"},
-    {"name": "[笑哭]", "value": 3224, "platform": "B站", "url": "https://www.bilibili.com/video/BV1iQCszdEWV"},
-    {"name": "这时髦啊[笑哭]", "value": 3217, "platform": "B站", "url": "https://www.bilibili.com/video/BV17HCHzSEQs"},
-    {"name": "我以为这才是时尚编辑该干的活[doge]", "value": 2886, "platform": "B站", "url": "https://www.bilibili.com/video/BV1NV14zEEDT"},
-    {"name": "这个剧是我原创的，我之前都发完了但是后面感觉不太好就删了，如果你要证明这个是你的…", "value": 2431, "platform": "B站", "url": "https://www.bilibili.com/video/BV1uPCvzzEGC"},
-    {"name": "左脑是悟空重度依赖来的[笑哭]", "value": 2195, "platform": "B站", "url": "https://www.bilibili.com/video/BV1tZCEztEwX"},
-    {"name": "刚看完球3预告就刷到这个[辣眼睛]真是两个重量级糊脸上", "value": 1562, "platform": "B站", "url": "https://www.bilibili.com/video/BV1uPCvzzEGC"},
-    {"name": "07:32 贾庆你想串出什么样的人生[doge]", "value": 1322, "platform": "B站", "url": "https://www.bilibili.com/video/BV1bgCtzHEbA"},
-    {"name": "在落后时，一名失踪的士兵可以成为战争的借口 在强大时，敌人连挑衅都只敢在你定下的…", "value": 1245, "platform": "B站", "url": "https://www.bilibili.com/video/BV1pTyAz3EHY"},
-    {"name": "保镖:看老板玩这个如此可怕的项目，但却非常安全，又不用保护，笑嘻了[喜极而泣][…", "value": 1122, "platform": "B站", "url": "https://www.bilibili.com/video/BV1G2ywzRE4s"}
+    {"name": "这哪个星球的视频，汉化做得不错", "value": 6013, "platform": "B站", "url": "https://www.bilibili.com/video/BV153C1zyEvx"},
+    {"name": "一念神魔笑死我了[笑哭]", "value": 5569, "platform": "B站", "url": "https://www.bilibili.com/video/BV153C1zyEvx"},
+    {"name": "以防大家不知道，方壶仙舟由持明龙族自治，伏波将军玄全，也是方壶龙尊，冱渊君[大笑…", "value": 5065, "platform": "B站", "url": "https://www.bilibili.com/video/BV19ECLztELy"},
+    {"name": "在你观看星穹铁道pv的时候，这瓶露卡也满了，请收下吧开拓者～", "value": 4935, "platform": "B站", "url": "https://www.bilibili.com/video/BV19ECLztELy"},
+    {"name": "&#34;他们会变成食死徒，就算现在不是长大了也会是！&#34; &#34;你他…", "value": 4512, "platform": "B站", "url": "https://www.bilibili.com/video/BV1uPCvzzEGC"},
+    {"name": "好古早的视频风格，好纯粹的视频内容，这是18年吗", "value": 4433, "platform": "B站", "url": "https://www.bilibili.com/video/BV1J8CtzBE6k"},
+    {"name": "你可以不伤人，但是不能没有刺", "value": 4294, "platform": "B站", "url": "https://www.bilibili.com/video/BV1JGCQzMECs"},
+    {"name": "能想出这个构图的一定是天才", "value": 3911, "platform": "B站", "url": "https://www.bilibili.com/video/BV1cFCszaEXD"},
+    {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
+    {"name": "歌词的深度跟原曲一样", "value": 3521, "platform": "B站", "url": "https://www.bilibili.com/video/BV1fEyNz6ED5"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "垂死病中惊坐起，阎王夸我好身体", "value": 788},
-    {"name": "生日快乐", "value": 473},
-    {"name": "喜欢", "value": 429},
-    {"name": "妈妈", "value": 412},
-    {"name": "勿忘国耻", "value": 394},
-    {"name": "完结撒花", "value": 389},
-    {"name": "冰神不歪，玩到关服！", "value": 345},
-    {"name": "新年快乐", "value": 288},
-    {"name": "天黑了", "value": 239},
-    {"name": "可爱捏", "value": 163},
-    {"name": "萤宝！", "value": 158},
-    {"name": "一路走好", "value": 131}
+    {"name": "勿忘国耻", "value": 918},
+    {"name": "生日快乐", "value": 479},
+    {"name": "冰神不歪，玩到关服！", "value": 358},
+    {"name": "天黑了", "value": 269},
+    {"name": "女皇大人美貌盖世无双。", "value": 237},
+    {"name": "萤宝！", "value": 162},
+    {"name": "唯吾皇安娜丝塔夏将带来无垢的黎明！", "value": 158},
+    {"name": "吓哭了", "value": 153},
+    {"name": "一路走好", "value": 121},
+    {"name": "妈妈", "value": 119},
+    {"name": "五月天", "value": 117},
+    {"name": "忠诚", "value": 114}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
