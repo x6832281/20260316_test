@@ -1,0 +1,59 @@
+﻿============================================================
+GitHub Trending 今日热门项目
+项目数: 11 | 生成时间: 2026-12-16 09:23:47
+============================================================
+
+#1  BitterSecurity/Decepticon
+    今日 +1685 星 | 总星 16,099 | Fork 2,876 | Python
+    简介: Autonomous Hacking Agent for Red Team
+    链接: https://github.com/BitterSecurity/Decepticon
+
+#2  heygen-com/hyperframes
+    今日 +3193 星 | 总星 106,784 | Fork 10,088 | TypeScript
+    简介: Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.
+    链接: https://github.com/heygen-com/hyperframes
+
+#3  NousResearch/hermes-agent
+    今日 +672 星 | 总星 273,035 | Fork 62,568 | Python
+    简介: The agent that grows with you
+    链接: https://github.com/NousResearch/hermes-agent
+
+#4  horizon-rust/horizon
+    今日 +1216 星 | 总星 14,017 | Fork 2,554 | Rust
+    简介: Minecraft 26.3 rewritten in Rust.
+    链接: https://github.com/horizon-rust/horizon
+
+#5  twobirdsfly/Hentai-Park
+    今日 +2654 星 | 总星 17,340 | Fork 2,018 | TypeScript
+    简介: 跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls
+    链接: https://github.com/twobirdsfly/Hentai-Park
+
+#6  obra/superpowers
+    今日 +588 星 | 总星 338,537 | Fork 30,207 | Shell
+    简介: An agentic skills framework &amp; software development methodology that works.
+    链接: https://github.com/obra/superpowers
+
+#7  mksglu/context-mode
+    今日 +968 星 | 总星 41,201 | Fork 2,727 | JavaScript
+    简介: Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
+    链接: https://github.com/mksglu/context-mode
+
+#8  shiyu-coder/Kronos
+    今日 +76 星 | 总星 49,458 | Fork 8,278 | Python
+    简介: Kronos: A Foundation Model for the Language of Financial Markets
+    链接: https://github.com/shiyu-coder/Kronos
+
+#9  mattpocock/skills
+    今日 +953 星 | 总星 348,328 | Fork 29,586 | Shell
+    简介: Skills for Real Engineers. Straight from my .agents directory.
+    链接: https://github.com/mattpocock/skills
+
+#10  danieldaeschle/rusty-teams
+    今日 +621 星 | 总星 1,885 | Fork 218 | Rust
+    简介: A fast, native Microsoft Teams chat client.
+    链接: https://github.com/danieldaeschle/rusty-teams
+
+#11  openai/plugins
+    今日 +106 星 | 总星 9,220 | Fork 1,195 | JavaScript
+    简介: OpenAI Plugins
+    链接: https://github.com/openai/plugins
