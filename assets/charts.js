@@ -1,46 +1,46 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "&#34;他们会变成食死徒，就算现在不是长大了也会是！&#34; &#34;你他…", "value": 4856, "platform": "B站", "url": "https://www.bilibili.com/video/BV1uPCvzzEGC"},
-    {"name": "点", "value": 4384, "platform": "B站", "url": "https://www.bilibili.com/video/BV1eBUPzCEfz"},
-    {"name": "我高先生半尺身， 先生高我两昆仑。 昆仑再高终有顶， 先生大义高过云。", "value": 3788, "platform": "B站", "url": "https://www.bilibili.com/video/BV1h8UTz1ENd"},
+    {"name": "水课是最好状态就是相互尊重，老师应该知道自己上的是个水课，不要为难学生。学生在老…", "value": 16841, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vEUNzLEhv"},
+    {"name": "教学相掌也", "value": 4084, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vEUNzLEhv"},
+    {"name": "好小子，头都不抬一下，是个人物[doge_金箍]", "value": 3929, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vEUNzLEhv"},
     {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "刚看完球3预告就刷到这个[辣眼睛]真是两个重量级糊脸上", "value": 1778, "platform": "B站", "url": "https://www.bilibili.com/video/BV1uPCvzzEGC"},
-    {"name": "不是哥们，这么小年纪就已经是老美食家了！！！[喜极而泣][喜极而泣][喜极而泣]", "value": 1767, "platform": "B站", "url": "https://www.bilibili.com/video/BV1g1CxzSE8Y"},
-    {"name": "圆脸你发的什么玩意[doge]", "value": 1646, "platform": "B站", "url": "https://www.bilibili.com/video/BV1TjUKziEM8"},
-    {"name": "写，他们衣食无忧相爱终身！", "value": 1562, "platform": "B站", "url": "https://www.bilibili.com/video/BV15KCCzgEbN"},
-    {"name": "玲，让你出去买个面包，买哪去了？", "value": 1346, "platform": "B站", "url": "https://www.bilibili.com/video/BV19rUPz6EYB"},
-    {"name": "无限偷啃制", "value": 1316, "platform": "B站", "url": "https://www.bilibili.com/video/BV11EUKzNEyX"}
+    {"name": "果然，复联还是要有我才好看", "value": 3653, "platform": "B站", "url": "https://www.bilibili.com/video/BV1xNm2zGEAD"},
+    {"name": "[doge_金箍]复联五的结局我可以用一个大家看过的东西总结一下", "value": 3327, "platform": "B站", "url": "https://www.bilibili.com/video/BV1xNm2zGEAD"},
+    {"name": "通关五六而不剧透之人[doge]", "value": 3144, "platform": "B站", "url": "https://www.bilibili.com/video/BV1xNm2zGEAD"},
+    {"name": "佳能，感动常在[脱单doge]", "value": 3114, "platform": "B站", "url": "https://www.bilibili.com/video/BV1DLmmzWEoo"},
+    {"name": "把这个视频给六年前的人看告诉他这是ai做的[笑哭]", "value": 2652, "platform": "B站", "url": "https://www.bilibili.com/video/BV1E5UTzoEoC"},
+    {"name": "[星星眼]", "value": 2103, "platform": "B站", "url": "https://www.bilibili.com/video/BV1DLmmzWEoo"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "又过一年", "value": 768},
-    {"name": "冰神不歪，玩到关服！", "value": 497},
-    {"name": "别这么说", "value": 457},
-    {"name": "勿忘国耻", "value": 434},
-    {"name": "天黑了", "value": 290},
-    {"name": "哈基米德", "value": 279},
-    {"name": "明年见", "value": 208},
-    {"name": "女皇大人美貌盖世无双。", "value": 172},
-    {"name": "mj", "value": 152},
-    {"name": "达妮卡不歪，玩到关服", "value": 147},
-    {"name": "还真是", "value": 122},
-    {"name": "上岸", "value": 100}
+    {"name": "又过一年", "value": 852},
+    {"name": "（不复制这条弹幕的是给）", "value": 662},
+    {"name": "冰神不歪，玩到关服！", "value": 339},
+    {"name": "还真是", "value": 208},
+    {"name": "女皇大人美貌盖世无双。", "value": 176},
+    {"name": "打卡", "value": 156},
+    {"name": "明年见", "value": 112},
+    {"name": "唯吾皇安娜丝塔夏将带来无垢的黎明！", "value": 89},
+    {"name": "永远怀念", "value": 89},
+    {"name": "啊？", "value": 62},
+    {"name": "快来结尾参加抽奖", "value": 53},
+    {"name": "整段垮掉", "value": 48}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
   var ghTrending = [
-    {"name": "heygen-com/hyperframes", "value": 3193, "lang": "TypeScript", "total": "106,784"},
-    {"name": "twobirdsfly/Hentai-Park", "value": 2654, "lang": "TypeScript", "total": "17,340"},
-    {"name": "BitterSecurity/Decepticon", "value": 1685, "lang": "Python", "total": "16,099"},
-    {"name": "horizon-rust/horizon", "value": 1216, "lang": "Rust", "total": "14,017"},
-    {"name": "mksglu/context-mode", "value": 968, "lang": "JavaScript", "total": "41,201"},
-    {"name": "mattpocock/skills", "value": 953, "lang": "Shell", "total": "348,328"},
-    {"name": "NousResearch/hermes-agent", "value": 672, "lang": "Python", "total": "273,035"},
-    {"name": "danieldaeschle/rusty-teams", "value": 621, "lang": "Rust", "total": "1,885"},
-    {"name": "obra/superpowers", "value": 588, "lang": "Shell", "total": "338,537"},
-    {"name": "openai/plugins", "value": 106, "lang": "JavaScript", "total": "9,220"}
+    {"name": "BitterSecurity/Decepticon", "value": 2614, "lang": "Python", "total": "17,981"},
+    {"name": "heygen-com/hyperframes", "value": 2118, "lang": "TypeScript", "total": "108,618"},
+    {"name": "mattpocock/skills", "value": 1313, "lang": "Shell", "total": "349,634"},
+    {"name": "horizon-rust/horizon", "value": 1040, "lang": "Rust", "total": "14,832"},
+    {"name": "danieldaeschle/rusty-teams", "value": 825, "lang": "Rust", "total": "2,621"},
+    {"name": "shanraisshan/claude-code-best-practice", "value": 753, "lang": "HTML", "total": "71,336"},
+    {"name": "openai/plugins", "value": 620, "lang": "JavaScript", "total": "10,117"},
+    {"name": "Zaneris/passenger", "value": 523, "lang": "C#", "total": "1,903"},
+    {"name": "jamwithai/production-agentic-rag-course", "value": 173, "lang": "Python", "total": "10,910"},
+    {"name": "aquasecurity/trivy", "value": 48, "lang": "Go", "total": "40,493"}
   ].reverse();
 
   var chart1 = null, chart2 = null, chart3 = null;

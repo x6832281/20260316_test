@@ -1,0 +1,63 @@
+﻿============================================================
+GitHub Trending 今日热门项目
+项目数: 12 | 生成时间: 2026-12-17 09:31:12
+============================================================
+
+#1  openai/plugins
+    今日 +620 星 | 总星 10,117 | Fork 1,254 | JavaScript
+    简介: OpenAI Plugins
+    链接: https://github.com/openai/plugins
+
+#2  danieldaeschle/rusty-teams
+    今日 +825 星 | 总星 2,621 | Fork 284 | Rust
+    简介: A fast, native Microsoft Teams chat client.
+    链接: https://github.com/danieldaeschle/rusty-teams
+
+#3  heygen-com/hyperframes
+    今日 +2118 星 | 总星 108,618 | Fork 10,136 | TypeScript
+    简介: Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.
+    链接: https://github.com/heygen-com/hyperframes
+
+#4  shanraisshan/claude-code-best-practice
+    今日 +753 星 | 总星 71,336 | Fork 7,026 | HTML
+    简介: from vibe coding to agentic engineering - practice makes claude perfect
+    链接: https://github.com/shanraisshan/claude-code-best-practice
+
+#5  mattpocock/skills
+    今日 +1313 星 | 总星 349,634 | Fork 29,649 | Shell
+    简介: Skills for Real Engineers. Straight from my .agents directory.
+    链接: https://github.com/mattpocock/skills
+
+#6  BitterSecurity/Decepticon
+    今日 +2614 星 | 总星 17,981 | Fork 3,092 | Python
+    简介: Autonomous Hacking Agent for Red Team
+    链接: https://github.com/BitterSecurity/Decepticon
+
+#7  Zaneris/passenger
+    今日 +523 星 | 总星 1,903 | Fork 138 | C#
+    简介: An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.
+    链接: https://github.com/Zaneris/passenger
+
+#8  horizon-rust/horizon
+    今日 +1040 星 | 总星 14,832 | Fork 2,515 | Rust
+    简介: Minecraft 26.3 rewritten in Rust.
+    链接: https://github.com/horizon-rust/horizon
+
+#9  jamwithai/production-agentic-rag-course
+    今日 +173 星 | 总星 10,910 | Fork 2,354 | Python
+    链接: https://github.com/jamwithai/production-agentic-rag-course
+
+#10  vllm-project/vllm-ascend
+    今日 +6 星 | 总星 3,368 | Fork 3,049 | Python
+    简介: Community maintained hardware plugin for vLLM on Huawei Ascend
+    链接: https://github.com/vllm-project/vllm-ascend
+
+#11  aquasecurity/trivy
+    今日 +48 星 | 总星 40,493 | Fork 1,063 | Go
+    简介: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
+    链接: https://github.com/aquasecurity/trivy
+
+#12  gofiber/fiber
+    今日 +33 星 | 总星 40,693 | Fork 2,232 | Go
+    简介: ⚡️ Express inspired web framework written in Go
+    链接: https://github.com/gofiber/fiber
