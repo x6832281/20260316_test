@@ -25,7 +25,7 @@ from pathlib import Path
 
 import psutil
 
-ROOT = Path(r"e:\ai\2026\0828-hot")
+ROOT = Path(__file__).resolve().parent
 MC_DIR = ROOT / "MediaCrawler"
 XHS_CONFIG = MC_DIR / "config" / "xhs_config.py"
 PY = sys.executable

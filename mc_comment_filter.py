@@ -13,7 +13,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-MC_DIR = Path(r"e:\ai\2026\0828-hot\MediaCrawler")
+MC_DIR = Path(__file__).resolve().parent / "MediaCrawler"
 DATA_DIR = MC_DIR / "data" / "xhs" / "jsonl"
 EMOTE_TAG_RE = re.compile(r"\[[^\[\]]{1,16}R?\]")
 

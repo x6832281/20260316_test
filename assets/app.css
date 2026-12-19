@@ -83,10 +83,29 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 /* 杂志页眉（版式微调收纳至页眉下拉，零悬浮遮挡） */
 .mag-header { padding: 16px 0 14px; border-bottom: 2px solid var(--rule); position: relative; z-index: 40; }
 .mag-running {
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 14px;
   font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 13.5px; color: var(--muted);
   padding-bottom: 10px; border-bottom: 1px solid var(--rule-light);
 }
+.running-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.issue-select {
+  font-family: var(--sans); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--ink); background: var(--card); border: 1px solid var(--rule-light);
+  padding: 2px 8px; min-height: 28px; border-radius: 2px; cursor: pointer;
+}
+.issue-select:hover, .issue-select:focus-visible { border-color: var(--rule); }
+.archive-badge {
+  font-size: 11.5px; font-weight: 700; padding: 1px 7px;
+  background: var(--marker); color: var(--marker-text); border: 1px solid var(--rule);
+}
+.gh-reset-btn { border-color: var(--xhs); color: var(--xhs); }
+.gh-reset-btn:hover { background: var(--xhs); color: #FFFFFF; border-color: var(--xhs); }
+[data-theme="dark"] .gh-reset-btn:hover { color: #131518; }
+.inline-reset-btn {
+  margin-left: 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  padding: 3px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: var(--sans);
+}
+.inline-reset-btn:hover { background: var(--ink); color: var(--paper); }
 .mag-title-row {
   display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
   padding-top: 14px;

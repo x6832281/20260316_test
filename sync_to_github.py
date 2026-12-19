@@ -37,6 +37,8 @@ SCRIPTS = [
     "github_trending.py", "sync_to_github.py", "gh_desc_zh.json", "requirements.txt",
 ]
 ASSET_FILES = ["app.css", "app.js", "charts.js"]
+ARCHIVE_MAX_DAYS = 30
+DATE_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
 
@@ -317,18 +319,25 @@ def build_hero_v2(data: dict, date_str: str) -> str:
     )
 
 
-def build_daily_data_js(data: dict, zh: dict, date_str: str, prev_html: str) -> str:
-    prev_obj = {}
-    block_m = re.search(r"<!-- SYNC:DATA -->(.*?)<!-- /SYNC:DATA -->", prev_html, re.S)
-    if block_m:
-        m = re.search(r"window\.__DAILY_DATA__\s*=\s*(\{.*\});", block_m.group(1), re.S)
-        if m:
-            try:
-                prev_obj = json.loads(m.group(1).replace(r"<\/", "</"))
-            except json.JSONDecodeError:
-                prev_obj = {}
+def parse_day_reports(day_dir: Path) -> dict:
+    parsers = {
+        "xhs_classic": parse_xhs,
+        "xhs_today": parse_xhs,
+        "bili_comments": parse_bili_comments,
+        "danmaku": parse_danmaku,
+        "github": parse_github,
+    }
+    if not day_dir.exists():
+        return {k: None for k in parsers}
+    return {k: fn(day_dir / REPORTS[k]) for k, fn in parsers.items()}
 
-    out = dict(prev_obj)
+
+def js_safe_json(obj) -> str:
+    return json.dumps(obj, ensure_ascii=False).replace("</", r"<\/")
+
+
+def build_issue_payload(data: dict, zh: dict, date_str: str, base_obj: dict | None = None) -> dict:
+    out = dict(base_obj) if base_obj else {}
     out["date"] = date_str
     out["weekday"] = weekday_cn(date_str)
 
@@ -348,8 +357,76 @@ def build_daily_data_js(data: dict, zh: dict, date_str: str, prev_html: str) -> 
         gh = data["github"]
         out["gh_count"] = gh["count"]
         out["github"] = [dict(e, desc_zh=zh.get(e["repo"], "")) for e in gh["entries"]]
+    return out
 
-    return "window.__DAILY_DATA__ = " + json.dumps(out, ensure_ascii=False).replace("</", r"<\/") + ";"
+
+def export_archive_issues(
+    repo_data_dir: Path,
+    out_dir: Path,
+    zh: dict,
+    current_date: str,
+    current_payload: dict,
+    max_days: int = ARCHIVE_MAX_DAYS,
+) -> list[dict]:
+    """将近 max_days 期日报导出为 assets/issues/YYYY-MM-DD.js（JSONP 回调式，兼容 file:/// 零 CORS 加载）。"""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    candidates = [current_date]
+    if repo_data_dir.exists():
+        for p in sorted(repo_data_dir.iterdir(), reverse=True):
+            if p.is_dir() and DATE_DIR_RE.match(p.name) and p.name != current_date:
+                candidates.append(p.name)
+
+    index: list[dict] = []
+    kept: set[str] = set()
+    for d in candidates:
+        if len(index) >= max_days:
+            break
+        if d == current_date:
+            payload = {k: v for k, v in current_payload.items() if k != "archive"}
+        else:
+            parsed = parse_day_reports(repo_data_dir / d)
+            if not any(v is not None for v in parsed.values()):
+                continue
+            payload = build_issue_payload(parsed, zh, d)
+        js_body = f'window.__receiveIssue && window.__receiveIssue("{d}", {js_safe_json(payload)});\n'
+        (out_dir / f"{d}.js").write_text(js_body, encoding="utf-8", newline="")
+        kept.add(f"{d}.js")
+        index.append({
+            "date": d,
+            "weekday": weekday_cn(d),
+            "xhs": len(payload.get("xhs") or []),
+            "bili": len(payload.get("bili") or []),
+            "dm": int(payload.get("dm_total") or 0),
+            "gh": len(payload.get("github") or []),
+        })
+
+    for stale in out_dir.glob("*.js"):
+        if stale.name not in kept:
+            stale.unlink(missing_ok=True)
+    return index
+
+
+def build_daily_data_js(
+    data: dict,
+    zh: dict,
+    date_str: str,
+    prev_html: str,
+    archive_index: list[dict] | None = None,
+) -> str:
+    prev_obj = {}
+    block_m = re.search(r"<!-- SYNC:DATA -->(.*?)<!-- /SYNC:DATA -->", prev_html, re.S)
+    if block_m:
+        m = re.search(r"window\.__DAILY_DATA__\s*=\s*(\{.*\});", block_m.group(1), re.S)
+        if m:
+            try:
+                prev_obj = json.loads(m.group(1).replace(r"<\/", "</"))
+            except json.JSONDecodeError:
+                prev_obj = {}
+
+    out = build_issue_payload(data, zh, date_str, prev_obj)
+    if archive_index is not None:
+        out["archive"] = archive_index
+    return "window.__DAILY_DATA__ = " + js_safe_json(out) + ";"
 
 
 def replace_anchor(text: str, name: str, content: str) -> str:
@@ -443,6 +520,23 @@ def run_self_test() -> int:
         assert mcf.resolve_comments_path(None, "2026-12-19", False, d) is None
         assert mcf.resolve_comments_path(None, "2026-12-19", True, d) is not None
 
+    # 验证往期归档导出与过期清理
+    with tempfile.TemporaryDirectory() as td:
+        base = Path(td)
+        data_root = base / "data"
+        (data_root / "2026-12-18").mkdir(parents=True)
+        (data_root / "2026-12-18" / REPORTS["github"]).write_text(sample_gh, encoding="utf-8")
+        (data_root / "2026-12-17").mkdir(parents=True)  # 空目录应跳过
+        out_issues = base / "issues"
+        out_issues.mkdir()
+        (out_issues / "2020-01-01.js").write_text("// stale", encoding="utf-8")
+        cur_payload = build_issue_payload({"bili_comments": bc, "github": gh}, {}, "2026-12-19")
+        arch_idx = export_archive_issues(data_root, out_issues, {}, "2026-12-19", cur_payload, max_days=2)
+        assert [x["date"] for x in arch_idx] == ["2026-12-19", "2026-12-18"]
+        assert not (out_issues / "2020-01-01.js").exists()
+        exported_18 = (out_issues / "2026-12-18.js").read_text(encoding="utf-8")
+        assert '__receiveIssue("2026-12-18"' in exported_18 and "</script>" not in exported_18 and r"<\/script>" in exported_18
+
     print("self-test passed")
     return 0
 
@@ -459,14 +553,7 @@ def main() -> int:
         return run_self_test()
 
     daily_dir = ROOT / "daily" / args.date
-    data = {
-        key: {
-            "xhs_classic": parse_xhs, "xhs_today": parse_xhs,
-            "bili_comments": parse_bili_comments, "danmaku": parse_danmaku,
-            "github": parse_github,
-        }[key](daily_dir / fname)
-        for key, fname in REPORTS.items()
-    }
+    data = parse_day_reports(daily_dir)
 
     missing = [REPORTS[k] for k, v in data.items() if v is None]
     if missing:
@@ -481,8 +568,15 @@ def main() -> int:
     zh_path = ROOT / "gh_desc_zh.json"
     zh = json.loads(zh_path.read_text(encoding="utf-8")) if zh_path.exists() else {}
 
+    repo_data = REPO / "data" / args.date
+    issues_dir = REPO / "assets" / "issues"
+    archive_index: list[dict] | None = None
+    if not args.dry_run and "<!-- SYNC:DATA -->" in text:
+        cur_payload = build_issue_payload(data, zh, args.date)
+        archive_index = export_archive_issues(REPO / "data", issues_dir, zh, args.date, cur_payload, ARCHIVE_MAX_DAYS)
+
     if "<!-- SYNC:DATA -->" in text:
-        data_js = '<script id="daily-data">\n' + build_daily_data_js(data, zh, args.date, text) + "\n</script>"
+        data_js = '<script id="daily-data">\n' + build_daily_data_js(data, zh, args.date, text, archive_index) + "\n</script>"
         text = replace_anchor(text, "DATA", data_js)
 
     if "<!-- SYNC:HERO -->" in text and (data["xhs_classic"] or data["bili_comments"]):
@@ -502,6 +596,8 @@ def main() -> int:
         parts.append(f"弹幕 {data['danmaku']['total']:,} 条")
     if data["github"]:
         parts.append(f"GitHub {data['github']['count']} 项目")
+    if archive_index is not None:
+        parts.append(f"归档 {len(archive_index)} 期")
     summary = " / ".join(parts) if parts else "无新数据"
     print(f"[{args.date}] 同步内容: {summary}")
 
@@ -511,7 +607,6 @@ def main() -> int:
 
     idx_path.write_text(text, encoding="utf-8", newline="")
 
-    repo_data = REPO / "data" / args.date
     repo_data.mkdir(parents=True, exist_ok=True)
     for fname in REPORTS.values():
         src = daily_dir / fname
@@ -529,6 +624,11 @@ def main() -> int:
             src_a = REPO / "assets" / af
             if src_a.exists():
                 shutil.copy2(src_a, SITE_MIRROR / "assets" / af)
+        mirror_issues = SITE_MIRROR / "assets" / "issues"
+        if issues_dir.exists():
+            if mirror_issues.exists():
+                shutil.rmtree(mirror_issues)
+            shutil.copytree(issues_dir, mirror_issues)
 
     if args.no_push:
         print("no-push 模式：已写入本地文件，跳过 git commit/push")

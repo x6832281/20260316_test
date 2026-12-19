@@ -77,9 +77,24 @@
       textStyle: { color: ink, fontSize: 13 }
     };
 
+    function showEmptyChart(chart, el, text) {
+      if (!el) return;
+      if (!chart) chart = echarts.init(el, null, { renderer: 'svg' });
+      chart.setOption({
+        animation: false,
+        graphic: [{
+          type: 'text', left: 'center', top: 'middle', silent: true,
+          style: { text: text, fill: muted, font: '600 13.5px ' + labelFont }
+        }]
+      }, true);
+      return chart;
+    }
+
     // Chart 1: 精选高赞评论 TOP 10
     var el1 = document.getElementById('chart-top-comments');
-    if (el1 && src.top10.length) {
+    if (el1 && !src.top10.length) {
+      chart1 = showEmptyChart(chart1, el1, '本期无评论排行数据');
+    } else if (el1 && src.top10.length) {
       if (!chart1) {
         chart1 = echarts.init(el1, null, { renderer: 'svg' });
         chart1.on('click', function (p) {
@@ -132,7 +147,9 @@
 
     // Chart 2: B站去噪弹幕面积占比 (Treemap)
     var el2 = document.getElementById('chart-danmaku');
-    if (el2 && src.dm12.length) {
+    if (el2 && !src.dm12.length) {
+      chart2 = showEmptyChart(chart2, el2, '本期无弹幕数据');
+    } else if (el2 && src.dm12.length) {
       if (!chart2) chart2 = echarts.init(el2, null, { renderer: 'svg' });
       chart2.setOption({
         animation: false,
@@ -167,7 +184,9 @@
 
     // Chart 3: GitHub 开源热度双对数象限（分渠道独立系列 + 零碰撞标注 + 交互图例）
     var el3 = document.getElementById('chart-github');
-    if (el3 && src.ghList.length) {
+    if (el3 && !src.ghList.filter(function (g) { return (g.total_stars || 0) > 0; }).length) {
+      chart3 = showEmptyChart(chart3, el3, '本期无 GitHub 星标象限数据');
+    } else if (el3 && src.ghList.length) {
       if (!chart3) {
         chart3 = echarts.init(el3, null, { renderer: 'svg' });
         chart3.on('click', function (p) {
