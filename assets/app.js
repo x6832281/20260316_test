@@ -214,7 +214,7 @@
       { idx: '#4', cls: '', num: String(xhsSel + biliSel), lbl: '入选精选（' + xhsSel + '+' + biliSel + '）' },
       { idx: '#5', cls: 'is-marker', href: '#sec-github', num: topGh ? '+' + topGhRate.toLocaleString() : '—', lbl: 'GitHub 增速领跑 ★ ↗' },
       { idx: '#6', cls: '', href: '#sec-github', num: String(D.gh_count || ghList.length), lbl: '开源雷达（HG ' + hgTotal + '）↗' },
-      { idx: '#7', cls: '', numCls: 'is-word', num: topDm ? cut(topDm.text, 6) : '—', lbl: topDm ? '头号弹幕（' + topDm.count + ' 次）' : '头号弹幕' },
+      { idx: '#7', cls: '', numCls: 'is-word', num: topDm ? cut(topDm.text, 6) : '—', lbl: topDm ? '头号弹幕（' + topDm.count.toLocaleString() + ' 次）' : '头号弹幕' },
       { idx: '#8', cls: '', num: String(newEntryCnt), lbl: '本期新入榜仓库' },
       { idx: '#9', cls: '', num: String(D.dm_videos || D.bili_videos || 0), lbl: '扫描 B 站热门视频' }
     ];

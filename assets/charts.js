@@ -149,8 +149,8 @@
           data: src.dm12.map(function (d, idx) {
             var bg, tc;
             if (isDark) {
-              bg = idx === 0 ? '#EAECE8' : (idx < 4 ? marker : (idx < 8 ? '#2A303C' : '#1F242E'));
-              tc = idx < 4 ? '#131518' : '#EAECE8';
+              bg = idx === 0 ? '#343E4F' : (idx < 4 ? marker : (idx < 8 ? '#2A303C' : '#1F242E'));
+              tc = (idx >= 1 && idx < 4) ? '#131518' : '#EAECE8';
             } else {
               bg = idx === 0 ? '#181A1C' : (idx < 4 ? marker : (idx < 8 ? '#E7DFC6' : '#DCE4EC'));
               tc = idx === 0 ? '#FAFAF6' : '#181A1C';
@@ -225,7 +225,7 @@
           } : undefined,
           data: groups[name],
           label: {
-            show: true, position: 'top', distance: 5, fontSize: 11.5, fontFamily: labelFont, color: ink,
+            show: !isMobile, position: 'top', distance: 5, fontSize: 11.5, fontFamily: labelFont, color: ink,
             formatter: function (p) { return labelKeep[p.data.repo] ? p.data.shortName : ''; }
           },
           emphasis: {
@@ -243,8 +243,8 @@
 
       var gLeft = isMobile ? 44 : 58;
       var qGraphics = isMobile ? [] : [
-        { type: 'text', left: gLeft + 10, top: 58, silent: true, style: { text: '新锐黑马区（低星高速）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } },
-        { type: 'text', right: 34, top: 58, silent: true, style: { text: '霸榜明星区（高星高速）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } },
+        { type: 'text', left: gLeft + 10, top: 68, silent: true, style: { text: '新锐黑马区（低星高速）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } },
+        { type: 'text', right: 34, top: 68, silent: true, style: { text: '霸榜明星区（高星高速）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } },
         { type: 'text', left: gLeft + 10, bottom: 52, silent: true, style: { text: '独立宝藏区（稳态精选）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } },
         { type: 'text', right: 34, bottom: 52, silent: true, style: { text: '长青基石区（高星稳态）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } }
       ];
@@ -252,9 +252,9 @@
       chart3.setOption({
         animation: false,
         legend: {
-          top: 4, left: 'center', itemWidth: 12, itemHeight: 12, itemGap: isMobile ? 10 : 20,
+          top: 4, left: 'center', itemWidth: 11, itemHeight: 11, itemGap: isMobile ? 10 : 20,
           data: seriesNames,
-          textStyle: { color: ink, fontSize: 12.5, fontFamily: labelFont }
+          textStyle: { color: ink, fontSize: isMobile ? 11.5 : 12.5, fontFamily: labelFont }
         },
         tooltip: Object.assign({ trigger: 'item' }, tooltipStyle, {
           formatter: function (p) {
@@ -272,7 +272,7 @@
               (d.buckets && d.buckets.length ? '<br>' + escHtml(d.buckets.join(' / ')) : '');
           }
         }),
-        grid: { left: gLeft, right: 24, top: 48, bottom: 44 },
+        grid: { left: gLeft, right: 24, top: isMobile ? 76 : 58, bottom: 44 },
         graphic: qGraphics,
         xAxis: {
           type: 'log', min: 30, name: '全网总星数（对数坐标）', nameLocation: 'middle', nameGap: 26,
@@ -281,7 +281,8 @@
           splitLine: { lineStyle: { color: ruleLight } }
         },
         yAxis: {
-          type: 'log', min: 1, name: '日增 / 日均 ★（对数）', nameTextStyle: { color: muted, fontSize: 12 },
+          type: 'log', min: 1, name: isMobile ? '日增★' : '日增 / 日均 ★（对数）', nameGap: isMobile ? 12 : 16,
+          nameTextStyle: { color: muted, fontSize: isMobile ? 11.5 : 12, align: isMobile ? 'left' : 'center' },
           axisLabel: { color: muted, fontFamily: labelFont, fontSize: 12, formatter: function (v) { return v >= 10000 ? (v / 10000) + '万' : v.toLocaleString(); } },
           splitLine: { lineStyle: { color: ruleLight } }
         },
