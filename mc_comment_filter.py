@@ -8,12 +8,34 @@ r"""从 MediaCrawler 的小红书 jsonl 数据中筛选高赞评论，输出 TXT
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
 
 MC_DIR = Path(r"e:\ai\2026\0828-hot\MediaCrawler")
 DATA_DIR = MC_DIR / "data" / "xhs" / "jsonl"
+EMOTE_TAG_RE = re.compile(r"\[[^\[\]]{1,16}R?\]")
+
+
+def clean_note_title(title: str, max_len: int = 32) -> str:
+    """只取标题首行并限制长度，避免把多段复制粘贴长正文塞进来源栏。"""
+    t = str(title or "").replace("\r", "\n").strip()
+    first = next((ln.strip() for ln in t.splitlines() if ln.strip()), "")
+    first = re.sub(r"\s+", " ", first)
+    return first if len(first) <= max_len else first[:max_len] + "…"
+
+
+def is_low_quality_xhs(content: str) -> bool:
+    plain = EMOTE_TAG_RE.sub("", content or "")
+    plain = re.sub(r"https?://\S+", "", plain)
+    plain = re.sub(r"[\s，。！？,.!?;；:：\"'“”‘’、~～…—\-()（）]+", "", plain)
+    if len(plain) < 7:
+        return True
+    # 过滤无信息量求带/盖楼/纯附和回复
+    if re.search(r"^(姐妹怎么做到的求带|不要在这层盖楼|求链接|已关|互关|蹲一个|同求|确实是这样)", plain):
+        return True
+    return False
 
 
 def parse_count(value) -> int:
@@ -118,13 +140,18 @@ def main() -> int:
         likes = parse_count(c.get("like_count"))
         if likes < args.min_likes:
             continue
+        content = str(c.get("content", "")).strip()
+        if is_low_quality_xhs(content):
+            continue
+        note_id = str(c.get("note_id", ""))
         note = note_map.get(c.get("note_id"), {})
         records.append({
+            "note_id": note_id,
             "likes": likes,
-            "content": str(c.get("content", "")).strip(),
+            "content": content,
             "nickname": str(c.get("nickname", "")).strip(),
             "time": format_time(c.get("create_time")),
-            "note_title": str(note.get("title", "")).strip(),
+            "note_title": clean_note_title(note.get("title", "")),
             "note_likes": note.get("liked_count", ""),
             "keyword": str(note.get("source_keyword", "")).strip(),
             "note_url": str(note.get("note_url", "")).strip(),
@@ -132,6 +159,17 @@ def main() -> int:
         })
 
     records.sort(key=lambda r: r["likes"], reverse=True)
+    # 按笔记去重限额（每篇最多保留 2 条高赞），避免单条爆帖刷屏霸榜
+    per_note: dict[str, int] = {}
+    diverse: list[dict] = []
+    for r in records:
+        nid = r["note_id"] or r["note_url"] or r["note_title"]
+        if nid and per_note.get(nid, 0) >= 2:
+            continue
+        if nid:
+            per_note[nid] = per_note.get(nid, 0) + 1
+        diverse.append(r)
+    records = diverse
     if args.top_n > 0:
         records = records[: args.top_n]
 

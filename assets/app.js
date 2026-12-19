@@ -2,6 +2,9 @@
   var D = window.__DAILY_DATA__;
   if (!D) return;
 
+  var EMOTE_RE = /\[[^\[\]]{1,20}\]/g;
+  var FRESH_BUCKETS = { '7天新锐': 1, '14天潜质': 1, '30天黑马': 1, '效率自托管': 1, '极客硬件': 1, '近期飙升': 1 };
+
   function esc(s) {
     return String(s || '').replace(/[&<>'"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c];
@@ -10,6 +13,33 @@
 
   function cut(s, n) {
     return s.length > n ? s.slice(0, n) + '…' : s;
+  }
+
+  function cleanComment(s) {
+    return String(s || '').replace(EMOTE_RE, '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function fmtDateShort(timeStr, baseDate) {
+    var t = String(timeStr || '');
+    if (t.length < 10) return '';
+    return (baseDate && t.slice(0, 4) === baseDate.slice(0, 4)) ? t.slice(5, 10) : t.slice(0, 10);
+  }
+
+  function heroScore(likes, text, timeStr, dateStr) {
+    var clean = cleanComment(text);
+    if (clean.length < 10 || clean.length > 95 || String(text || '').toLowerCase().indexOf('http') !== -1) return -1;
+    if (/正片吧|点击链接|求带|盖楼/.test(clean)) return -1;
+    var ageFactor = 0.5;
+    if (dateStr && timeStr && timeStr.length >= 10) {
+      var dNow = Date.parse(dateStr.slice(0, 10) + 'T00:00:00Z');
+      var dCmt = Date.parse(timeStr.slice(0, 10) + 'T00:00:00Z');
+      if (!isNaN(dNow) && !isNaN(dCmt)) {
+        var ageDays = Math.max(0, Math.round((dNow - dCmt) / 86400000));
+        ageFactor = ageDays <= 14 ? 1.0 : (ageDays <= 45 ? 0.75 : 0.35);
+      }
+    }
+    var lenBonus = (clean.length >= 14 && clean.length <= 58) ? 1.15 : 0.9;
+    return likes * ageFactor * lenBonus;
   }
 
   function fmtWan(v) {
@@ -27,6 +57,33 @@
       return x + ',' + y;
     }).join(' ');
     return '<svg class="gh-spark" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-label="近7日星标走势"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="' + pts + '"/></svg>';
+  }
+
+  function matchBucket(g, bucket) {
+    if (bucket === '全部') return true;
+    var bs = g.buckets || [];
+    if (bucket === 'HelloGitHub') return bs.some(function (b) { return b.indexOf('HelloGitHub') === 0; });
+    if (bucket === 'Hacker News') return bs.indexOf('Hacker News') !== -1 || (g.hn_points || 0) > 0;
+    if (bucket === '近30天新锐') return bs.some(function (b) { return Boolean(FRESH_BUCKETS[b]); });
+    return bs.indexOf(bucket) !== -1;
+  }
+
+  function buildTypoCover(g, rateVal, rateTxt) {
+    var shortName = g.repo.split('/')[1] || g.repo;
+    var starsTxt = g.total_stars > 0 ? g.total_stars.toLocaleString() : '—';
+    var rateShort = g.stars_today > 0 ? '+' + rateVal.toLocaleString() : (rateVal > 0 ? '+' + rateVal.toLocaleString() + '/日' : (g.hg_7d ? '+' + g.hg_7d : '精选'));
+    var thirdStat = g.hn_points > 0
+      ? '<div><span>HN 热度</span><strong>' + g.hn_points + '▲</strong></div>'
+      : (g.forks > 0 ? '<div><span>FORKS</span><strong>' + g.forks.toLocaleString() + '</strong></div>' : '<div><span>来源</span><strong>策展</strong></div>');
+    return '<div class="gh-sp-typo">' +
+      '<div class="gh-sp-typo-top"><span>' + esc(g.lang || 'CODE') + '</span><span>' + esc(g.created ? '建库 ' + g.created : (g.license || 'OPEN SOURCE')) + '</span></div>' +
+      '<div class="gh-sp-typo-name">' + esc(shortName) + '</div>' +
+      '<div class="gh-sp-typo-stats">' +
+        '<div><span>STARS</span><strong>' + esc(starsTxt) + '</strong></div>' +
+        '<div><span>' + esc(g.stars_today > 0 ? '今日增速' : '日均增速') + '</span><strong>' + esc(rateShort) + '</strong></div>' +
+        thirdStat +
+      '</div>' +
+    '</div>';
   }
 
   var SAVED_KEY = 'comments_daily_gh_saved';
@@ -113,57 +170,60 @@
     if (fNote) fNote.textContent = '评论区日报 / 数据日期 ' + D.date + ' / 采集底座 MediaCrawler + GitHub / HelloGitHub / HN，仅供学习研究';
 
     var allC = [].concat(
-      (D.xhs || []).map(function (e) { return { plat: '小红书', likes: e.likes, user: e.user, content: e.content, title: e.note, url: e.url, extra: '笔记赞 ' + e.note_likes }; }),
-      (D.bili || []).map(function (e) { return { plat: 'B站', likes: e.likes, user: e.user, content: e.content, title: e.video, url: e.url, extra: '播放 ' + fmtWan(e.view) }; })
+      (D.xhs || []).map(function (e) { return { plat: '小红书', likes: e.likes, user: e.user, content: e.content, time: e.time, title: e.note, url: e.url, extra: '笔记赞 ' + e.note_likes }; }),
+      (D.bili || []).map(function (e) { return { plat: 'B站', likes: e.likes, user: e.user, content: e.content, time: e.time, title: e.video, url: e.url, extra: '播放 ' + fmtWan(e.view) }; })
     );
-    allC.sort(function (a, b) { return b.likes - a.likes; });
-    var topC = allC[0];
-    var topGh = (D.github || []).slice().sort(function (a, b) {
+    var heroC = allC.slice().sort(function (a, b) {
+      return heroScore(b.likes, b.content, b.time, D.date) - heroScore(a.likes, a.content, a.time, D.date);
+    })[0];
+    var ghList = D.github || [];
+    var topGh = ghList.slice().sort(function (a, b) {
       return (b.stars_today || b.stars_avg || 0) - (a.stars_today || a.stars_avg || 0);
     })[0];
     var topGhRate = topGh ? (topGh.stars_today || topGh.stars_avg || 0) : 0;
-    var hgTotal = (D.github || []).filter(function (g) {
-      return (g.buckets || []).some(function (b) { return b.indexOf('HelloGitHub') === 0; });
-    }).length;
+    var hgTotal = ghList.filter(function (g) { return matchBucket(g, 'HelloGitHub'); }).length;
+    var newEntryCnt = ghList.filter(function (g) { return Boolean(g.is_new_entry); }).length;
     var topDm = (D.danmaku || [])[0];
-    var topXhs = (D.xhs || [])[0];
 
     var heroEl = document.getElementById('hero-spread');
-    if (heroEl && topC) {
-      var txt = topC.content;
+    if (heroEl && heroC) {
+      var txt = cleanComment(heroC.content) || heroC.content;
       var splitIdx = Math.max(txt.lastIndexOf('，'), txt.lastIndexOf('。'), txt.lastIndexOf('？'));
       var headHtml = splitIdx > 4 && splitIdx < txt.length - 3
         ? esc(txt.slice(0, splitIdx + 1)) + '<span class="hl-mark">' + esc(txt.slice(splitIdx + 1)) + '</span>'
         : '<span class="hl-mark">' + esc(txt) + '</span>';
-      var badgeCls = topC.plat === '小红书' ? 'badge xhs' : 'badge';
+      var badgeCls = heroC.plat === '小红书' ? 'badge xhs' : 'badge';
       var ghNote = topGh ? '；开源雷达由 ' + esc(topGh.repo) + '（+' + topGhRate.toLocaleString() + ' ★）领跑' : '';
+      var heroDate = fmtDateShort(heroC.time, D.date);
       heroEl.innerHTML =
-        '<div class="spread-tag"><span class="' + badgeCls + '">头版高赞</span> ' + esc(topC.plat) + '热门内容评论区摘编</div>' +
+        '<div class="spread-tag"><span class="' + badgeCls + '">编辑部头条</span> ' + esc(heroC.plat) + '近期高赞精选' + (heroDate ? ' · ' + esc(heroDate) : '') + '</div>' +
         '<h1 class="spread-headline">「' + headHtml + '」</h1>' +
-        '<p class="editor-note">编者手记：' + esc(D.date) + ' 全网最高赞落在 ' + esc(topC.plat) + '《' + esc(cut(topC.title, 26)) + '》（' + esc(topC.extra) + '），' + esc(topC.user) + ' 收获 ' + topC.likes.toLocaleString() + ' 次共鸣' + ghNote + '。</p>' +
+        '<p class="editor-note">编者手记：' + esc(D.date) + ' 精选近期高共鸣评论来自 ' + esc(heroC.plat) + '《' + esc(cut(heroC.title, 26)) + '》（' + esc(heroC.extra) + '），作者 ' + esc(heroC.user) + ' 获 ' + heroC.likes.toLocaleString() + ' 赞' + ghNote + '。</p>' +
         '<div class="spread-meta">' +
-          '<span>作者：<strong>' + esc(topC.user) + '</strong> / 出自 <a href="' + esc(topC.url) + '" target="_blank" rel="noopener">《' + esc(cut(topC.title, 28)) + '》</a></span>' +
-          '<span class="spread-likes">♥ ' + topC.likes.toLocaleString() + ' 赞</span>' +
+          '<span>作者：<strong>' + esc(heroC.user) + '</strong> / 出自 <a href="' + esc(heroC.url) + '" target="_blank" rel="noopener">《' + esc(cut(heroC.title, 28)) + '》</a></span>' +
+          '<span class="spread-likes">♥ ' + heroC.likes.toLocaleString() + ' 赞</span>' +
         '</div>';
     }
 
+    var xhsSel = D.xhs_selected || (D.xhs || []).length;
+    var biliSel = D.bili_selected || (D.bili || []).length;
     var cells = [
-      { idx: '#1', cls: 'is-ink', num: topC ? topC.likes.toLocaleString() : '—', lbl: '全场单评最高赞（' + (topC ? topC.plat : '') + '）' },
-      { idx: '#2', cls: 'is-marker', num: Number(D.dm_total || 0).toLocaleString(), lbl: 'B站弹幕采集总量' },
-      { idx: '#3', cls: '', num: Number(D.xhs_total || 0).toLocaleString(), lbl: '小红书采集评论数' },
-      { idx: '#4', cls: '', num: String((D.xhs_selected || 0) + (D.bili_selected || 0)), lbl: '入选高赞总条数（' + (D.xhs_selected || 0) + '+' + (D.bili_selected || 0) + '）' },
-      { idx: '#5', cls: 'is-marker', href: '#sec-github', num: topGh ? '+' + topGhRate.toLocaleString() : '—', lbl: 'GitHub 领跑增速 ★ ↗' },
-      { idx: '#6', cls: '', href: '#sec-github', num: String(D.gh_count || (D.github || []).length), lbl: '开源雷达收录（含 HG ' + hgTotal + '）↗' },
-      { idx: '#7', cls: '', num: topDm ? topDm.count.toLocaleString() : '—', lbl: topDm ? '头号弹幕「' + cut(topDm.text, 6) + '」频次' : '头号弹幕频次' },
-      { idx: '#8', cls: '', num: String(D.dm_videos || D.bili_videos || 0), lbl: '聚合扫描 B 站热门视频' },
-      { idx: '#9', cls: '', num: topXhs ? topXhs.likes.toLocaleString() : '—', lbl: '小红书单评最高赞' }
+      { idx: '#1', cls: 'is-ink', num: heroC ? heroC.likes.toLocaleString() : '—', lbl: '头条精选获赞（' + (heroC ? heroC.plat : '—') + '）' },
+      { idx: '#2', cls: 'is-marker', num: Number(D.dm_total || 0).toLocaleString(), lbl: 'B站去噪弹幕总量' },
+      { idx: '#3', cls: '', num: Number(D.xhs_total || 0).toLocaleString(), lbl: '小红书入池评论数' },
+      { idx: '#4', cls: '', num: String(xhsSel + biliSel), lbl: '入选精选（' + xhsSel + '+' + biliSel + '）' },
+      { idx: '#5', cls: 'is-marker', href: '#sec-github', num: topGh ? '+' + topGhRate.toLocaleString() : '—', lbl: 'GitHub 增速领跑 ★ ↗' },
+      { idx: '#6', cls: '', href: '#sec-github', num: String(D.gh_count || ghList.length), lbl: '开源雷达（HG ' + hgTotal + '）↗' },
+      { idx: '#7', cls: '', numCls: 'is-word', num: topDm ? cut(topDm.text, 6) : '—', lbl: topDm ? '头号弹幕（' + topDm.count + ' 次）' : '头号弹幕' },
+      { idx: '#8', cls: '', num: String(newEntryCnt), lbl: '本期新入榜仓库' },
+      { idx: '#9', cls: '', num: String(D.dm_videos || D.bili_videos || 0), lbl: '扫描 B 站热门视频' }
     ];
     document.getElementById('matrix-grid').innerHTML = cells.map(function (c) {
       var tag = c.href ? 'a href="' + c.href + '"' : 'div';
       var endTag = c.href ? 'a' : 'div';
       return '<' + tag + ' class="m-cell ' + c.cls + '">' +
         '<span class="m-idx">' + c.idx + '</span>' +
-        '<div class="m-num">' + esc(c.num) + '</div>' +
+        '<div class="m-num ' + (c.numCls || '') + '">' + esc(c.num) + '</div>' +
         '<div class="m-lbl">' + esc(c.lbl) + '</div>' +
       '</' + endTag + '>';
     }).join('');
@@ -175,8 +235,8 @@
 
     var xClassic = D.xhs || [];
     var xToday = D.xhs_today || [];
-    document.getElementById('tab-xhs-classic').textContent = '经典高赞 (' + xClassic.length + ')';
-    document.getElementById('tab-xhs-today').textContent = '今日最新 (' + xToday.length + ')';
+    document.getElementById('tab-xhs-classic').textContent = '精选高赞 (' + xClassic.length + ')';
+    document.getElementById('tab-xhs-today').textContent = '24 小时最新 (' + xToday.length + ')';
     document.getElementById('tab-xhs-classic').setAttribute('aria-pressed', String(state.xhsTab === 'classic'));
     document.getElementById('tab-xhs-today').setAttribute('aria-pressed', String(state.xhsTab === 'today'));
 
@@ -202,19 +262,24 @@
       xMoreBtn.style.display = 'none';
     } else {
       var x0 = xList[0];
+      var x0Txt = cleanComment(x0.content) || x0.content;
+      var x0Date = fmtDateShort(x0.time, D.date);
       xFeatEl.innerHTML =
         '<div class="featured-pick">' +
-          '<div class="fp-top"><span>#' + x0.rank + ' / ' + esc(x0.user) + '</span><span class="fp-likes">♥ ' + x0.likes.toLocaleString() + '</span></div>' +
-          '<p class="fp-quote">「' + esc(x0.content) + '」</p>' +
+          '<div class="fp-top"><span>#' + x0.rank + ' / ' + esc(x0.user) + (x0Date ? ' · ' + esc(x0Date) : '') + '</span><span class="fp-likes">♥ ' + x0.likes.toLocaleString() + '</span></div>' +
+          '<p class="fp-quote">「' + esc(x0Txt) + '」</p>' +
           '<div class="fp-src"><a href="' + esc(x0.url) + '" target="_blank" rel="noopener">出自《' + esc(cut(x0.note, 26)) + '》</a> / 笔记赞 ' + esc(x0.note_likes) + '</div>' +
         '</div>';
       var xLimit = state.xhsExpanded ? xList.length : Math.min(1 + defaultLimit, xList.length);
       xListEl.innerHTML = xList.slice(1, xLimit).map(function (e) {
+        var cDate = fmtDateShort(e.time, D.date);
         return '<li class="rank-item">' +
           '<span class="rank-no">#' + e.rank + '</span>' +
           '<div class="rank-body">' +
-            '<p class="rank-quote">' + esc(e.content) + '</p>' +
-            '<div class="rank-info"><span class="rank-likes">♥ ' + e.likes.toLocaleString() + '</span><span>' + esc(e.user) + '</span><a href="' + esc(e.url) + '" target="_blank" rel="noopener">《' + esc(cut(e.note, 22)) + '》</a></div>' +
+            '<p class="rank-quote">' + esc(cleanComment(e.content) || e.content) + '</p>' +
+            '<div class="rank-info"><span class="rank-likes">♥ ' + e.likes.toLocaleString() + '</span><span>' + esc(e.user) + '</span>' +
+              (cDate ? '<span>' + esc(cDate) + '</span>' : '') +
+              '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">《' + esc(cut(e.note, 22)) + '》</a></div>' +
           '</div>' +
         '</li>';
       }).join('');
@@ -241,19 +306,24 @@
       bMoreBtn.style.display = 'none';
     } else {
       var b0 = bList[0];
+      var b0Txt = cleanComment(b0.content) || b0.content;
+      var b0Date = fmtDateShort(b0.time, D.date);
       bFeatEl.innerHTML =
         '<div class="featured-pick">' +
-          '<div class="fp-top"><span>#' + b0.rank + ' / ' + esc(b0.user) + '</span><span class="fp-likes">♥ ' + b0.likes.toLocaleString() + '</span></div>' +
-          '<p class="fp-quote">「' + esc(b0.content) + '」</p>' +
+          '<div class="fp-top"><span>#' + b0.rank + ' / ' + esc(b0.user) + (b0Date ? ' · ' + esc(b0Date) : '') + '</span><span class="fp-likes">♥ ' + b0.likes.toLocaleString() + '</span></div>' +
+          '<p class="fp-quote">「' + esc(b0Txt) + '」</p>' +
           '<div class="fp-src"><a href="' + esc(b0.url) + '" target="_blank" rel="noopener">出自《' + esc(cut(b0.video, 26)) + '》</a> / 播放 ' + fmtWan(b0.view) + '</div>' +
         '</div>';
       var bLimit = state.biliExpanded ? bList.length : Math.min(1 + defaultLimit, bList.length);
       bListEl.innerHTML = bList.slice(1, bLimit).map(function (e) {
+        var cDate = fmtDateShort(e.time, D.date);
         return '<li class="rank-item">' +
           '<span class="rank-no">#' + e.rank + '</span>' +
           '<div class="rank-body">' +
-            '<p class="rank-quote">' + esc(e.content) + '</p>' +
-            '<div class="rank-info"><span class="rank-likes">♥ ' + e.likes.toLocaleString() + '</span><span>' + esc(e.user) + '</span><a href="' + esc(e.url) + '" target="_blank" rel="noopener">《' + esc(cut(e.video, 22)) + '》</a></div>' +
+            '<p class="rank-quote">' + esc(cleanComment(e.content) || e.content) + '</p>' +
+            '<div class="rank-info"><span class="rank-likes">♥ ' + e.likes.toLocaleString() + '</span><span>' + esc(e.user) + '</span>' +
+              (cDate ? '<span>' + esc(cDate) + '</span>' : '') +
+              '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">《' + esc(cut(e.video, 22)) + '》</a></div>' +
           '</div>' +
         '</li>';
       }).join('');
@@ -275,7 +345,7 @@
       grid.innerHTML = '<div class="status-callout" style="grid-column:1/-1">无匹配弹幕记录。</div>';
     } else {
       grid.innerHTML = shown.map(function (d) {
-        var lv = d.count >= 500 ? 'lv4' : (d.count >= 150 ? 'lv3' : (d.count >= 60 ? 'lv2' : 'lv1'));
+        var lv = d.count >= 100 ? 'lv4' : (d.count >= 40 ? 'lv3' : (d.count >= 20 ? 'lv2' : 'lv1'));
         return '<button type="button" class="heat-brick ' + lv + '" data-rank="' + d.rank + '" data-count="' + d.count + '" data-text="' + esc(d.text) + '">' +
           '<span class="hb-txt">' + esc(cut(d.text, 14)) + '</span>' +
           '<span class="hb-cnt">#' + d.rank + ' / ' + d.count + ' 次</span>' +
@@ -310,7 +380,7 @@
       }, g);
     });
 
-    // 1. 编辑部四象限头牌推荐
+    // 1. 编辑部四象限头牌推荐（绝不使用丑白 GitHub OpenGraph 默认图）
     var spotHost = document.getElementById('gh-spotlights');
     if (spotHost) {
       var used = {};
@@ -324,16 +394,13 @@
       var sHg = pickSpot(repos.filter(function (r) {
         return r.buckets.some(function (b) { return b.indexOf('HelloGitHub') === 0 && b !== 'HelloGitHub投稿'; });
       }), function (r) {
-        return (r.image_url ? 1000 : 0) + (r.hg_votes || 0) * 10 + (r.hg_7d || 0) * 0.2;
+        return (r.image_url ? 260 : 0) + (r.hg_votes || 0) * 12 + (r.hg_7d || 0) * 0.45 + Math.min(250, (r.total_stars || 0) / 60);
       });
       var sIssue = pickSpot(repos.filter(function (r) {
-        return r.buckets.indexOf('HelloGitHub投稿') !== -1;
+        return r.buckets.indexOf('HelloGitHub月刊') !== -1 || r.buckets.indexOf('HelloGitHub投稿') !== -1;
       }), function (r) {
-        return (r.image_url ? 300 : 0) + (r.total_stars || 0);
-      }) || pickSpot(repos.filter(function (r) {
-        return r.buckets.indexOf('HelloGitHub月刊') !== -1;
-      }), function (r) {
-        return (r.image_url ? 500 : 0) + (r.total_stars || 0) * 0.01;
+        var recentBonus = (r.created || '') >= '2026-06' ? 220 : ((r.created || '') >= '2025-06' ? 80 : 0);
+        return recentBonus + (r.image_url ? 180 : 0) + (r.stars_avg || 0) * 2 + Math.min(450, (r.total_stars || 0) * 0.04);
       });
       var sHn = pickSpot(repos.filter(function (r) {
         return (r.hn_points || 0) > 0 || r.buckets.indexOf('Hacker News') !== -1;
@@ -343,19 +410,18 @@
       var sRise = pickSpot(repos.filter(function (r) {
         return r.buckets.indexOf('7天新锐') !== -1 || r.buckets.indexOf('今日热榜') !== -1;
       }), function (r) {
-        return (r.stars_today || r.stars_avg || 0);
+        return r.stars_today || r.stars_avg || 0;
       });
 
       var spotItems = [
         sHg && { label: 'HelloGitHub · 编辑严选', item: sHg },
-        sIssue && { label: sIssue.buckets.indexOf('HelloGitHub投稿') !== -1 ? 'HelloGitHub · 每日投稿新星' : 'HelloGitHub · 最新月刊精选', item: sIssue },
+        sIssue && { label: sIssue.buckets.indexOf('HelloGitHub投稿') !== -1 ? 'HelloGitHub · 社区投稿精选' : 'HelloGitHub · 最新月刊精选', item: sIssue },
         sHn && { label: 'Hacker News · 极客热议', item: sHn },
         sRise && { label: 'GitHub · 增速领跑', item: sRise }
       ].filter(Boolean);
 
-      spotHost.innerHTML = spotItems.map(function (sp) {
+      spotHost.innerHTML = spotItems.map(function (sp, spIdx) {
         var g = sp.item;
-        var thumbSrc = g.image_url || ('https://opengraph.githubassets.com/1/' + g.repo);
         var rateVal = g.stars_today > 0 ? g.stars_today : g.stars_avg;
         var rateTxt = g.stars_today > 0
           ? '+' + rateVal.toLocaleString() + ' 今日★'
@@ -365,8 +431,12 @@
         if (g.homepage) links += '<a href="' + esc(g.homepage) + '" target="_blank" rel="noopener">官网/体验 →</a>';
         if (g.hn_url) links += '<a href="' + esc(g.hn_url) + '" target="_blank" rel="noopener">HN ' + g.hn_points + '▲ →</a>';
 
+        var mediaHtml = g.image_url
+          ? '<img data-sp-idx="' + spIdx + '" src="' + esc(g.image_url) + '" alt="' + esc(g.repo) + ' 预览图">'
+          : buildTypoCover(g, rateVal, rateTxt);
+
         return '<article class="gh-spot">' +
-          '<div class="gh-sp-media"><img src="' + esc(thumbSrc) + '" alt="' + esc(g.repo) + ' 预览图" onerror="var m=this.parentElement;if(m)m.remove();"></div>' +
+          '<div class="gh-sp-media">' + mediaHtml + '</div>' +
           '<div class="gh-sp-body">' +
             '<div>' +
               '<div class="gh-sp-kicker"><span class="gh-sp-slot">' + esc(sp.label) + '</span>' +
@@ -384,17 +454,28 @@
           '</div>' +
         '</article>';
       }).join('');
+
+      spotHost.querySelectorAll('img[data-sp-idx]').forEach(function (img) {
+        img.addEventListener('error', function () {
+          var sp = spotItems[Number(img.getAttribute('data-sp-idx'))];
+          if (sp && img.parentElement) {
+            var g = sp.item;
+            var rv = g.stars_today > 0 ? g.stars_today : g.stars_avg;
+            img.parentElement.innerHTML = buildTypoCover(g, rv, '');
+          }
+        });
+      });
     }
 
-    // 2. 通道胶囊
-    var bucketOrder = ['全部', '今日热榜', '本周热榜', 'HelloGitHub精选', 'HelloGitHub月刊', 'HelloGitHub投稿', 'HelloGitHub往期', 'HelloGitHub', 'Hacker News', '7天新锐', '14天潜质', '30天黑马', '效率自托管', '极客硬件', '近期飙升'];
-    var bucketCounts = { '全部': repos.length };
-    repos.forEach(function (g) {
-      (g.buckets || []).forEach(function (b) { bucketCounts[b] = (bucketCounts[b] || 0) + 1; });
+    // 2. 精简 6 项通道胶囊（单行清晰可读）
+    var bucketGroups = ['全部', '今日热榜', '本周热榜', 'HelloGitHub', 'Hacker News', '近30天新锐'];
+    var bucketCounts = {};
+    bucketGroups.forEach(function (b) {
+      bucketCounts[b] = repos.filter(function (g) { return matchBucket(g, b); }).length;
     });
-    if (!bucketCounts[state.curBucket] && state.curBucket !== '全部') state.curBucket = '全部';
+    if (bucketGroups.indexOf(state.curBucket) === -1) state.curBucket = '全部';
     var bPills = document.getElementById('bucket-pills');
-    bPills.innerHTML = bucketOrder.filter(function (b) { return b === '全部' || bucketCounts[b]; }).map(function (b) {
+    bPills.innerHTML = bucketGroups.filter(function (b) { return b === '全部' || bucketCounts[b]; }).map(function (b) {
       return '<button type="button" class="lang-pill" aria-pressed="' + (b === state.curBucket) + '" data-bucket="' + esc(b) + '">' + esc(b) + ' (' + (bucketCounts[b] || 0) + ')</button>';
     }).join('');
     bPills.querySelectorAll('[data-bucket]').forEach(function (btn) {
@@ -417,10 +498,10 @@
       });
     }
 
-    // 4. 语言胶囊（Top 8）与收藏计数字
+    // 4. 语言胶囊（Top 6，保持单行整洁）与收藏计数
     var langFreq = {};
     repos.forEach(function (g) { if (g.lang && g.lang !== '—') langFreq[g.lang] = (langFreq[g.lang] || 0) + 1; });
-    var topLangs = Object.keys(langFreq).sort(function (a, b) { return langFreq[b] - langFreq[a]; }).slice(0, 8);
+    var topLangs = Object.keys(langFreq).sort(function (a, b) { return langFreq[b] - langFreq[a]; }).slice(0, 6);
     if (state.curLang !== '全部' && topLangs.indexOf(state.curLang) === -1) state.curLang = '全部';
     var langs = ['全部'].concat(topLangs);
     var pills = document.getElementById('lang-pills');
@@ -440,7 +521,7 @@
 
     // 5. 过滤与排序
     var list = repos.filter(function (g) {
-      if (state.curBucket !== '全部' && (g.buckets || []).indexOf(state.curBucket) === -1) return false;
+      if (!matchBucket(g, state.curBucket)) return false;
       if (state.curCat !== '全部领域' && g.category !== state.curCat) return false;
       if (state.curLang !== '全部' && g.lang !== state.curLang) return false;
       if (state.onlyNew && !g.is_new_entry) return false;
@@ -572,7 +653,7 @@
   });
   document.getElementById('gh-sort-btn').addEventListener('click', function () {
     var order = ['mix', 'rate', 'newest', 'total'];
-    var labels = { mix: '当前排序：综合推荐', rate: '当前排序：增长速度', newest: '当前排序：最新建库', total: '当前排序：全网总星数' };
+    var labels = { mix: '排序：综合推荐', rate: '排序：增长速度', newest: '排序：最新建库', total: '排序：全网总星数' };
     state.ghSort = order[(order.indexOf(state.ghSort) + 1) % order.length];
     this.textContent = labels[state.ghSort];
     renderGithub();
@@ -595,11 +676,26 @@
     applyTweaks(true);
   });
 
+  // 页眉下拉式版式菜单
+  var twWrap = document.querySelector('.header-tweaks-wrap');
   var twOpen = document.getElementById('tweaks-open');
   var twPanel = document.getElementById('tweaks-panel');
   var twClose = document.getElementById('tweaks-close');
-  twOpen.addEventListener('click', function () { twOpen.hidden = true; twPanel.hidden = false; });
-  twClose.addEventListener('click', function () { twPanel.hidden = true; twOpen.hidden = false; });
+  function setTwOpen(open) {
+    twPanel.hidden = !open;
+    twOpen.setAttribute('aria-expanded', String(open));
+  }
+  twOpen.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setTwOpen(twPanel.hidden);
+  });
+  twClose.addEventListener('click', function () { setTwOpen(false); });
+  document.addEventListener('click', function (e) {
+    if (!twPanel.hidden && twWrap && !twWrap.contains(e.target)) setTwOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !twPanel.hidden) setTwOpen(false);
+  });
 
   document.querySelectorAll('[data-tw-theme]').forEach(function (btn) {
     btn.addEventListener('click', function () { tweaks.theme = btn.getAttribute('data-tw-theme'); applyTweaks(true); });

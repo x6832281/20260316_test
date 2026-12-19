@@ -30,9 +30,10 @@ MC_DIR = ROOT / "MediaCrawler"
 XHS_CONFIG = MC_DIR / "config" / "xhs_config.py"
 PY = sys.executable
 
-# 可按需调整的采集参数
-XHS_NOTE_COUNT = 100
-XHS_COMMENTS_PER_NOTE = 200
+# 可按需调整的采集参数（关闭子评论 + 适中笔记数，避免触发长时 DataFetchError 与掉登录态）
+XHS_NOTE_COUNT = 40
+XHS_COMMENTS_PER_NOTE = 100
+XHS_GET_SUB_COMMENT = "false"
 CLASSIC_MIN_LIKES = 50
 TODAY_MIN_LIKES = 10
 TODAY_RECENT_HOURS = 24
@@ -108,7 +109,7 @@ def main() -> int:
                  "--keywords", args.keywords,
                  "--crawler_max_notes_count", str(XHS_NOTE_COUNT),
                  "--max_comments_count_singlenotes", str(XHS_COMMENTS_PER_NOTE),
-                 "--get_sub_comment", "true"],
+                 "--get_sub_comment", XHS_GET_SUB_COMMENT],
                 MC_DIR, f"小红书-{mode}",
             )
             filter_ok = False

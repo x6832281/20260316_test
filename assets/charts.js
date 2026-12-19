@@ -1,5 +1,6 @@
 (function () {
   var chart1 = null, chart2 = null, chart3 = null;
+  var EMOTE_RE = /\[[^\[\]]{1,20}\]/g;
 
   function escHtml(s) {
     return String(s || '').replace(/[&<>"]/g, function (c) {
@@ -11,16 +12,22 @@
     return s.length > n ? s.slice(0, n) + '…' : s;
   }
 
+  function cleanComment(s) {
+    return String(s || '').replace(EMOTE_RE, '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+  }
+
   function getChartSources() {
     var dd = window.__DAILY_DATA__;
     if (!dd) return { top10: [], dm12: [], ghList: [] };
 
     var merged = [];
     (dd.xhs || []).forEach(function (e) {
-      merged.push({ name: e.content, value: e.likes, platform: '小红书', url: e.url || '' });
+      var txt = cleanComment(e.content);
+      if (txt.length >= 4) merged.push({ name: txt, value: e.likes, platform: '小红书', url: e.url || '' });
     });
     (dd.bili || []).forEach(function (e) {
-      merged.push({ name: e.content, value: e.likes, platform: 'B站', url: e.url || '' });
+      var txt = cleanComment(e.content);
+      if (txt.length >= 4) merged.push({ name: txt, value: e.likes, platform: 'B站', url: e.url || '' });
     });
     merged.sort(function (a, b) { return b.value - a.value; });
 
@@ -29,6 +36,20 @@
       dm12: (dd.danmaku || []).slice(0, 12).map(function (d) { return { name: d.text, value: d.count }; }),
       ghList: (dd.github || []).slice()
     };
+  }
+
+  function pickLabelRepos(items) {
+    var keep = {};
+    function markTop(list, keyFn, n) {
+      list.slice().sort(function (a, b) { return keyFn(b) - keyFn(a); }).slice(0, n).forEach(function (d) {
+        if (keyFn(d) > 0) keep[d.repo] = true;
+      });
+    }
+    markTop(items, function (d) { return d.rawRate; }, 2);
+    markTop(items, function (d) { return d.rawStars; }, 2);
+    markTop(items, function (d) { return d.hnPoints; }, 2);
+    markTop(items, function (d) { return d.hgVotes; }, 2);
+    return keep;
   }
 
   function renderCharts() {
@@ -43,6 +64,7 @@
     var gh = (cs.getPropertyValue('--gh') || '#5A459C').trim();
     var marker = (cs.getPropertyValue('--marker') || '#F2CC3D').trim();
     var theme = document.documentElement.getAttribute('data-theme') || 'light';
+    var isDark = theme === 'dark';
 
     var src = getChartSources();
     var isMobile = window.innerWidth < 600;
@@ -55,7 +77,7 @@
       textStyle: { color: ink, fontSize: 13 }
     };
 
-    // Chart 1: 全站高赞评论 TOP 10
+    // Chart 1: 精选高赞评论 TOP 10
     var el1 = document.getElementById('chart-top-comments');
     if (el1 && src.top10.length) {
       if (!chart1) {
@@ -108,11 +130,10 @@
       }, true);
     }
 
-    // Chart 2: B站热门弹幕面积占比 (Treemap)
+    // Chart 2: B站去噪弹幕面积占比 (Treemap)
     var el2 = document.getElementById('chart-danmaku');
     if (el2 && src.dm12.length) {
       if (!chart2) chart2 = echarts.init(el2, null, { renderer: 'svg' });
-      var isDark = theme === 'dark';
       chart2.setOption({
         animation: false,
         tooltip: Object.assign({ trigger: 'item' }, tooltipStyle, {
@@ -144,7 +165,7 @@
       }, true);
     }
 
-    // Chart 3: GitHub 开源热度双对数象限
+    // Chart 3: GitHub 开源热度双对数象限（分渠道独立系列 + 零碰撞标注 + 交互图例）
     var el3 = document.getElementById('chart-github');
     if (el3 && src.ghList.length) {
       if (!chart3) {
@@ -154,8 +175,87 @@
         });
       }
       var hgRegex = /^HelloGitHub/;
+      var groups = { '新锐黑马': [], 'HelloGitHub': [], 'HN 热议': [], 'Trending': [] };
+      var colorMap = {
+        '新锐黑马': xhs,
+        'HelloGitHub': bili,
+        'HN 热议': marker,
+        'Trending': gh
+      };
+      var allPts = [];
+
+      src.ghList.filter(function (g) { return (g.total_stars || 0) > 0; }).forEach(function (g) {
+        var forks = g.forks || 100;
+        var rawRate = g.stars_today > 0 ? g.stars_today : (g.stars_avg || 0);
+        var buckets = g.buckets || [];
+        var isFresh = buckets.indexOf('7天新锐') !== -1 || buckets.indexOf('14天潜质') !== -1 ||
+          buckets.indexOf('30天黑马') !== -1 || buckets.indexOf('极客硬件') !== -1;
+        var isHg = buckets.some(function (b) { return hgRegex.test(b); });
+        var isHn = buckets.indexOf('Hacker News') !== -1 || (g.hn_points || 0) > 0;
+        var cat = isFresh ? '新锐黑马' : (isHg ? 'HelloGitHub' : (isHn ? 'HN 热议' : 'Trending'));
+        var pt = {
+          value: [Math.max(30, g.total_stars), Math.max(1, rawRate)],
+          rawStars: g.total_stars, rawRate: rawRate, starDelta: g.star_delta || 0,
+          group: cat, ptCol: (cat === 'HN 热议' && !isDark) ? ink : colorMap[cat],
+          repo: g.repo, shortName: (g.repo.split('/')[1] || g.repo),
+          titleZh: g.title_zh || '', lang: g.lang || '—',
+          forks: forks, created: g.created || '', buckets: buckets,
+          hnPoints: g.hn_points || 0, hgVotes: g.hg_votes || 0, isToday: g.stars_today > 0,
+          url: g.url || ('https://github.com/' + g.repo),
+          symbolSize: Math.max(9, Math.min(32, Math.sqrt(forks) * 0.21 + 7)),
+          itemStyle: { color: colorMap[cat], opacity: 0.88, borderColor: card, borderWidth: 1.3 }
+        };
+        groups[cat].push(pt);
+        allPts.push(pt);
+      });
+
+      var labelKeep = pickLabelRepos(allPts);
+      var seriesNames = ['新锐黑马', 'HelloGitHub', 'HN 热议', 'Trending'];
+      var seriesList = seriesNames.map(function (name, sIdx) {
+        return {
+          name: name,
+          type: 'scatter',
+          color: colorMap[name],
+          labelLayout: { hideOverlap: true },
+          markLine: sIdx === 0 ? {
+            silent: true, symbol: 'none',
+            lineStyle: { color: muted, type: 'dashed', opacity: 0.45 },
+            label: { show: false },
+            data: [{ xAxis: 5000 }, { yAxis: 200 }]
+          } : undefined,
+          data: groups[name],
+          label: {
+            show: true, position: 'top', distance: 5, fontSize: 11.5, fontFamily: labelFont, color: ink,
+            formatter: function (p) { return labelKeep[p.data.repo] ? p.data.shortName : ''; }
+          },
+          emphasis: {
+            scale: 1.25,
+            itemStyle: { borderColor: ink, borderWidth: 2, opacity: 1 },
+            label: {
+              show: true, position: 'top', distance: 6,
+              backgroundColor: card, borderColor: ink, borderWidth: 1, padding: [2, 6],
+              color: ink, fontWeight: 700, fontSize: 11.5,
+              formatter: function (p) { return p.data.shortName; }
+            }
+          }
+        };
+      });
+
+      var gLeft = isMobile ? 44 : 58;
+      var qGraphics = isMobile ? [] : [
+        { type: 'text', left: gLeft + 10, top: 58, silent: true, style: { text: '新锐黑马区（低星高速）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } },
+        { type: 'text', right: 34, top: 58, silent: true, style: { text: '霸榜明星区（高星高速）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } },
+        { type: 'text', left: gLeft + 10, bottom: 52, silent: true, style: { text: '独立宝藏区（稳态精选）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } },
+        { type: 'text', right: 34, bottom: 52, silent: true, style: { text: '长青基石区（高星稳态）', fill: muted, opacity: 0.65, font: '600 11.5px ' + labelFont } }
+      ];
+
       chart3.setOption({
         animation: false,
+        legend: {
+          top: 4, left: 'center', itemWidth: 12, itemHeight: 12, itemGap: isMobile ? 10 : 20,
+          data: seriesNames,
+          textStyle: { color: ink, fontSize: 12.5, fontFamily: labelFont }
+        },
         tooltip: Object.assign({ trigger: 'item' }, tooltipStyle, {
           formatter: function (p) {
             var d = p.data;
@@ -172,7 +272,8 @@
               (d.buckets && d.buckets.length ? '<br>' + escHtml(d.buckets.join(' / ')) : '');
           }
         }),
-        grid: { left: isMobile ? 44 : 58, right: 24, top: 28, bottom: 44 },
+        grid: { left: gLeft, right: 24, top: 48, bottom: 44 },
+        graphic: qGraphics,
         xAxis: {
           type: 'log', min: 30, name: '全网总星数（对数坐标）', nameLocation: 'middle', nameGap: 26,
           nameTextStyle: { color: muted, fontSize: 12 },
@@ -184,43 +285,7 @@
           axisLabel: { color: muted, fontFamily: labelFont, fontSize: 12, formatter: function (v) { return v >= 10000 ? (v / 10000) + '万' : v.toLocaleString(); } },
           splitLine: { lineStyle: { color: ruleLight } }
         },
-        series: [{
-          type: 'scatter',
-          labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
-          markLine: {
-            silent: true, symbol: 'none',
-            lineStyle: { color: muted, type: 'dashed', opacity: 0.45 },
-            label: { show: false },
-            data: [{ xAxis: 5000 }, { yAxis: 200 }]
-          },
-          data: src.ghList.filter(function (g) { return (g.total_stars || 0) > 0; }).map(function (g) {
-            var forks = g.forks || 100;
-            var rawRate = g.stars_today > 0 ? g.stars_today : (g.stars_avg || 0);
-            var buckets = g.buckets || [];
-            var isHg = buckets.some(function (b) { return hgRegex.test(b); });
-            var isFresh = buckets.indexOf('7天新锐') !== -1 || buckets.indexOf('14天潜质') !== -1 || buckets.indexOf('30天黑马') !== -1 || buckets.indexOf('极客硬件') !== -1;
-            var isHn = buckets.indexOf('Hacker News') !== -1 || (g.hn_points || 0) > 0;
-            var ptCol = isFresh ? xhs : (isHg ? bili : (isHn ? marker : gh));
-            return {
-              value: [Math.max(30, g.total_stars), Math.max(1, rawRate)],
-              rawStars: g.total_stars, rawRate: rawRate, starDelta: g.star_delta || 0,
-              ptCol: isHn && !isFresh && !isHg ? ink : ptCol,
-              repo: g.repo, titleZh: g.title_zh || '', lang: g.lang || '—',
-              forks: forks, created: g.created || '', buckets: buckets,
-              hnPoints: g.hn_points || 0, hgVotes: g.hg_votes || 0, isToday: g.stars_today > 0,
-              url: g.url || ('https://github.com/' + g.repo),
-              symbolSize: Math.max(9, Math.min(34, Math.sqrt(forks) * 0.22 + 7)),
-              itemStyle: { color: ptCol, opacity: 0.86, borderColor: ink, borderWidth: 1.1 }
-            };
-          }),
-          label: {
-            show: true, position: 'top', fontSize: 11.5, fontFamily: labelFont, color: ink,
-            formatter: function (p) {
-              var d = p.data;
-              return (d.rawRate >= 1500 || d.rawStars >= 250000 || d.hnPoints >= 600 || d.hgVotes >= 40) ? d.repo.split('/')[1] : '';
-            }
-          }
-        }]
+        series: seriesList
       }, true);
     }
   }

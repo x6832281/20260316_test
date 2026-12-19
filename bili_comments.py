@@ -2,12 +2,32 @@
 """B站热门视频高赞评论采集：热门/排行榜视频 → 评论区(带点赞数) → 按赞数筛选 → TXT 日报。"""
 
 import argparse
+import re
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
 import httpx
+
+EMOTE_TAG_RE = re.compile(r"\[[^\[\]]{1,20}\]")
+AD_COMMENT_RE = re.compile(
+    r"(https?://(?:www\.)?bilibili\.com/bangumi/|来都来了[，,]\s*那就看看正片吧|点击链接.*购买|淘宝|拼多多|券后|私信领取|加[Vv微])",
+    re.I,
+)
+
+
+def strip_comment_noise(text: str) -> str:
+    t = EMOTE_TAG_RE.sub("", text or "")
+    t = re.sub(r"https?://\S+", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def is_low_quality_comment(text: str) -> bool:
+    if AD_COMMENT_RE.search(text or ""):
+        return True
+    plain = re.sub(r"[\s，。！？,.!?;；:：\"'“”‘’、~～…—\-()（）]+", "", strip_comment_noise(text))
+    return len(plain) < 6
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -132,11 +152,17 @@ def main() -> int:
 
     all_comments.sort(key=lambda c: c["likes"], reverse=True)
     seen: set[int] = set()
+    per_video: dict[str, int] = {}
     unique: list[dict] = []
     for c in all_comments:
-        if c["rpid"] in seen:
+        if c["rpid"] in seen or is_low_quality_comment(c["content"]):
+            continue
+        bvid = (c.get("video") or {}).get("bvid", "")
+        if bvid and per_video.get(bvid, 0) >= 2:
             continue
         seen.add(c["rpid"])
+        if bvid:
+            per_video[bvid] = per_video.get(bvid, 0) + 1
         unique.append(c)
     top_global = unique[: args.top_n]
 

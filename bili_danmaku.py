@@ -6,6 +6,7 @@ import gzip
 import re
 import sys
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime
@@ -17,13 +18,30 @@ TIME_NOISE = re.compile(r"^(刚刚|现在|刚来|才来)[!！。.]*$|^[\d一二�
 COUNT_NOISE = re.compile(r"^[\d.,]+\s*万?\s*人?\s*(出来|出来蹲|整|楼|层|位|报名|签到)?[+＋!！。.]*$")
 LAUGH_NOISE = re.compile(r"^[哈啊嘿嘻吼嗨]{2,}[！!。.~～]*$")
 EMOTE_NOISE = re.compile(r"^\[[^\]]*\]$")
-INTERJECT_NOISE = re.compile(r"^(哦|噢|喔|耶|咦|呃|额|唉|嗯|呵|卧槽|我靠|牛逼|nb|卧去)[!！。.~～\s]*$", re.IGNORECASE)
-PLACEHOLDER = {"空瓶", "空屏", "占领空瓶", "占领空屏", "请输入文本", "有人吗", "有人吗？", "有", "在吗", "来了", "1", "2", ".", "？", "？?", "。。。", "...", "!"}
+INTERJECT_NOISE = re.compile(r"^(哦|噢|喔|耶|咦|呃|额|唉|嗯|呵|卧槽|我靠|牛逼|nb|卧去|到|啊|哼|哎|哇)[!！。.~～\s？?]*$", re.IGNORECASE)
+PLATFORM_SPAM_RE = re.compile(
+    r"(哔哩哔哩.*(干杯|乾杯|つロ|bilibili)|干杯.*bilibili|系统识别.*风险|为保证账号安全|请完成身份验证|未识别到人脸|不复制这条弹幕|请复制|复制该弹幕|复制并粘贴|增加.*(?:推流|流量)|帮助\s*up|快来结尾参加抽奖|关注.*不迷路)",
+    re.I,
+)
+SHORT_LOW_VALUE = re.compile(r"^[a-zA-Z0-9_oO\-\s]+$")
+PLACEHOLDER = {
+    "空瓶", "空屏", "占领空瓶", "占领空屏", "请输入文本", "有人吗", "有人吗？", "有", "在吗", "来了",
+    "1", "2", ".", "？", "？?", "。。。", "...", "!", "打卡", "签到", "路过", "前排", "沙发", "反弹",
+    "难说", "确实", "还真是", "懂你意思", "没有", "晚安", "谢谢", "收到", "明白", "不认识",
+}
+
+
+def normalize_danmaku_key(text: str) -> str:
+    """归一化弹幕聚合键：去空白、去常见标点差异、统一大小写与繁简干杯写法。"""
+    t = unicodedata.normalize("NFKC", text).strip().lower()
+    t = t.replace("乾杯", "干杯")
+    t = re.sub(r"[\s!！?？。.,，、~～\-—()（）\[\]【】\"'“”‘’]+", "", t)
+    return t
 
 
 def is_noise(text: str) -> bool:
     t = text.strip()
-    if len(t) < 2 or t in PLACEHOLDER:
+    if len(t) < 2 or len(t) > 22 or t in PLACEHOLDER:
         return True
     if t.isdigit():
         return True
@@ -31,16 +49,18 @@ def is_noise(text: str) -> bool:
         return True
     if COUNT_NOISE.match(t) or INTERJECT_NOISE.match(t):
         return True
-    if not re.search(r"[\u4e00-\u9fff a-zA-Z]", t):
+    if PLATFORM_SPAM_RE.search(t):
+        return True
+    # 过滤纯拉丁短缩写/颜文字噪音（保留 4+ 字符或明确英文单词? 过滤 kksk / o_O 之类）
+    if SHORT_LOW_VALUE.match(t) and len(re.sub(r"[^a-zA-Z]", "", t)) <= 4:
+        return True
+    if not re.search(r"[\u4e00-\u9fffa-zA-Z]", t):
         return True
     return False
 
 
 def count_key(text: str) -> str:
-    """纯拉丁文本统一小写聚合（NB/nb/Nb 算同一条）。"""
-    if re.fullmatch(r"[a-zA-Z0-9\s!?.。,，]+", text):
-        return text.lower()
-    return text
+    return normalize_danmaku_key(text)
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",

@@ -248,19 +248,48 @@ def parse_github(path: Path) -> dict | None:
 
 # ---------- 页面注入构建 ----------
 
+EMOTE_CODE_RE = re.compile(r"\[[^\[\]]{1,20}\]")
+
+
+def clean_display_comment(text: str) -> str:
+    t = EMOTE_CODE_RE.sub("", text or "")
+    t = re.sub(r"https?://\S+", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def hero_score(likes: int, text: str, time_str: str, date_str: str) -> float:
+    clean = clean_display_comment(text)
+    if len(clean) < 10 or len(clean) > 95 or "http" in (text or "").lower():
+        return -1.0
+    if any(k in clean for k in ("正片吧", "点击链接", "求带", "盖楼")):
+        return -1.0
+    age_factor = 0.5
+    try:
+        d_now = datetime.strptime(date_str, "%Y-%m-%d")
+        d_cmt = datetime.strptime((time_str or "")[:10], "%Y-%m-%d")
+        age_days = max(0, (d_now - d_cmt).days)
+        age_factor = 1.0 if age_days <= 14 else (0.75 if age_days <= 45 else 0.35)
+    except ValueError:
+        pass
+    len_bonus = 1.15 if 14 <= len(clean) <= 58 else 0.9
+    return likes * age_factor * len_bonus
+
+
 def build_hero_v2(data: dict, date_str: str) -> str:
     candidates = []
     if data.get("xhs_classic"):
         for e in data["xhs_classic"]["entries"]:
             candidates.append(("xhs", "小红书", e["likes"], e["user"], e["content"],
-                               e["note"], f"笔记赞 {e['note_likes']}", e.get("url", "")))
+                               e["note"], f"笔记赞 {e['note_likes']}", e.get("url", ""), e.get("time", "")))
     if data.get("bili_comments"):
         for e in data["bili_comments"]["entries"]:
             candidates.append(("bili", "B站", e["likes"], e["user"], e["content"],
-                               e["video"], f"播放 {fmt_wan(e['view'])}", e.get("url", "")))
+                               e["video"], f"播放 {fmt_wan(e['view'])}", e.get("url", ""), e.get("time", "")))
     if not candidates:
         raise ValueError("无可用头条数据")
-    tag_cls, plat, likes, user, text, src_title, extra, url = max(candidates, key=lambda c: c[2])
+    best = max(candidates, key=lambda c: hero_score(c[2], c[4], c[8], date_str))
+    tag_cls, plat, likes, user, raw_text, src_title, extra, url, c_time = best
+    text = clean_display_comment(raw_text) or raw_text
 
     split_idx = max(text.rfind("，"), text.rfind("。"), text.rfind("？"))
     if 4 < split_idx < len(text) - 3:
@@ -277,9 +306,9 @@ def build_hero_v2(data: dict, date_str: str) -> str:
 
     return (
         '    <div class="spread-left" id="hero-spread">\n'
-        f'      <div class="spread-tag"><span class="{badge_cls}">头版高赞</span> {plat}热门内容评论区摘编</div>\n'
+        f'      <div class="spread-tag"><span class="{badge_cls}">编辑部头条</span> {plat}近期高赞精选</div>\n'
         f'      <h1 class="spread-headline">「{head_html}」</h1>\n'
-        f'      <p class="editor-note">编者手记：{esc(date_str)} 全网最高赞落在 {plat}《{esc(cut(src_title, 26))}》（{esc(extra)}），{esc(user)} 收获 {likes:,} 次共鸣{gh_note}。</p>\n'
+        f'      <p class="editor-note">编者手记：{esc(date_str)} 精选近期高共鸣评论来自 {plat}《{esc(cut(src_title, 26))}》（{esc(extra)}），作者 {esc(user)} 获 {likes:,} 赞{gh_note}。</p>\n'
         '      <div class="spread-meta">\n'
         f'        <span>作者：<strong>{esc(user)}</strong> / 出自 {src_link(url, f"《{esc(cut(src_title, 28))}》")}</span>\n'
         f'        <span class="spread-likes">♥ {likes:,} 赞</span>\n'

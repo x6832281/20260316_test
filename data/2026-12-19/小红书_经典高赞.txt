@@ -2,350 +2,87 @@
 小红书高赞评论日报
 数据文件: search_comments_2026-12-19.jsonl
 笔记文件: search_contents_2026-12-19.jsonl
-评论总数: 3219 (去重后入选 55 条, 最低 50 赞)
-生成时间: 2026-12-19 19:39:23
+评论总数: 3219 (去重后入选 14 条, 最低 50 赞)
+生成时间: 2026-12-19 21:50:42
 ============================================================
 
-关键词分布: 手机(55条)
+关键词分布: 手机(14条)
 
 #1  [6002 赞]  凶*  2026-02-16 13:45
     怎么才送基础款啊？我男朋友都送我pm
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
+    ↳ 笔记: 男朋友送的 无语死了 (笔记点赞 5707)
     ↳ 回复数: 43
     ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
 
-#2  [4967 赞]  凶*  2026-02-16 13:45
-    姐妹，怎么做到的。求带
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#3  [1891 赞]  u***s  2026-02-18 15:24
+#2  [1891 赞]  u***s  2026-02-18 15:24
     他终于可以用上16了  肯定开心
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
+    ↳ 笔记: 男朋友送的 无语死了 (笔记点赞 5707)
     ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
 
-#4  [1465 赞]  晴*  2026-02-17 22:39
-    本来不想要的，广东夫妇非要送给我[偷笑R]
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 回复数: 35
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#5  [1302 赞]  用***销  2026-11-07 12:20
+#3  [1302 赞]  用***销  2026-11-07 12:20
     曲面的话看着好劣质
     ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
     ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
 
-#6  [1134 赞]  直*  2026-12-08 11:37
+#4  [1134 赞]  直*  2026-12-08 11:37
     小米正常开机也不可能直接没亮吧
     ↳ 笔记: 小米18fold和苹果duo启动速度对比 (笔记点赞 2919)
     ↳ 回复数: 9
     ↳ 链接: https://www.xiaohongshu.com/explore/6b1692af000000000b006f8b?xsec_token=ABqcsVD03CCHVrL50v5HK1udtr8scqvldGghSUjIA41B0=&xsec_source=pc_search
 
-#7  [1015 赞]  沙*  2026-11-04 17:11
+#5  [1015 赞]  沙*  2026-11-04 17:11
     真出的话我的小13再挺一挺[笑哭R][笑哭R]
     ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
     ↳ 回复数: 181
     ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
 
-#8  [817 赞]  幽***谷  2026-12-08 02:42
+#6  [817 赞]  幽***谷  2026-12-08 02:42
     再慢也不可能差太多
     ↳ 笔记: 小米18fold和苹果duo启动速度对比 (笔记点赞 2919)
     ↳ 回复数: 30
     ↳ 链接: https://www.xiaohongshu.com/explore/6b1692af000000000b006f8b?xsec_token=ABqcsVD03CCHVrL50v5HK1udtr8scqvldGghSUjIA41B0=&xsec_source=pc_search
 
-#9  [760 赞]  猫***丁  2026-02-17 07:28
-    老公送的苹果17 Pro Max，我16用的挺好的，非要给我买说心想事橙
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 回复数: 23
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#10  [734 赞]  叫***着  2026-12-08 07:53
-    小米那个正常显示完彭拜系统就开机了，他这个黑屏了肯定不对
-    ↳ 笔记: 小米18fold和苹果duo启动速度对比 (笔记点赞 2919)
-    ↳ 回复数: 7
-    ↳ 链接: https://www.xiaohongshu.com/explore/6b1692af000000000b006f8b?xsec_token=ABqcsVD03CCHVrL50v5HK1udtr8scqvldGghSUjIA41B0=&xsec_source=pc_search
-
-#11  [716 赞]  m***o  2026-08-22 18:32
+#7  [716 赞]  m***o  2026-08-22 18:32
     这个界面苹果直接秒了，界面和岛融为一体，自然太多
     ↳ 笔记: 不看品牌，你觉得哪一个新系统好看？ (笔记点赞 2500)
     ↳ 回复数: 55
     ↳ 链接: https://www.xiaohongshu.com/explore/6a89434f0000000033029859?xsec_token=AB0uMS8zKZ0SKjy7-nEjbzk3J2gSDlN2FAPPoIlraSkgs=&xsec_source=pc_search
 
-#12  [546 赞]  别***来  2026-11-04 22:40
-    还能挺住吗 这么多代了是没有喜欢的吗[捂脸R]
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#13  [497 赞]  *  2026-08-23 00:01
+#8  [497 赞]  *  2026-08-23 00:01
     其实还是有很多人喜欢鸿蒙和澎湃这样子的，因为避免上面黑黢黢的一片，而且还可以做一些模糊卡片和效果，同时，还能保持状态栏信息的完全显示
     ↳ 笔记: 不看品牌，你觉得哪一个新系统好看？ (笔记点赞 2500)
     ↳ 链接: https://www.xiaohongshu.com/explore/6a89434f0000000033029859?xsec_token=AB0uMS8zKZ0SKjy7-nEjbzk3J2gSDlN2FAPPoIlraSkgs=&xsec_source=pc_search
 
-#14  [495 赞]  巷***猫  2026-12-08 12:32
-    所以这就是一个纯黑
-    ↳ 笔记: 小米18fold和苹果duo启动速度对比 (笔记点赞 2919)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6b1692af000000000b006f8b?xsec_token=ABqcsVD03CCHVrL50v5HK1udtr8scqvldGghSUjIA41B0=&xsec_source=pc_search
-
-#15  [366 赞]  菠***9  2026-11-06 23:35
-    曲面？？？？[汗颜R][汗颜R]
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 回复数: 32
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#16  [289 赞]  l***n  2026-11-06 16:26
-    可是不好贴膜
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#17  [255 赞]  4***d  2026-08-28 19:29
-    其实iPhone是这套ui的原创，而苹果真正理解这一套ui的本质美学逻辑，例如透明度的把握，灵动岛与硬件的融合，这都是从硬件等方面发源来的。而其他两个品牌源于模仿，虽然也有各自的创新点，但本质上并不完全理解苹果这套ui的逻辑，所以看起来总是有些生硬
-    ↳ 笔记: 不看品牌，你觉得哪一个新系统好看？ (笔记点赞 2500)
-    ↳ 回复数: 6
-    ↳ 链接: https://www.xiaohongshu.com/explore/6a89434f0000000033029859?xsec_token=AB0uMS8zKZ0SKjy7-nEjbzk3J2gSDlN2FAPPoIlraSkgs=&xsec_source=pc_search
-
-#18  [248 赞]  小***💋  2026-02-19 11:27
-    看别人发的毫无波澜，但这条看的我是真的得了红眼病[哭惹R]
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#19  [237 赞]  非***山  2026-11-06 16:56
-    他不会要我2万块吧[微笑R]
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 回复数: 13
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#20  [231 赞]  说***于  2026-10-24 08:50
+#9  [231 赞]  说***于  2026-10-24 08:50
     逗其实真的没得黑，除了价格高，贴了磨砂膜，不能通话录音，应用分身，红外线，长截屏，微信延迟，指纹解锁，返回键，信号差，充电慢，不能小窗口，不能多开，有频闪，软件游戏充值贵，不支持全局120hz，不能边打游戏边聊天，不能3应用同时显示分屏操作，打游戏很烫，过冷过热都会降亮度黑屏之外，其他都还行。
     ↳ 笔记: 苹果折叠屏iPhone Duo真实体验，好用吗？ (笔记点赞 3073)
     ↳ 回复数: 95
     ↳ 链接: https://www.xiaohongshu.com/explore/6adb69ae0000000025020a4f?xsec_token=ABd8qcaqp_eHlZGpvNcrTNFrjU4yAlZv_wtm_PBfTS1JQ=&xsec_source=pc_search
 
-#21  [188 赞]  N***y  2026-11-09 23:30
+#10  [188 赞]  N***y  2026-11-09 23:30
     没用 给你一个按键 让你心理安慰 我用的就是oppo
     ↳ 笔记: 以前这个我们叫病毒🦠 (笔记点赞 3239)
     ↳ 链接: https://www.xiaohongshu.com/explore/6aed740e000000000b030404?xsec_token=ABoUklO1arsKZQXq_J-SAUVWnOmbbGH6uX0Wl0dks6Kg8=&xsec_source=pc_search
 
-#22  [181 赞]  嘻*  2026-02-22 16:25
-    大一上学期兼职家教赚了6k给我妈妈买了苹果17[害羞R][害羞R][害羞R]
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 回复数: 10
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#23  [177 赞]  用***销  2026-11-05 16:58
-    真出的话，我的8p还能顶一顶
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 回复数: 17
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#24  [175 赞]  一***狸  2026-11-09 21:04
-    [呃R]8…
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#25  [163 赞]  菠***9  2026-11-07 13:28
-    逐渐安卓化[捂脸R][捂脸R]真服了
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#26  [159 赞]  用***销  2026-11-07 14:41
-    安卓仿苹果 苹果仿安卓[偷笑R]
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#27  [150 赞]  熊***大  2026-08-22 22:02
-    挖仨孔的直接pass
-    ↳ 笔记: 不看品牌，你觉得哪一个新系统好看？ (笔记点赞 2500)
-    ↳ 回复数: 9
-    ↳ 链接: https://www.xiaohongshu.com/explore/6a89434f0000000033029859?xsec_token=AB0uMS8zKZ0SKjy7-nEjbzk3J2gSDlN2FAPPoIlraSkgs=&xsec_source=pc_search
-
-#28  [139 赞]  w***0  2026-02-16 13:48
-    好好好
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#29  [123 赞]  哇*  2026-08-22 19:09
-    一很精致，三很精致，二像一和三生的孩子[笑哭R]
-    ↳ 笔记: 不看品牌，你觉得哪一个新系统好看？ (笔记点赞 2500)
-    ↳ 回复数: 2
-    ↳ 链接: https://www.xiaohongshu.com/explore/6a89434f0000000033029859?xsec_token=AB0uMS8zKZ0SKjy7-nEjbzk3J2gSDlN2FAPPoIlraSkgs=&xsec_source=pc_search
-
-#30  [119 赞]  小***7  2026-11-06 14:55
-    老苹果用户狂喜😄非常想要曲面屏
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 回复数: 49
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#31  [111 赞]  潜***k  2026-11-05 09:22
-    我也是在用小13，而且因为鼓包又免费换了一次官方电池，感觉可以再等两代，目前就是容易热有时候会慢
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#32  [109 赞]  云***梵  2026-12-08 11:40
-    没充电[鄙视R]
-    ↳ 笔记: 小米18fold和苹果duo启动速度对比 (笔记点赞 2919)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6b1692af000000000b006f8b?xsec_token=ABqcsVD03CCHVrL50v5HK1udtr8scqvldGghSUjIA41B0=&xsec_source=pc_search
-
-#33  [105 赞]  m***🍋  2026-04-18 20:04
-    华为
-    ↳ 笔记: 用过最好用的手机，没有之一 (笔记点赞 2234)
-    ↳ 链接: https://www.xiaohongshu.com/explore/69e34034000000001b003e6d?xsec_token=ABrQEp7SjqpaI6WjWHtGbL2mE9QvZy6Z-fVfQDcAIT6vc=&xsec_source=pc_search
-
-#34  [96 赞]  言***吸  2026-12-08 06:45
-    小米的，你甚至都没给它充电
-    ↳ 笔记: 小米18fold和苹果duo启动速度对比 (笔记点赞 2919)
-    ↳ 回复数: 0
-    ↳ 链接: https://www.xiaohongshu.com/explore/6b1692af000000000b006f8b?xsec_token=ABqcsVD03CCHVrL50v5HK1udtr8scqvldGghSUjIA41B0=&xsec_source=pc_search
-
-#35  [95 赞]  潜***k  2026-11-05 09:23
-    只能说这么多代其实没有太多差别，13能继续用而且不卡。
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#36  [93 赞]  那*  2026-12-08 10:56
-    
-    ↳ 笔记: 小米18fold和苹果duo启动速度对比 (笔记点赞 2919)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6b1692af000000000b006f8b?xsec_token=ABqcsVD03CCHVrL50v5HK1udtr8scqvldGghSUjIA41B0=&xsec_source=pc_search
-
-#37  [92 赞]  W***e  2025-11-24 02:04
+#11  [92 赞]  W***e  2025-11-24 02:04
     在此声明，我从来没有刷过任何一单！！！！！！天地作证，我的好评也从来没有好评就给大家返现多少，至少目前从来没有！我也没有强烈要求大家好评！！！！！！！目前小红书有许多手机帖子发现了俺的名字，大家也一定要擦亮眼睛，当然决定权还是在大家自己手里，因为我已经发现不止三次，有人在别的地方买的，但确认为是在我这买的，然后说手机有问题，有点冤枉反正就是[哭惹R]
     ↳ 笔记: 第一个差评，7p最顶售后也败了，我承认你很强 (笔记点赞 2502)
     ↳ 回复数: 2
     ↳ 链接: https://www.xiaohongshu.com/explore/69234ba2000000001b0308dc?xsec_token=ABacuLfD_T65y2PmaBy1YHBBRzaTBCcqt6Q_-chFXGH7M=&xsec_source=pc_search
 
-#38  [90 赞]  一***亿  2026-08-23 22:07
-    壁纸在这~
-    ↳ 笔记: 不看品牌，你觉得哪一个新系统好看？ (笔记点赞 2500)
-    ↳ 回复数: 6
-    ↳ 链接: https://www.xiaohongshu.com/explore/6a89434f0000000033029859?xsec_token=AB0uMS8zKZ0SKjy7-nEjbzk3J2gSDlN2FAPPoIlraSkgs=&xsec_source=pc_search
-
-#39  [84 赞]  懒***洋  2026-02-27 16:58
-    手机收到了就行，人爱走就走吧[黄金薯R]
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#40  [78 赞]  Z***👾  2026-12-08 03:17
-    没电了。
-    ↳ 笔记: 小米18fold和苹果duo启动速度对比 (笔记点赞 2919)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6b1692af000000000b006f8b?xsec_token=ABqcsVD03CCHVrL50v5HK1udtr8scqvldGghSUjIA41B0=&xsec_source=pc_search
-
-#41  [74 赞]  J***e  2026-12-08 13:33
-    这是小米关机，苹果开机吧？虽然从不 用小米，到这个黑的有点果粉了[捂脸R][捂脸R][捂脸R]
-    ↳ 笔记: 小米18fold和苹果duo启动速度对比 (笔记点赞 2919)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6b1692af000000000b006f8b?xsec_token=ABqcsVD03CCHVrL50v5HK1udtr8scqvldGghSUjIA41B0=&xsec_source=pc_search
-
-#42  [72 赞]  s***e  2026-11-06 20:00
-    包的[害羞R]
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#43  [71 赞]  M***o  2026-02-17 00:15
-    女朋友送的，说不要非得买[微笑R]真没办法
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 回复数: 9
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#44  [67 赞]  语***诗  2025-07-03 15:23
+#12  [67 赞]  语***诗  2025-07-03 15:23
     很新的手机，客服也很好，给发的无隐藏id的，过几天出去拍照再追评吧🤩
     ↳ 笔记: 50多的原装6s告诉我拿什么理由拒绝！？ (笔记点赞 3139)
     ↳ 回复数: 17
     ↳ 链接: https://www.xiaohongshu.com/explore/68d9686b000000000b03d370?xsec_token=ABheeTaDId0eQ9GPW3gkvCIBKtbwDoxrgl-4WlwIVv8VU=&xsec_source=pc_search
 
-#45  [66 赞]  今*  2026-04-18 20:02
-    啥手机啊
-    ↳ 笔记: 用过最好用的手机，没有之一 (笔记点赞 2234)
-    ↳ 回复数: 31
-    ↳ 链接: https://www.xiaohongshu.com/explore/69e34034000000001b003e6d?xsec_token=ABrQEp7SjqpaI6WjWHtGbL2mE9QvZy6Z-fVfQDcAIT6vc=&xsec_source=pc_search
-
-#46  [65 赞]  非***山  2026-11-07 11:02
-    沪爷留个联系方式到会送我一台啊
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#47  [62 赞]  p***i  2026-10-26 07:28
+#13  [62 赞]  p***i  2026-10-26 07:28
     极端果粉真的逆天
     ↳ 笔记: 苹果折叠屏iPhone Duo真实体验，好用吗？ (笔记点赞 3073)
     ↳ 链接: https://www.xiaohongshu.com/explore/6adb69ae0000000025020a4f?xsec_token=ABd8qcaqp_eHlZGpvNcrTNFrjU4yAlZv_wtm_PBfTS1JQ=&xsec_source=pc_search
 
-#48  [60 赞]  柜***家  2026-02-18 18:44
-    中考上岸麻麻给我的[偷笑R]
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 回复数: 9
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#49  [60 赞]  b***e  2026-11-07 13:17
+#14  [60 赞]  b***e  2026-11-07 13:17
     按照程序的行为来说确实是病毒
     ↳ 笔记: 以前这个我们叫病毒🦠 (笔记点赞 3239)
     ↳ 回复数: 0
     ↳ 链接: https://www.xiaohongshu.com/explore/6aed740e000000000b030404?xsec_token=ABoUklO1arsKZQXq_J-SAUVWnOmbbGH6uX0Wl0dks6Kg8=&xsec_source=pc_search
-
-#50  [59 赞]  昆***®  2026-11-15 07:50
-    没有灵动岛，好像一个秃头
-    ↳ 笔记: 苹果放大招！iPhone20周年纪念款重磅爆料 (笔记点赞 2657)
-    ↳ 回复数: 4
-    ↳ 链接: https://www.xiaohongshu.com/explore/6aeaf3bd000000000e025919?xsec_token=ABTORYmOxBKpD_n50kifJpsRUEl8rv4xIfiDwOFU1ZhqE=&xsec_source=pc_search
-
-#51  [54 赞]  S***📸  2026-08-22 22:11
-    其实可以隐藏屏幕挖孔[doge]
-    ↳ 笔记: 不看品牌，你觉得哪一个新系统好看？ (笔记点赞 2500)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6a89434f0000000033029859?xsec_token=AB0uMS8zKZ0SKjy7-nEjbzk3J2gSDlN2FAPPoIlraSkgs=&xsec_source=pc_search
-
-#52  [53 赞]  小***1  2026-04-18 16:59
-    另类[笑哭R]
-    ↳ 笔记: 用过最好用的手机，没有之一 (笔记点赞 2234)
-    ↳ 链接: https://www.xiaohongshu.com/explore/69e34034000000001b003e6d?xsec_token=ABrQEp7SjqpaI6WjWHtGbL2mE9QvZy6Z-fVfQDcAIT6vc=&xsec_source=pc_search
-
-#53  [52 赞]  青***鸟  2026-09-17 23:07
-    苹果出了，其他厂商就抄了，抄就抄了。但是抄了以后还喜欢说自己是原创。[偷笑R]
-    ↳ 笔记: 不看品牌，你觉得哪一个新系统好看？ (笔记点赞 2500)
-    ↳ 回复数: 33
-    ↳ 链接: https://www.xiaohongshu.com/explore/6a89434f0000000033029859?xsec_token=AB0uMS8zKZ0SKjy7-nEjbzk3J2gSDlN2FAPPoIlraSkgs=&xsec_source=pc_search
-
-#54  [50 赞]  小***美  2026-02-17 10:42
-    都说了不要不要，老婆非要送我
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 回复数: 8
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
-
-#55  [50 赞]  y***7  2026-02-18 18:52
-    恭喜你宝宝！
-    ↳ 笔记: 男朋友送的 无语死了
-男朋友送的礼物，我本来还以为是什么呢，结果一看，发现是一台手机，好像叫什么iPhone17 紫色💜256g
-男朋友在2026年2月16日给我送了iPhone17 紫色💜这件事没必要天天提，因为我知道2026年2月16日男朋友给买了iPhone17 紫色💜的人多的是
-其实我一直觉得男朋友送iPhone17 紫色💜是一件很普通的事情，不理解为什么有人会刻意发出来炫耀，我觉得这没什么值得说的，这只是我生活中的一个小插曲，我也没有很高兴，毕竟我说了这是我的日常而已没有什么值得炫耀的，只是想跟 (笔记点赞 5707)
-    ↳ 链接: https://www.xiaohongshu.com/explore/6992ac39000000000e00d256?xsec_token=ABzj3n3ACN7CY21IjG53jTOdD-v1wEdg86k_TL-WW0xTc=&xsec_source=pc_search
