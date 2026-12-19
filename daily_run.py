@@ -111,14 +111,16 @@ def main() -> int:
                  "--get_sub_comment", "true"],
                 MC_DIR, f"小红书-{mode}",
             )
+            filter_ok = False
             if ok:
-                run(
+                filter_ok = run(
                     [PY, str(ROOT / "mc_comment_filter.py"),
+                     "--expected-date", today,
                      "--min-likes", str(min_likes), "--top-n", "0", *extra,
                      "-o", str(out_dir / f"小红书_{mode}.txt")],
                     ROOT, f"筛选-{mode}",
                 )
-            results[f"小红书-{mode}"] = ok
+            results[f"小红书-{mode}"] = ok and filter_ok
 
     if not args.skip_bili:
         ok = run(

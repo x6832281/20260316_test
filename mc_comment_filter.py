@@ -33,8 +33,16 @@ def parse_count(value) -> int:
         return 0
 
 
-def latest_file(pattern: str) -> Path | None:
-    files = sorted(DATA_DIR.glob(pattern))
+def resolve_comments_path(explicit: str | None, expected_date: str | None = None, allow_stale: bool = False, data_dir: Path = DATA_DIR) -> Path | None:
+    if explicit:
+        p = Path(explicit)
+        return p if p.exists() else None
+    if expected_date and not allow_stale:
+        cand = data_dir / f"search_comments_{expected_date}.jsonl"
+        if cand.exists() and cand.stat().st_size > 0:
+            return cand
+        return None
+    files = sorted(data_dir.glob("search_comments_*.jsonl"))
     return files[-1] if files else None
 
 
@@ -67,15 +75,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="筛选 MediaCrawler 小红书高赞评论")
     ap.add_argument("--comments", help="评论 jsonl 路径，默认取 MediaCrawler 最新一天")
     ap.add_argument("--contents", help="笔记 jsonl 路径，默认自动匹配同日期文件")
+    ap.add_argument("--expected-date", default=None, help="期望采得的数据日期 YYYY-MM-DD，默认不校对；若当日文件缺失且未指定 --allow-stale 则中止")
+    ap.add_argument("--allow-stale", action="store_true", help="允许回退使用非当日旧 jsonl 文件")
     ap.add_argument("--min-likes", type=int, default=100, help="最低点赞数，默认 100")
     ap.add_argument("--recent-hours", type=int, default=0, help="只保留近 N 小时内发布的评论，0 为不过滤")
     ap.add_argument("--top-n", type=int, default=100, help="最多输出条数，0 为不限")
     ap.add_argument("-o", "--output", default=None, help="输出 TXT 路径")
     args = ap.parse_args()
 
-    comments_path = Path(args.comments) if args.comments else latest_file("search_comments_*.jsonl")
+    comments_path = resolve_comments_path(args.comments, args.expected_date, args.allow_stale)
     if not comments_path or not comments_path.exists():
-        print("未找到评论 jsonl 文件，请先运行 MediaCrawler 采集，或用 --comments 指定路径")
+        hint = f"未找到 {args.expected_date} 当日评论 jsonl（MediaCrawler 可能未完成扫码登录，拒绝复用陈旧文件）" if args.expected_date else "未找到评论 jsonl 文件，请先运行 MediaCrawler 采集，或用 --comments 指定路径"
+        print(hint)
         return 1
 
     if args.contents:

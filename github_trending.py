@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
-"""GitHub 深度多源项目发掘：
-1. GitHub Trending（多语言今日榜 + 本周总榜，防短时刷榜漏网）
-2. GitHub Search 细分赛道（7天新锐 / 14天潜质 / 30天黑马 / CLI / 自托管 / 游戏硬件 / 近期飙升）
-3. HelloGitHub 全链路三层直采（官网精选+全量 Detail API 未截断解读 / 最新月刊 JSON 全辑 / 仓库每日推荐 Issue）
-4. Hacker News 极客开源雷达（hn.algolia.com 高热 GitHub 讨论帖）
-
-兼容有/无 gh CLI token 场景：有 token 时全量补全建库日期、许可证、主页、主题与健康信号；无 token 时安全降级。
+"""GitHub 深度多源项目发掘与 HelloGitHub 联动引擎：
+1. GitHub Trending（多语言今日榜 + 本周总榜）
+2. GitHub Search 垂直赛道（7天新锐 / 14天潜质 / 30天黑马 / 自托管 / CLI / 游戏硬件 / 近期飙升）
+3. HelloGitHub 全链路联动：
+   - 官网精选 & 最新入库 + 并发 Detail API（完整中文解读 / 截图 / 7日星标曲线 / 评分）
+   - 最新月刊全辑 JSON（完整收录 11 类目）
+   - 仓库每日投稿 Issues（捕获月刊空档期每日新品并按星数/收录状态去噪）
+   - 往期 4,500+ 馆藏库反查（为热门英文项目自动补全 HelloGitHub 往期中文解读与截图）
+4. Hacker News 极客讨论雷达 + 历史日报跨日增量比对 + 同质题材去重护栏。
 """
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import html as html_lib
-import json
 import re
 import shutil
 import subprocess
@@ -28,13 +29,14 @@ except ImportError:
     pass
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     "Accept": "text/html,application/json",
 }
 
 TRENDING_URL = "https://github.com/trending"
 SEARCH_API_URL = "https://api.github.com/search/repositories"
 HG_LIST_URL = "https://api.hellogithub.com/v1/"
+HG_SEARCH_URL = "https://api.hellogithub.com/v1/search/"
 HG_DETAIL_URL = "https://api.hellogithub.com/v1/repository/detail/{rid}"
 HG_PERIODICAL_URL = "https://api.hellogithub.com/v1/periodical/"
 HG_VOLUME_URL = "https://api.hellogithub.com/v1/periodical/volume/"
@@ -50,6 +52,12 @@ NSFW_RE = re.compile(r"\b(hentai|porn|nsfw|onlyfans|nude|xxx|sex|erotic|jav)\b",
 LOW_SIGNAL_RE = re.compile(r"(unlock\s+101%|100%\s+of\s+gpt|free\s+nitro|crack\s+key)", re.I)
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
+WAVE_PATTERNS = [
+    ("skydive-clone", re.compile(r"open\s*ai\s*skydive|alternative\s+to\s+.*skydive|skydive", re.I)),
+    ("claude-skills-pack", re.compile(r"\b(claude[- ]code[- ]skills?|agent[- ]skills?)\b", re.I)),
+    ("code-video-skill", re.compile(r"video[- ]shotcraft|code[- ]video[- ]skills|viral\s+short\s+drama", re.I)),
+]
+
 
 def parse_int(s: str) -> int:
     s = str(s).strip().replace(",", "")
@@ -61,13 +69,18 @@ def clean_text(raw: str) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def clean_md(raw: str) -> str:
+    txt = clean_text(raw)
+    txt = re.sub(r"\*\*([^*]+)\*\*", r"\1", txt)
+    txt = re.sub(r"`([^`]+)`", r"\1", txt)
+    return txt.strip()
+
+
 def normalize_hg_img(path: str) -> str:
     p = (path or "").strip()
     if not p:
         return ""
-    if p.startswith("http"):
-        return p
-    return HG_IMG_HOST + (p if p.startswith("/") else "/" + p)
+    return p if p.startswith("http") else HG_IMG_HOST + (p if p.startswith("/") else "/" + p)
 
 
 def gh_token() -> str:
@@ -86,7 +99,7 @@ def is_noise_repo(item: dict) -> bool:
     blob = f"{item.get('full_name', '')} {item.get('desc', '')} {' '.join(item.get('topics', []))}"
     if NSFW_RE.search(blob):
         return True
-    has_editorial = any(b in ("HelloGitHub精选", "HelloGitHub月刊", "HelloGitHub投稿", "Hacker News") for b in item.get("buckets", []))
+    has_editorial = any(b.startswith("HelloGitHub") or b == "Hacker News" for b in item.get("buckets", []))
     if has_editorial:
         return False
     if LOW_SIGNAL_RE.search(blob):
@@ -94,13 +107,6 @@ def is_noise_repo(item: dict) -> bool:
     if not item.get("desc") and item.get("total_stars", 0) < 5000:
         return True
     return False
-
-
-def clean_md(raw: str) -> str:
-    txt = clean_text(raw)
-    txt = re.sub(r"\*\*([^*]+)\*\*", r"\1", txt)
-    txt = re.sub(r"`([^`]+)`", r"\1", txt)
-    return txt.strip()
 
 
 def infer_category(item: dict) -> str:
@@ -139,6 +145,14 @@ def infer_category(item: dict) -> str:
     return "效率 · 桌面"
 
 
+def wave_signature(item: dict) -> str:
+    blob = f"{item.get('full_name', '')} {item.get('desc', '')} {' '.join(item.get('topics', []))}"
+    for key, pat in WAVE_PATTERNS:
+        if pat.search(blob):
+            return key
+    return ""
+
+
 def new_repo_record(**kwargs) -> dict:
     base = {
         "full_name": "",
@@ -152,6 +166,7 @@ def new_repo_record(**kwargs) -> dict:
         "stars_today": 0,
         "stars_avg": 0,
         "hg_7d": 0,
+        "hg_spark": [],
         "forks": 0,
         "created_at": "",
         "pushed_at": "",
@@ -165,6 +180,10 @@ def new_repo_record(**kwargs) -> dict:
         "hn_points": 0,
         "hn_comments": 0,
         "hn_url": "",
+        "star_delta": None,
+        "rank_delta": None,
+        "streak_days": 1,
+        "is_new_entry": False,
         "topics": [],
         "buckets": [],
         "sources": [],
@@ -173,6 +192,67 @@ def new_repo_record(**kwargs) -> dict:
     if base["desc"] and CJK_RE.search(base["desc"]):
         base["has_chinese"] = True
     return base
+
+
+def extract_hg_detail_fields(it: dict, detail: dict, bucket: str, source: str) -> dict:
+    src = detail if detail else it
+    slug = (src.get("full_name") or it.get("full_name") or "").strip("/")
+    title_zh = clean_text(src.get("title") or it.get("title") or "")
+    summary = clean_text(src.get("summary") or it.get("summary") or "")
+    desc = summary or title_zh
+    lang = src.get("primary_lang") or it.get("primary_lang") or ""
+    if lang == "Other":
+        lang = ""
+
+    stars = int(detail.get("stars") or 0)
+    forks = int(detail.get("forks") or 0)
+    created = (detail.get("repo_created_at") or "")[:10]
+    pushed = (detail.get("updated_at") or "")[:10]
+    sh = detail.get("star_history") or {}
+    hg_7d = int(sh.get("increment") or 0) if isinstance(sh, dict) else 0
+    hg_spark = [int(v) for v in (sh.get("y") or []) if isinstance(v, (int, float))][-7:] if isinstance(sh, dict) else []
+    tags = [t.get("name") for t in (detail.get("tags") or []) if isinstance(t, dict) and t.get("name")]
+    hp = (detail.get("online") or detail.get("homepage") or detail.get("document") or "").strip()
+    if hp and not hp.startswith("http"):
+        hp = ""
+    lic = detail.get("license_spdx_id") or detail.get("license") or ""
+    if lic == "NOASSERTION":
+        lic = ""
+
+    return new_repo_record(
+        full_name=slug,
+        url=f"https://github.com/{slug}",
+        title_zh=title_zh,
+        desc=desc,
+        desc_zh_curated=True,
+        language=lang,
+        total_stars=stars,
+        stars_avg=max(1, round(hg_7d / 7)) if hg_7d > 0 else 0,
+        hg_7d=hg_7d,
+        hg_spark=hg_spark,
+        forks=forks,
+        created_at=created,
+        pushed_at=pushed,
+        license=lic,
+        homepage=hp,
+        image_url=normalize_hg_img(detail.get("image_path") or ""),
+        has_chinese=bool(detail.get("has_chinese")) or bool(CJK_RE.search(desc)),
+        hg_score=str(detail.get("score_str") or ""),
+        hg_votes=int(detail.get("votes") or 0),
+        topics=(tags or ["精选"])[:4],
+        buckets=[bucket],
+        sources=[source],
+    )
+
+
+def fetch_hg_detail_by_rid(rid: str) -> dict:
+    try:
+        rd = httpx.get(HG_DETAIL_URL.format(rid=rid), headers={"User-Agent": HEADERS["User-Agent"]}, timeout=10)
+        if rd.status_code == 200:
+            return rd.json().get("data") or {}
+    except Exception:
+        pass
+    return {}
 
 
 def fetch_trending(client: httpx.Client, since: str, language: str) -> list[dict]:
@@ -244,11 +324,10 @@ def fetch_search_bucket(client: httpx.Client, api_headers: dict, bucket: str, qu
         hp = (it.get("homepage") or "").strip()
         if hp and not hp.startswith("http"):
             hp = ""
-        desc = clean_text(it.get("description") or "")
         out.append(new_repo_record(
             full_name=it["full_name"],
             url=it["html_url"],
-            desc=desc,
+            desc=clean_text(it.get("description") or ""),
             language=it.get("language") or "",
             total_stars=stars,
             stars_avg=max(1, round(stars / age_days)),
@@ -265,7 +344,7 @@ def fetch_search_bucket(client: httpx.Client, api_headers: dict, bucket: str, qu
 
 
 def fetch_hellogithub_featured(client: httpx.Client) -> list[dict]:
-    """拉取 HelloGitHub 官网首页精选（Page 1-2）与最新入库，并并发请求 Detail API 获取未截断完整解读与截图。"""
+    """拉取 HelloGitHub 官网精选（Page 1-2）与最新入库，并发查询 Detail API 获取完整中文解读、截图与 7 日星标曲线。"""
     stubs: dict[str, dict] = {}
     for sort_by, pages in (("featured", (1, 2)), ("all", (1,))):
         for page in pages:
@@ -285,74 +364,18 @@ def fetch_hellogithub_featured(client: httpx.Client) -> list[dict]:
 
     stub_list = list(stubs.values())[:42]
 
-    def fetch_detail(entry: dict) -> dict | None:
+    def fetch_one(entry: dict) -> dict:
         it = entry["stub"]
-        rid = it["item_id"]
-        slug = it["full_name"].strip("/")
-        detail = {}
-        try:
-            rd = httpx.get(HG_DETAIL_URL.format(rid=rid), headers={"User-Agent": HEADERS["User-Agent"]}, timeout=10)
-            if rd.status_code == 200:
-                detail = rd.json().get("data") or {}
-        except Exception:
-            detail = {}
+        detail = fetch_hg_detail_by_rid(it["item_id"])
+        source = "HelloGitHub官网精选" if entry["sort_by"] == "featured" else "HelloGitHub最新收录"
+        return extract_hg_detail_fields(it, detail, "HelloGitHub精选", source)
 
-        src = detail if detail else it
-        title_zh = clean_text(src.get("title") or it.get("title") or "")
-        summary = clean_text(src.get("summary") or it.get("summary") or "")
-        desc = summary or title_zh
-        lang = src.get("primary_lang") or it.get("primary_lang") or ""
-        if lang == "Other":
-            lang = ""
-
-        stars = int(detail.get("stars") or 0)
-        forks = int(detail.get("forks") or 0)
-        created = (detail.get("repo_created_at") or "")[:10]
-        pushed = (detail.get("updated_at") or "")[:10]
-        sh = detail.get("star_history") or {}
-        hg_7d = int(sh.get("increment") or 0) if isinstance(sh, dict) else 0
-        tags = [t.get("name") for t in (detail.get("tags") or []) if isinstance(t, dict) and t.get("name")]
-        hp = (detail.get("online") or detail.get("homepage") or detail.get("document") or "").strip()
-        if hp and not hp.startswith("http"):
-            hp = ""
-        lic = detail.get("license_spdx_id") or detail.get("license") or ""
-        if lic == "NOASSERTION":
-            lic = ""
-
-        return new_repo_record(
-            full_name=slug,
-            url=f"https://github.com/{slug}",
-            title_zh=title_zh,
-            desc=desc,
-            desc_zh_curated=True,
-            language=lang,
-            total_stars=stars,
-            stars_avg=max(1, round(hg_7d / 7)) if hg_7d > 0 else 0,
-            hg_7d=hg_7d,
-            forks=forks,
-            created_at=created,
-            pushed_at=pushed,
-            license=lic,
-            homepage=hp,
-            image_url=normalize_hg_img(detail.get("image_path") or ""),
-            has_chinese=bool(detail.get("has_chinese")) or bool(CJK_RE.search(desc)),
-            hg_score=str(detail.get("score_str") or ""),
-            hg_votes=int(detail.get("votes") or 0),
-            topics=(tags or ["精选"])[:4],
-            buckets=["HelloGitHub精选"],
-            sources=["HelloGitHub官网精选" if entry["sort_by"] == "featured" else "HelloGitHub最新收录"],
-        )
-
-    out = []
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for rec in pool.map(fetch_detail, stub_list):
-            if rec:
-                out.append(rec)
-    return out
+        return list(pool.map(fetch_one, stub_list))
 
 
 def fetch_hellogithub_periodical(client: httpx.Client) -> list[dict]:
-    """拉取最新一期 HelloGitHub 月刊全部精选项目（Structured JSON，失败则降级到 Raw Markdown）。"""
+    """拉取最新一期 HelloGitHub 月刊全部精选项目（JSON API，失败则降级 Raw Markdown）。"""
     out: list[dict] = []
     vol_num = 0
     try:
@@ -371,15 +394,13 @@ def fetch_hellogithub_periodical(client: httpx.Client) -> list[dict]:
     try:
         r_vol = client.get(HG_VOLUME_URL, params={"num": vol_num})
         r_vol.raise_for_status()
-        cats = r_vol.json().get("data") or []
-        for cat in cats:
+        for cat in r_vol.json().get("data") or []:
             cat_name = (cat.get("category_name") or "").replace("项目", "").strip()
             for it in cat.get("items") or []:
                 slug = (it.get("full_name") or "").strip("/")
                 if slug.count("/") != 1:
                     continue
                 full_desc = clean_text(it.get("description") or "")
-                # 月刊条目通常以「一句钩子。正文…」开头，拆出 title_zh 让展示更像杂志卡片
                 title_zh, body_desc = "", full_desc
                 split_m = re.match(r"^([^。！？]{4,30})[。！？]\s*(.+)$", full_desc)
                 if split_m:
@@ -407,7 +428,6 @@ def fetch_hellogithub_periodical(client: httpx.Client) -> list[dict]:
     except Exception as e:
         print(f"警告: HelloGitHub 第{vol_num}期 JSON 抓取失败，尝试 MD 降级: {e}")
 
-    # Fallback: Raw Markdown
     try:
         r_md = client.get(HG_RAW_MD_URL.format(num=vol_num))
         r_md.raise_for_status()
@@ -444,12 +464,12 @@ def fetch_hellogithub_periodical(client: httpx.Client) -> list[dict]:
                 sources=[f"HelloGitHub第{vol_num}期"],
             ))
     except Exception as e:
-        print(f"警告: HelloGitHub 第{vol_num}期 MD 降级也失败: {e}")
+        print(f"警告: HelloGitHub 第{vol_num}期 MD 降级失败: {e}")
     return out
 
 
 def fetch_hellogithub_issues(client: httpx.Client, api_headers: dict) -> list[dict]:
-    """拉取 521xueweihan/HelloGitHub 最新每日推荐/自荐 Issue，捕获月刊发刊空档期的新锐项目。"""
+    """拉取 521xueweihan/HelloGitHub 最新每日推荐/自荐 Issue。"""
     out: list[dict] = []
     try:
         r = client.get(HG_ISSUES_URL, params={"state": "open", "per_page": 35, "sort": "created", "direction": "desc"}, headers=api_headers)
@@ -466,7 +486,6 @@ def fetch_hellogithub_issues(client: httpx.Client, api_headers: dict) -> list[di
                 continue
 
             labels = [l["name"] for l in iss.get("labels", []) if isinstance(l, dict)]
-            # 抽取结构化章节
             cat_m = re.search(r"###\s*类别\s*\r?\n+([^\r\n]+)", body)
             title_m = re.search(r"###\s*项目标题\s*\r?\n+([^\r\n]+)", body)
             desc_m = re.search(r"###\s*项目描述\s*\r?\n+(.*?)(?=\r?\n###|\Z)", body, re.S)
@@ -475,7 +494,6 @@ def fetch_hellogithub_issues(client: httpx.Client, api_headers: dict) -> list[di
             issue_title = re.sub(r"^\[[^\]]+\]\s*", "", iss.get("title") or "").strip()
             title_zh = clean_text(title_m.group(1)) if title_m else issue_title
             desc = clean_text(desc_m.group(1)) if desc_m else issue_title
-            # 去掉链接与冗长图片语法
             desc = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", desc).strip()
             desc = re.sub(r"https?://\S+", "", desc).strip()
 
@@ -486,7 +504,6 @@ def fetch_hellogithub_issues(client: httpx.Client, api_headers: dict) -> list[di
                 if bullets:
                     highlights = "；".join(b[:110] for b in bullets)
 
-            # 提取 Issue 中附带的截图 URL（支持 Markdown / <img>）
             img_url = ""
             img_m = re.search(r'!\[[^\]]*\]\((https?://[^)\s]+)\)|<img[^>]+src=["\'](https?://[^"\']+)["\']', body, re.I)
             if img_m:
@@ -511,6 +528,37 @@ def fetch_hellogithub_issues(client: httpx.Client, api_headers: dict) -> list[di
     except Exception as e:
         print(f"警告: HelloGitHub Issues 抓取失败: {e}")
     return out
+
+
+def cross_match_hellogithub(items: list[dict], seen: dict[str, dict]) -> int:
+    """对尚未拥有中文解读的热门英文项目，按 repo 名检索 HelloGitHub 4,500+ 馆藏库，精准匹配即补全往期中文解读与截图。"""
+    targets = [r for r in items if not r.get("desc_zh_curated") and r["full_name"].count("/") == 1]
+    if not targets:
+        return 0
+
+    def lookup_one(r: dict) -> dict | None:
+        slug = r["full_name"]
+        short_name = slug.split("/", 1)[1]
+        try:
+            rs = httpx.get(HG_SEARCH_URL, params={"q": short_name}, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=8)
+            if rs.status_code != 200:
+                return None
+            for cand in rs.json().get("data") or []:
+                if (cand.get("full_name") or "").strip("/").lower() == slug.lower():
+                    rid = cand.get("rid") or cand.get("item_id")
+                    detail = fetch_hg_detail_by_rid(rid) if rid else {}
+                    return extract_hg_detail_fields(cand, detail, "HelloGitHub往期", "HelloGitHub馆藏匹配")
+        except Exception:
+            pass
+        return None
+
+    matched = 0
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for res in pool.map(lookup_one, targets):
+            if res:
+                merge_repo(seen, res)
+                matched += 1
+    return matched
 
 
 def fetch_hackernews(client: httpx.Client, days: int = 7) -> list[dict]:
@@ -555,11 +603,11 @@ def fetch_hackernews(client: httpx.Client, days: int = 7) -> list[dict]:
     return out
 
 
-def enrich_repo_stats(items: list[dict], api_headers: dict, today: date, force_all: bool = False) -> None:
+def enrich_repo_stats(items: list[dict], api_headers: dict, today: date) -> None:
     """并发补全缺失 total_stars、created_at、pushed_at、license、homepage 与 topics 的项目。"""
     targets = [
         r for r in items
-        if force_all or r["total_stars"] == 0 or not r["created_at"] or not r["pushed_at"]
+        if r["total_stars"] == 0 or not r["created_at"] or not r["pushed_at"]
     ]
     if not targets:
         return
@@ -601,8 +649,7 @@ def enrich_repo_stats(items: list[dict], api_headers: dict, today: date, force_a
             if not item["desc"] and d.get("description"):
                 item["desc"] = clean_text(d["description"])
             if d.get("topics"):
-                merged_topics = list(dict.fromkeys(item["topics"] + [t for t in d["topics"][:5]]))
-                item["topics"] = merged_topics[:5]
+                item["topics"] = list(dict.fromkeys(item["topics"] + [t for t in d["topics"][:5]]))[:5]
             if stars > 0 and item["stars_today"] == 0 and item["stars_avg"] == 0:
                 item["stars_avg"] = max(1, round(stars / age_days))
         except Exception:
@@ -627,6 +674,8 @@ def merge_repo(seen: dict[str, dict], item: dict) -> None:
     for num_k in ("stars_today", "total_stars", "forks", "hg_7d", "hg_vol", "hg_votes", "hn_points", "hn_comments"):
         if item.get(num_k, 0) > cur.get(num_k, 0):
             cur[num_k] = item[num_k]
+    if item.get("hg_spark") and not cur.get("hg_spark"):
+        cur["hg_spark"] = item["hg_spark"]
     for str_k in ("created_at", "pushed_at", "license", "homepage", "image_url", "hg_score", "hn_url", "highlights", "language"):
         if not cur.get(str_k) and item.get(str_k):
             cur[str_k] = item[str_k]
@@ -634,7 +683,6 @@ def merge_repo(seen: dict[str, dict], item: dict) -> None:
     if item["topics"]:
         cur["topics"] = list(dict.fromkeys(cur["topics"] + item["topics"]))[:5]
 
-    # HelloGitHub 中文解读 + 短标题优先替换纯英文描述
     if item.get("desc_zh_curated"):
         if item.get("title_zh") and not cur.get("title_zh"):
             cur["title_zh"] = item["title_zh"]
@@ -647,8 +695,72 @@ def merge_repo(seen: dict[str, dict], item: dict) -> None:
     cur["stars_avg"] = max(cur["stars_today"], cur["stars_avg"], item["stars_avg"])
 
 
+def parse_history_report(path: Path) -> dict[str, tuple[int, int]]:
+    """从往日 GitHub_热门项目.txt 中轻量抽取 {repo_lower: (rank, total_stars)}。"""
+    out: dict[str, tuple[int, int]] = {}
+    if not path.exists():
+        return out
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    for block in re.split(r"(?m)^(?=#\d+\s+)", text):
+        first = block.splitlines()[0] if block.splitlines() else ""
+        top = re.match(r"^#(\d+)\s+(\S+)\s*$", first)
+        if not top:
+            continue
+        rank = int(top.group(1))
+        repo = top.group(2).lower()
+        st = re.search(r"总星\s+([\d,]+)", block)
+        stars = parse_int(st.group(1)) if st else 0
+        out[repo] = (rank, stars)
+    return out
+
+
+def apply_history_deltas(repos: list[dict], today: date, history_dirs: list[Path]) -> int:
+    """结合最近 7 天归档计算真实跨日星标增量、新入榜标识与连续在榜天数。"""
+    day_files: dict[str, Path] = {}
+    today_str = today.isoformat()
+    for base in history_dirs:
+        if not base.exists():
+            continue
+        for d in base.iterdir():
+            if not d.is_dir():
+                continue
+            name = d.name
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", name) and name < today_str:
+                cand = d / "GitHub_热门项目.txt"
+                if cand.exists() and name not in day_files:
+                    day_files[name] = cand
+
+    if not day_files:
+        return 0
+
+    sorted_days = sorted(day_files.keys(), reverse=True)[:7]
+    snaps = [parse_history_report(day_files[d]) for d in sorted_days]
+    prev_snap = snaps[0]
+    recent_union = set().union(*snaps[:3])
+
+    updated = 0
+    for idx, r in enumerate(repos, 1):
+        key = r["full_name"].lower()
+        if key not in recent_union:
+            r["is_new_entry"] = True
+        streak = 1
+        for sp in snaps:
+            if key in sp:
+                streak += 1
+            else:
+                break
+        r["streak_days"] = streak
+
+        if key in prev_snap:
+            prev_rank, prev_stars = prev_snap[key]
+            r["rank_delta"] = prev_rank - idx
+            if prev_stars > 0 and r["total_stars"] >= prev_stars:
+                r["star_delta"] = r["total_stars"] - prev_stars
+                updated += 1
+    return updated
+
+
 def compute_heat_score(r: dict, today: date) -> float:
-    """计算综合情报推荐分，兼顾多通道交叉印证、新鲜度、Star 增速与人文编辑背书。"""
     rate = r["stars_today"] or r["stars_avg"]
     age_days = 180
     if r.get("created_at"):
@@ -667,13 +779,10 @@ def compute_heat_score(r: dict, today: date) -> float:
 
 
 def select_balanced(items: list[dict], limit: int, today: date) -> list[dict]:
-    """均衡选入全通道代表作，既保证高热度主线，又保留 HelloGitHub 精选/月刊/每日投稿与 HN 极客项目。"""
+    """均衡选入全通道代表作 + 同质题材/同作者去重护栏，保证榜单多样性。"""
     for r in items:
         r["category"] = infer_category(r)
         r["_score"] = compute_heat_score(r, today)
-
-    if len(items) <= limit:
-        return sorted(items, key=lambda x: -x["_score"])
 
     pools = {
         "Trending总榜": sorted([r for r in items if "Trending(日)·总榜" in r["sources"]], key=lambda x: -x["stars_today"]),
@@ -690,16 +799,36 @@ def select_balanced(items: list[dict], limit: int, today: date) -> list[dict]:
 
     picked: list[dict] = []
     picked_keys: set[str] = set()
+    owner_counts: dict[str, int] = {}
+    wave_counts: dict[str, int] = {}
 
-    def take(pool_name: str, quota: int) -> None:
+    def can_take(r: dict, strict: bool) -> bool:
+        owner = r["full_name"].split("/", 1)[0].lower()
+        wave = wave_signature(r)
+        if owner_counts.get(owner, 0) >= (1 if strict else 2):
+            return False
+        if wave and wave_counts.get(wave, 0) >= (2 if strict else 3):
+            return False
+        return True
+
+    def add_item(r: dict) -> None:
+        k = r["full_name"].lower()
+        owner = r["full_name"].split("/", 1)[0].lower()
+        wave = wave_signature(r)
+        picked.append(r)
+        picked_keys.add(k)
+        owner_counts[owner] = owner_counts.get(owner, 0) + 1
+        if wave:
+            wave_counts[wave] = wave_counts.get(wave, 0) + 1
+
+    def take(pool_name: str, quota: int, strict: bool = True) -> None:
         taken = 0
         for r in pools[pool_name]:
             if len(picked) >= limit or taken >= quota:
                 break
             k = r["full_name"].lower()
-            if k not in picked_keys:
-                picked.append(r)
-                picked_keys.add(k)
+            if k not in picked_keys and can_take(r, strict):
+                add_item(r)
                 taken += 1
 
     take("Trending总榜", max(16, limit // 5))
@@ -714,17 +843,67 @@ def select_balanced(items: list[dict], limit: int, today: date) -> list[dict]:
     take("30天黑马", limit)
 
     rest = sorted(items, key=lambda x: -x["_score"])
-    for r in rest:
-        if len(picked) >= limit:
-            break
-        k = r["full_name"].lower()
-        if k not in picked_keys:
-            picked.append(r)
-            picked_keys.add(k)
+    for strict in (True, False):
+        for r in rest:
+            if len(picked) >= limit:
+                break
+            if r["full_name"].lower() not in picked_keys and (not strict or can_take(r, False)):
+                add_item(r)
 
-    # 交叉混合排序：让各渠道与赛道均匀穿插呈现，避免前 12 条被单一类型刷屏
+    # 排定最终展示顺序：先分高者得前位，但把同波次/同作者后续项目稍往后推，确保首屏 12 项百花齐放
     picked.sort(key=lambda x: -x["_score"])
-    return picked
+    head: list[dict] = []
+    tail: list[dict] = []
+    top_waves: set[str] = set()
+    top_owners: set[str] = set()
+    for r in picked:
+        wave = wave_signature(r)
+        owner = r["full_name"].split("/", 1)[0].lower()
+        if len(head) < 12 and ((wave and wave in top_waves) or owner in top_owners):
+            tail.append(r)
+        else:
+            if len(head) < 12:
+                if wave:
+                    top_waves.add(wave)
+                top_owners.add(owner)
+            head.append(r)
+    return head + tail
+
+
+def run_self_test() -> int:
+    assert infer_category({"full_name": "KnifeLemon/Filee", "desc": "拖一下就能转换格式，支持PDF和CAD", "language": "C#"}) == "效率 · 桌面"
+    assert infer_category({"full_name": "ds-kimi/keytremor", "desc": "read keystrokes from built-in motion sensor on MacBook", "topics": ["accelerometer", "gyroscope"], "language": "Python"}) == "硬件 · 极客"
+    assert infer_category({"full_name": "lostfnm/hotd0g", "desc": "Researcher releases iOS zero-day", "language": "Objective-C"}) == "开发 · 底层"
+    assert is_noise_repo({"full_name": "x/101-percent", "desc": "unlock 101% of GPT-6.3 Astra", "buckets": ["7天新锐"]})
+    assert not is_noise_repo({"full_name": "x/tool", "desc": "cool tool", "buckets": ["HelloGitHub投稿"]})
+    assert clean_md("**独立**运行 `libkrun`") == "独立运行 libkrun"
+
+    # 测试历史增量与新入榜逻辑
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        d1 = root / "2026-12-18"
+        d1.mkdir()
+        (d1 / "GitHub_热门项目.txt").write_text("#1  a/b\n    今日 +100 星 | 总星 1,000 | Fork 10 | Go\n    链接: https://github.com/a/b\n", encoding="utf-8-sig")
+        repos = [
+            new_repo_record(full_name="a/b", total_stars=1500),
+            new_repo_record(full_name="c/newrepo", total_stars=300),
+        ]
+        apply_history_deltas(repos, date(2026, 12, 19), [root])
+        assert repos[0]["star_delta"] == 500 and not repos[0]["is_new_entry"] and repos[0]["streak_days"] == 2
+        assert repos[1]["is_new_entry"] and repos[1]["star_delta"] is None
+
+    # 测试同质题材在前 12 项中不会垄断
+    items = [
+        new_repo_record(full_name="a/sky1", desc="OpenAI Skydive alternative", stars_today=5000, buckets=["7天新锐"]),
+        new_repo_record(full_name="b/sky2", desc="OpenAI Skydive alternative", stars_today=4000, buckets=["7天新锐"]),
+        new_repo_record(full_name="c/sky3", desc="OpenAI Skydive alternative", stars_today=3000, buckets=["7天新锐"]),
+        new_repo_record(full_name="d/unique", desc="ESP32 hardware LTE", stars_today=1200, buckets=["7天新锐"]),
+    ]
+    sel = select_balanced(items, 4, date(2026, 12, 19))
+    assert sel[0]["full_name"] == "a/sky1" and sel[1]["full_name"] == "d/unique"
+    print("github_trending self-test passed")
+    return 0
 
 
 def main() -> int:
@@ -732,8 +911,12 @@ def main() -> int:
     ap.add_argument("--since", choices=["daily", "weekly", "monthly"], default="daily", help="Trending 主榜时间范围，默认 daily")
     ap.add_argument("--language", default="", help="仅采单一语言（留空则多源全网融合）")
     ap.add_argument("--count", type=int, default=100, help="最多保留项目数，默认 100")
+    ap.add_argument("--self-test", action="store_true", help="运行分类、去重与跨日增量自检")
     ap.add_argument("-o", "--output", default=None, help="输出 TXT 路径")
     args = ap.parse_args()
+
+    if args.self_test:
+        return run_self_test()
 
     today = date.today()
     client = httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True)
@@ -744,7 +927,6 @@ def main() -> int:
     if tok:
         api_headers["Authorization"] = f"Bearer {tok}"
 
-    # 1. Trending（多语言今日榜 + 本周总榜）
     langs = [args.language] if args.language else DEFAULT_TRENDING_LANGS
     trending_ok = 0
     for lang in langs:
@@ -763,10 +945,9 @@ def main() -> int:
             print(f"警告: Trending(weekly) 抓取失败: {e}")
 
     api_ok = 0
-    hg_feat_cnt = hg_vol_cnt = hg_iss_cnt = hn_cnt = 0
+    hg_feat_cnt = hg_vol_cnt = hg_iss_cnt = hg_arch_cnt = hn_cnt = 0
 
     if not args.language:
-        # 2. GitHub Search 细分赛道
         search_specs = [
             ("7天新锐", f"created:>{(today - timedelta(days=7)).isoformat()} stars:>40 archived:false", 15),
             ("14天潜质", f"created:>{(today - timedelta(days=14)).isoformat()} stars:60..4000 archived:false", 12),
@@ -784,7 +965,6 @@ def main() -> int:
             except Exception as e:
                 print(f"警告: GitHub Search({bucket}) 抓取失败: {e}")
 
-        # 3. HelloGitHub 全链路三层直采
         hg_feat = fetch_hellogithub_featured(client)
         hg_feat_cnt = len(hg_feat)
         for r in hg_feat:
@@ -798,7 +978,6 @@ def main() -> int:
         hg_iss = fetch_hellogithub_issues(client, api_headers)
         if tok and hg_iss:
             enrich_repo_stats(hg_iss, api_headers, today)
-        # 严格去噪：仅保留已被官方标收录 或 GitHub 真星 >= 30 的每日投稿
         hg_iss_filtered = [
             r for r in hg_iss
             if (not r.get("_archived")) and (any("已收录" in t for t in r["topics"]) or r["total_stars"] >= 30 or not tok)
@@ -807,26 +986,33 @@ def main() -> int:
         for r in hg_iss_filtered:
             merge_repo(seen, r)
 
-        # 4. Hacker News 高分开源雷达
         hn_items = fetch_hackernews(client, days=7)
         hn_cnt = len(hn_items)
         for r in hn_items:
             merge_repo(seen, r)
 
-    # 先粗过滤再补全所有候选中缺少星数/建库日的仓库（Trending + HG + HN）
     candidates = [r for r in seen.values() if not is_noise_repo(r)]
     if not candidates:
         print("未采集到任何 GitHub 项目，中止")
         return 1
 
     if tok:
-        # 只对非明显落选的高优候选并发补全 GitHub 元数据，兼顾速度与 API 配额
         pre_sorted = sorted(candidates, key=lambda r: -(r["stars_today"] or r["stars_avg"] or r["hn_points"] or (50 if r.get("desc_zh_curated") else 0)))
         enrich_targets = pre_sorted[: min(len(pre_sorted), max(args.count + 40, 140))]
         enrich_repo_stats(enrich_targets, api_headers, today)
         candidates = [r for r in pre_sorted if not r.get("_archived") and not is_noise_repo(r)]
 
-    for r in candidates:
+    repos = select_balanced(candidates, args.count, today)
+
+    # 往期馆藏反查：为英文入选项目自动补全 HelloGitHub 往期中文解读、截图与 7 日曲线
+    if not args.language:
+        hg_arch_cnt = cross_match_hellogithub(repos, seen)
+
+    if tok:
+        enrich_repo_stats(repos, api_headers, today)
+
+    for r in repos:
+        r["category"] = infer_category(r)
         if r["stars_today"] == 0 and r["stars_avg"] == 0 and r["total_stars"] > 0 and r.get("created_at"):
             try:
                 age_days = max(1, (today - date.fromisoformat(r["created_at"])).days)
@@ -834,17 +1020,8 @@ def main() -> int:
             except ValueError:
                 pass
 
-    repos = select_balanced(candidates, args.count, today)
-    if tok:
-        enrich_repo_stats(repos, api_headers, today)
-        for r in repos:
-            r["category"] = infer_category(r)
-            if r["stars_today"] == 0 and r["stars_avg"] == 0 and r["total_stars"] > 0 and r.get("created_at"):
-                try:
-                    age_days = max(1, (today - date.fromisoformat(r["created_at"])).days)
-                    r["stars_avg"] = max(1, round(r["total_stars"] / age_days))
-                except ValueError:
-                    pass
+    here = Path(__file__).resolve().parent
+    delta_cnt = apply_history_deltas(repos, today, [here / "daily", here / "20260316_test" / "data"])
 
     label = {"daily": "今日", "weekly": "本周", "monthly": "本月"}[args.since]
     title_suffix = f"（语言: {args.language}）" if args.language else ""
@@ -859,10 +1036,7 @@ def main() -> int:
     ]
 
     for i, r in enumerate(repos, 1):
-        if r["stars_today"] > 0:
-            rate_str = f"今日 +{r['stars_today']} 星"
-        else:
-            rate_str = f"日均 +{r['stars_avg']} 星"
+        rate_str = f"今日 +{r['stars_today']} 星" if r["stars_today"] > 0 else f"日均 +{r['stars_avg']} 星"
         lang_part = f" | {r['language']}" if r["language"] else ""
         lines.append(f"#{i}  {r['full_name']}")
         lines.append(f"    {rate_str} | 总星 {r['total_stars']:,} | Fork {r['forks']:,}{lang_part}")
@@ -879,6 +1053,17 @@ def main() -> int:
             meta_parts.append(f"协议: {r['license']}")
         if meta_parts:
             lines.append(f"    {' | '.join(meta_parts)}")
+        dyn_parts = []
+        if r.get("is_new_entry"):
+            dyn_parts.append("新入榜")
+        if r.get("star_delta") is not None and r["star_delta"] > 0:
+            dyn_parts.append(f"较前日+{r['star_delta']}★")
+        if r.get("streak_days", 1) > 1:
+            dyn_parts.append(f"连续{r['streak_days']}天")
+        if r.get("rank_delta") is not None and r["rank_delta"] >= 2:
+            dyn_parts.append(f"跃升↑{r['rank_delta']}")
+        if dyn_parts:
+            lines.append(f"    动态: {' | '.join(dyn_parts)}")
         if r["topics"]:
             lines.append(f"    标签: {', '.join(r['topics'])}")
         if r.get("title_zh"):
@@ -898,6 +1083,8 @@ def main() -> int:
             feat_parts.append(f"HG赞:{r['hg_votes']}")
         if feat_parts:
             lines.append(f"    特征: {' | '.join(feat_parts)}")
+        if r.get("hg_spark"):
+            lines.append(f"    曲线: {','.join(str(v) for v in r['hg_spark'])}")
         if r.get("hn_points"):
             lines.append(f"    HN: {r['hn_points']}|{r['hn_comments']}|{r['hn_url']}")
         if r["desc"]:
@@ -913,7 +1100,8 @@ def main() -> int:
     print(
         f"GitHub 发掘 {len(repos)} 个项目（候选池 {len(seen)}，"
         f"Trending {trending_ok}/{len(langs)}，Search {api_ok}/7，"
-        f"HG精选 {hg_feat_cnt} / 月刊 {hg_vol_cnt} / 投稿 {hg_iss_cnt}，HN {hn_cnt}）"
+        f"HG精选 {hg_feat_cnt} / 月刊 {hg_vol_cnt} / 投稿 {hg_iss_cnt} / 馆藏匹配 {hg_arch_cnt}，"
+        f"HN {hn_cnt}，跨日增星 {delta_cnt}）"
     )
     print(f"输出: {out_path}")
     return 0
