@@ -1,46 +1,46 @@
 (function () {
   // --- Chart 1: 今日全站最高赞评论 TOP 10 (sync_to_github.py 兼容数组) ---
   var topComments = [
-    {"name": "水课是最好状态就是相互尊重，老师应该知道自己上的是个水课，不要为难学生。学生在老…", "value": 16841, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vEUNzLEhv"},
-    {"name": "教学相掌也", "value": 4084, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vEUNzLEhv"},
-    {"name": "好小子，头都不抬一下，是个人物[doge_金箍]", "value": 3929, "platform": "B站", "url": "https://www.bilibili.com/video/BV1vEUNzLEhv"},
-    {"name": "主力机难道不是用来生活的吗？[汗颜R]我备用机里才有办公app", "value": 3703, "platform": "小红书", "url": "https://www.xiaohongshu.com/explore/68bc4d3b000000001d002244?xsec_token=ABn_i7G-eMUa4DSWmT7-_MramzptTL5I1a4U1jJqV9tlI=&xsec_source=pc_search"},
-    {"name": "果然，复联还是要有我才好看", "value": 3653, "platform": "B站", "url": "https://www.bilibili.com/video/BV1xNm2zGEAD"},
-    {"name": "[doge_金箍]复联五的结局我可以用一个大家看过的东西总结一下", "value": 3327, "platform": "B站", "url": "https://www.bilibili.com/video/BV1xNm2zGEAD"},
-    {"name": "通关五六而不剧透之人[doge]", "value": 3144, "platform": "B站", "url": "https://www.bilibili.com/video/BV1xNm2zGEAD"},
-    {"name": "佳能，感动常在[脱单doge]", "value": 3114, "platform": "B站", "url": "https://www.bilibili.com/video/BV1DLmmzWEoo"},
-    {"name": "把这个视频给六年前的人看告诉他这是ai做的[笑哭]", "value": 2652, "platform": "B站", "url": "https://www.bilibili.com/video/BV1E5UTzoEoC"},
-    {"name": "[星星眼]", "value": 2103, "platform": "B站", "url": "https://www.bilibili.com/video/BV1DLmmzWEoo"}
+    {"name": "来都来了，那就看看正片吧~https://www.bilibili.com/ba…", "value": 5507, "platform": "B站", "url": "https://www.bilibili.com/video/BV16EmUz3EH1"},
+    {"name": "放这里", "value": 5404, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QumRzrEja"},
+    {"name": "可以教凡凡用豆包了[吃瓜]", "value": 4765, "platform": "B站", "url": "https://www.bilibili.com/video/BV1yUmZzrEgh"},
+    {"name": "人类和妖精开战 小黑：站对的一边 鹿野：站妖精这边 无限：站中间，抽两边", "value": 4655, "platform": "B站", "url": "https://www.bilibili.com/video/BV16XmdzcE5L"},
+    {"name": "我想发", "value": 4600, "platform": "B站", "url": "https://www.bilibili.com/video/BV1QVUhzyEVs"},
+    {"name": "我是灵巧、远见、奥术、精准、奇迹五灵根，我是不是废了？", "value": 4270, "platform": "B站", "url": "https://www.bilibili.com/video/BV1coUazNE1U"},
+    {"name": "没丢份儿[热]", "value": 4100, "platform": "B站", "url": "https://www.bilibili.com/video/BV1hGmoz7Ewa"},
+    {"name": "昨天重温了一遍，之前都以为看到现在的小黑想到无线对自己小时候的照顾，昨天看才明白…", "value": 3806, "platform": "B站", "url": "https://www.bilibili.com/video/BV16XmdzcE5L"},
+    {"name": "他在隐秘的角落真的是本色出演", "value": 3320, "platform": "B站", "url": "https://www.bilibili.com/video/BV1yUmZzrEgh"},
+    {"name": "我了解现在的娱乐明星，一般通过两个渠道，一是舆情，二是警情[笑哭]", "value": 2620, "platform": "B站", "url": "https://www.bilibili.com/video/BV1yUmZzrEgh"}
   ].reverse();
 
   // --- Chart 2: B站热门弹幕频次 TOP 12 ---
   var danmaku = [
-    {"name": "又过一年", "value": 852},
-    {"name": "（不复制这条弹幕的是给）", "value": 662},
-    {"name": "冰神不歪，玩到关服！", "value": 339},
-    {"name": "还真是", "value": 208},
-    {"name": "女皇大人美貌盖世无双。", "value": 176},
-    {"name": "打卡", "value": 156},
-    {"name": "明年见", "value": 112},
-    {"name": "唯吾皇安娜丝塔夏将带来无垢的黎明！", "value": 89},
-    {"name": "永远怀念", "value": 89},
-    {"name": "啊？", "value": 62},
-    {"name": "快来结尾参加抽奖", "value": 53},
-    {"name": "整段垮掉", "value": 48}
+    {"name": "古人", "value": 635},
+    {"name": "甜甜甜", "value": 489},
+    {"name": "拜登", "value": 228},
+    {"name": "哔哩哔哩 - ( ゜- ゜)つロ 乾杯~", "value": 224},
+    {"name": "哔哩哔哩(゜-゜)つロ干杯~-bilibili", "value": 169},
+    {"name": "未识别到人脸", "value": 113},
+    {"name": "火钳刘明", "value": 61},
+    {"name": "难说", "value": 55},
+    {"name": "反弹", "value": 54},
+    {"name": "这是好事啊", "value": 47},
+    {"name": "系统识别你的操作环境存在风险，为保证账号安全，请…", "value": 43},
+    {"name": "哔哩哔哩（゜-゜）つロ 干杯~bilibili", "value": 41}
   ].reverse();
 
   // --- Chart 3: GitHub Trending 今日新增星数 TOP 10 ---
   var ghTrending = [
-    {"name": "BitterSecurity/Decepticon", "value": 2614, "lang": "Python", "total": "17,981"},
-    {"name": "heygen-com/hyperframes", "value": 2118, "lang": "TypeScript", "total": "108,618"},
-    {"name": "mattpocock/skills", "value": 1313, "lang": "Shell", "total": "349,634"},
-    {"name": "horizon-rust/horizon", "value": 1040, "lang": "Rust", "total": "14,832"},
-    {"name": "danieldaeschle/rusty-teams", "value": 825, "lang": "Rust", "total": "2,621"},
-    {"name": "shanraisshan/claude-code-best-practice", "value": 753, "lang": "HTML", "total": "71,336"},
-    {"name": "openai/plugins", "value": 620, "lang": "JavaScript", "total": "10,117"},
-    {"name": "Zaneris/passenger", "value": 523, "lang": "C#", "total": "1,903"},
-    {"name": "jamwithai/production-agentic-rag-course", "value": 173, "lang": "Python", "total": "10,910"},
-    {"name": "aquasecurity/trivy", "value": 48, "lang": "Go", "total": "40,493"}
+    {"name": "walidboulanouar/freefall", "value": 7776, "lang": "Python", "total": "31,104"},
+    {"name": "anthropics/rattle", "value": 5428, "lang": "Rust", "total": "10,857"},
+    {"name": "jonathanmuller/NoModem", "value": 1388, "lang": "C", "total": "2,776"},
+    {"name": "mattpocock/skills", "value": 1243, "lang": "Shell", "total": "352,180"},
+    {"name": "shanraisshan/claude-code-best-practice", "value": 1184, "lang": "HTML", "total": "73,684"},
+    {"name": "saadkamal/opensky", "value": 1152, "lang": "JavaScript", "total": "5,758"},
+    {"name": "openai/plugins", "value": 1136, "lang": "JavaScript", "total": "12,061"},
+    {"name": "stefaniaeth2/uncensored-ai-photo-video-generator", "value": 960, "lang": "—", "total": "960"},
+    {"name": "lymvista/DeskDive", "value": 860, "lang": "Rust", "total": "3,438"},
+    {"name": "commaai/openpilot", "value": 719, "lang": "Python", "total": "65,879"}
   ].reverse();
 
   var chart1 = null, chart2 = null, chart3 = null;
@@ -194,7 +194,8 @@
           nodeClick: false,
           breadcrumb: { show: false },
           itemStyle: { borderColor: card, borderWidth: 2, gapWidth: 2 },
-          label: { show: true, fontSize: 12.5, overflow: 'truncate', ellipsis: '…' },
+          label: { show: true, fontSize: 12, lineHeight: 16, padding: [4, 5], overflow: 'truncate', ellipsis: '…' },
+          itemStyle: { borderColor: card, borderWidth: 2, gapWidth: 3 },
           data: src.dm12.map(function (d, idx) {
             var bg, tc;
             if (isDark) {
@@ -212,7 +213,7 @@
               label: {
                 color: tc,
                 fontWeight: idx < 4 ? 700 : 500,
-                formatter: idx < 8 ? '{b}\n{c}次' : '{b}'
+                formatter: idx < 6 ? '{b}\n{c}次' : '{b}'
               }
             };
           })
@@ -220,7 +221,7 @@
       }, true);
     }
 
-    // --- Chart 3: GitHub Trending 今日新增 × 总星数象限 ---
+    // --- Chart 3: GitHub 开源热度双对数象限（总星数 × 增长速度） ---
     var el3 = document.getElementById('chart-github');
     if (el3) {
       if (!chart3) {
@@ -229,19 +230,28 @@
           if (p.data && p.data.url) window.open(p.data.url, '_blank', 'noopener');
         });
       }
+      var hgRegex = /^HelloGitHub/;
       chart3.setOption({
         animation: false,
         tooltip: Object.assign({ trigger: 'item' }, tooltipStyle, {
           formatter: function (p) {
             var d = p.data;
-            return '<b style="color:' + gh + '">' + escHtml(d.repo) + '</b> (' + escHtml(d.lang) + ')<br>' +
-              '今日新增 <b>+' + d.value[1].toLocaleString() + ' ★</b> / 总星 ' + d.value[0].toLocaleString() +
-              (d.forks ? ' / Fork ' + d.forks.toLocaleString() : '');
+            var rateTxt = d.rawRate <= 0
+              ? '人工精选（稳态）'
+              : (d.isToday ? '今日新增 +' + d.rawRate.toLocaleString() + ' ★' : '日均 +' + d.rawRate.toLocaleString() + ' ★');
+            return '<b style="color:' + d.ptCol + '">' + escHtml(d.repo) + '</b> (' + escHtml(d.lang) + ')<br>' +
+              (d.titleZh ? '<span style="font-weight:700">' + escHtml(d.titleZh) + '</span><br>' : '') +
+              rateTxt + ' / 总星 ' + d.rawStars.toLocaleString() +
+              (d.forks ? ' / Fork ' + d.forks.toLocaleString() : '') +
+              (d.hnPoints ? '<br>Hacker News ' + d.hnPoints + '▲' : '') +
+              (d.created ? (d.hnPoints ? ' · ' : '<br>') + '建库 ' + escHtml(d.created) : '') +
+              (d.buckets && d.buckets.length ? '<br>' + escHtml(d.buckets.join(' / ')) : '');
           }
         }),
-        grid: { left: isMobile ? 46 : 56, right: 24, top: 28, bottom: 44 },
+        grid: { left: isMobile ? 44 : 58, right: 24, top: 28, bottom: 44 },
         xAxis: {
           type: 'log',
+          min: 30,
           name: '全网总星数（对数坐标）',
           nameLocation: 'middle',
           nameGap: 26,
@@ -250,45 +260,74 @@
             color: muted,
             fontFamily: labelFont,
             fontSize: 12,
-            formatter: function (v) { return v >= 10000 ? (v / 10000) + '万' : v; }
+            formatter: function (v) { return v >= 10000 ? (v / 10000) + '万' : v.toLocaleString(); }
           },
           splitLine: { lineStyle: { color: ruleLight } }
         },
         yAxis: {
-          type: 'value',
-          name: '今日 +Star',
+          type: 'log',
+          min: 1,
+          name: '日增 / 日均 ★（对数）',
           nameTextStyle: { color: muted, fontSize: 12 },
-          axisLabel: { color: muted, fontFamily: labelFont, fontSize: 12 },
+          axisLabel: {
+            color: muted,
+            fontFamily: labelFont,
+            fontSize: 12,
+            formatter: function (v) { return v >= 10000 ? (v / 10000) + '万' : v.toLocaleString(); }
+          },
           splitLine: { lineStyle: { color: ruleLight } }
         },
         series: [{
           type: 'scatter',
           labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
-          data: src.ghList.map(function (g) {
-            var forks = g.forks || 1000;
+          markLine: {
+            silent: true,
+            symbol: 'none',
+            lineStyle: { color: muted, type: 'dashed', opacity: 0.45 },
+            label: { show: false },
+            data: [{ xAxis: 5000 }, { yAxis: 200 }]
+          },
+          data: src.ghList.filter(function (g) { return (g.total_stars || 0) > 0; }).map(function (g) {
+            var forks = g.forks || 100;
+            var rawRate = g.stars_today > 0 ? g.stars_today : (g.stars_avg || 0);
+            var buckets = g.buckets || [];
+            var isHg = buckets.some(function (b) { return hgRegex.test(b); });
+            var isFresh = buckets.indexOf('7天新锐') !== -1 || buckets.indexOf('14天潜质') !== -1 || buckets.indexOf('30天黑马') !== -1 || buckets.indexOf('极客硬件') !== -1;
+            var isHn = buckets.indexOf('Hacker News') !== -1 || (g.hn_points || 0) > 0;
+            var ptCol = isFresh ? xhs : (isHg ? bili : (isHn ? marker : gh));
             return {
-              value: [Math.max(100, g.total_stars), g.stars_today],
+              value: [Math.max(30, g.total_stars), Math.max(1, rawRate)],
+              rawStars: g.total_stars,
+              rawRate: rawRate,
+              ptCol: isHn && !isFresh && !isHg ? ink : ptCol,
               repo: g.repo,
+              titleZh: g.title_zh || '',
               lang: g.lang || '—',
               forks: forks,
+              created: g.created || '',
+              buckets: buckets,
+              hnPoints: g.hn_points || 0,
+              hgVotes: g.hg_votes || 0,
+              isToday: g.stars_today > 0,
               url: g.url || ('https://github.com/' + g.repo),
-              symbolSize: Math.max(12, Math.min(38, Math.sqrt(forks) * 0.25 + 8)),
+              symbolSize: Math.max(9, Math.min(34, Math.sqrt(forks) * 0.22 + 7)),
               itemStyle: {
-                color: g.stars_today >= 800 ? xhs : gh,
+                color: ptCol,
                 opacity: 0.86,
                 borderColor: ink,
-                borderWidth: 1.2
+                borderWidth: 1.1
               }
             };
           }),
           label: {
             show: true,
             position: 'top',
-            fontSize: 12,
+            fontSize: 11.5,
             fontFamily: labelFont,
             color: ink,
             formatter: function (p) {
-              return p.data.value[1] >= 810 || p.data.value[0] >= 200000 ? p.data.repo.split('/')[1] : '';
+              var d = p.data;
+              return (d.rawRate >= 1500 || d.rawStars >= 250000 || d.hnPoints >= 600 || d.hgVotes >= 40) ? d.repo.split('/')[1] : '';
             }
           }
         }]

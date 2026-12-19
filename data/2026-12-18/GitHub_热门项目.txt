@@ -1,0 +1,585 @@
+﻿============================================================
+GitHub Trending 今日热门、新锐与 HelloGitHub 精选项目
+项目数: 80 | 候选池: 162 | 生成时间: 2026-12-18 23:01:28
+============================================================
+
+#1  stablyai/orca
+    今日 +2868 星 | 总星 193,879 | Fork 12,534 | TypeScript
+    发现: 今日热榜
+    简介: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.
+    链接: https://github.com/stablyai/orca
+
+#2  mattpocock/skills
+    今日 +1242 星 | 总星 351,665 | Fork 29,818 | Shell
+    发现: 今日热榜
+    简介: Skills for Real Engineers. Straight from my .agents directory.
+    链接: https://github.com/mattpocock/skills
+
+#3  shanraisshan/claude-code-best-practice
+    今日 +1179 星 | 总星 73,192 | Fork 7,128 | HTML
+    发现: 今日热榜
+    简介: from vibe coding to agentic engineering - practice makes claude perfect
+    链接: https://github.com/shanraisshan/claude-code-best-practice
+
+#4  morluto/rea
+    今日 +1149 星 | 总星 503,652 | Fork 120,506 | TypeScript
+    发现: 今日热榜
+    简介: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
+    链接: https://github.com/morluto/rea
+
+#5  openai/plugins
+    今日 +1117 星 | 总星 11,839 | Fork 1,397 | JavaScript
+    发现: 今日热榜
+    简介: OpenAI Plugins
+    链接: https://github.com/openai/plugins
+
+#6  Leonxlnx/cinetic
+    今日 +768 星 | 总星 3,507 | Fork 247 | TypeScript
+    发现: 今日热榜
+    简介: Cinematic launch films and motion design from code, directed by your coding agent.
+    链接: https://github.com/Leonxlnx/cinetic
+
+#7  commaai/openpilot
+    今日 +715 星 | 总星 65,679 | Fork 11,606 | Python
+    发现: 今日热榜
+    简介: openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.
+    链接: https://github.com/commaai/openpilot
+
+#8  obra/superpowers
+    今日 +715 星 | 总星 340,207 | Fork 30,288 | Shell
+    发现: 今日热榜
+    简介: An agentic skills framework & software development methodology that works.
+    链接: https://github.com/obra/superpowers
+
+#9  google-gemini/gemini-skills
+    今日 +711 星 | 总星 6,402 | Fork 668 | Python
+    发现: 今日热榜
+    简介: Skills for the Gemini API, SDK and model/agent interactions
+    链接: https://github.com/google-gemini/gemini-skills
+
+#10  0x4m4/hexstrike-ai
+    今日 +521 星 | 总星 15,181 | Fork 3,187 | Python
+    发现: 今日热榜
+    简介: HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.
+    链接: https://github.com/0x4m4/hexstrike-ai
+
+#11  yikart/AiToEarn
+    今日 +497 星 | 总星 30,213 | Fork 5,149 | TypeScript
+    发现: 今日热榜
+    简介: Let's use AI to Earn!
+    链接: https://github.com/yikart/AiToEarn
+
+#12  pbakaus/impeccable
+    今日 +429 星 | 总星 128,009 | Fork 7,813 | Rust
+    发现: 今日热榜
+    简介: The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.
+    链接: https://github.com/pbakaus/impeccable
+
+#13  anomalyco/opencode
+    今日 +406 星 | 总星 234,117 | Fork 32,182 | Rust
+    发现: 今日热榜
+    简介: The open source coding agent.
+    链接: https://github.com/anomalyco/opencode
+
+#14  yetone/magpie
+    今日 +400 星 | 总星 50,167 | Fork 4,731 | Go
+    发现: 今日热榜
+    简介: Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.
+    链接: https://github.com/yetone/magpie
+
+#15  aquasecurity/trivy
+    今日 +320 星 | 总星 41,010 | Fork 1,085 | Go
+    发现: 今日热榜
+    简介: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
+    链接: https://github.com/aquasecurity/trivy
+
+#16  danieldaeschle/rusty-teams
+    今日 +315 星 | 总星 3,210 | Fork 341 | Rust
+    发现: 今日热榜
+    简介: A fast, native Microsoft Teams chat client.
+    链接: https://github.com/danieldaeschle/rusty-teams
+
+#17  gofiber/fiber
+    今日 +246 星 | 总星 41,084 | Fork 2,254 | Go
+    发现: 今日热榜
+    简介: ⚡️ Express inspired web framework written in Go
+    链接: https://github.com/gofiber/fiber
+
+#18  garrytan/gstack
+    今日 +235 星 | 总星 144,780 | Fork 21,467 | TypeScript
+    发现: 今日热榜
+    简介: Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.
+    链接: https://github.com/garrytan/gstack
+
+#19  ardia-browser/ardia
+    今日 +186 星 | 总星 4,733 | Fork 620 | Rust
+    发现: 今日热榜
+    简介: Free, open-source Chromium browser with Arc's sidebar, Dia's polish, uBlock Origin, and a CLI for your own agents. Mac, Windows, Linux, iOS & Android.
+    链接: https://github.com/ardia-browser/ardia
+
+#20  unitycatalog/unitycatalog
+    今日 +137 星 | 总星 3,836 | Fork 745 | Java
+    发现: 今日热榜
+    简介: Open, Multi-modal Catalog for Data & AI
+    链接: https://github.com/unitycatalog/unitycatalog
+
+#21  vllm-project/vllm-ascend
+    今日 +136 星 | 总星 3,476 | Fork 3,080 | Python
+    发现: 今日热榜
+    简介: Community maintained hardware plugin for vLLM on Huawei Ascend
+    链接: https://github.com/vllm-project/vllm-ascend
+
+#22  mg-chao/snow-shot
+    今日 +49 星 | 总星 8,950 | Fork 609 | C++
+    发现: 今日热榜, HelloGitHub
+    建库: 2026-11-27
+    标签: 精选
+    简介: 免费开源的截图和录屏工具。这是一款适用于 Windows 和 macOS 系统的免费开源截图工具，提供区域截图、滚动长截图、标注、贴图和离线 OCR 文字识别等功能。它能够录屏并导出视频
+    链接: https://github.com/mg-chao/snow-shot
+
+#23  NVIDIA/physicsnemo
+    今日 +37 星 | 总星 3,709 | Fork 887 | Python
+    发现: 今日热榜
+    简介: PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models
+    链接: https://github.com/NVIDIA/physicsnemo
+
+#24  php/php-src
+    今日 +17 星 | 总星 41,951 | Fork 8,563 | C
+    发现: 今日热榜
+    简介: The PHP Interpreter
+    链接: https://github.com/php/php-src
+
+#25  fastrepl/anarlog
+    今日 +16 星 | 总星 10,327 | Fork 878 | Rust
+    发现: 今日热榜
+    简介: Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.
+    链接: https://github.com/fastrepl/anarlog
+
+#26  walidboulanouar/freefall
+    日均 +9725 星 | 总星 29,176 | Fork 5,086 | Python
+    发现: 7天新锐, 30天黑马
+    建库: 2026-12-15
+    标签: ai-agent, claude, computer-use, desktop-agent, gemini
+    简介: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.
+    链接: https://github.com/walidboulanouar/freefall
+
+#27  wrong-nebula/sculta
+    日均 +2002 星 | 总星 32,034 | Fork 2,439 | Rust
+    发现: 30天黑马
+    建库: 2026-12-02
+    标签: 3d, 3mf, ai-agents, cad, gltf
+    简介: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server
+    链接: https://github.com/wrong-nebula/sculta
+
+#28  tiann/iDroid
+    日均 +1782 星 | 总星 16,042 | Fork 1,825 | C++
+    发现: 30天黑马
+    建库: 2026-12-09
+    标签: android, ios, ios-on-android
+    简介: Open an app. You're in iOS.
+    链接: https://github.com/tiann/iDroid
+
+#29  saadkamal/opensky
+    日均 +1358 星 | 总星 5,432 | Fork 767 | JavaScript
+    发现: 7天新锐, 30天黑马
+    建库: 2026-12-14
+    标签: ai-agent, chatgpt, codex, computer-use, desktop-agent
+    简介: The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.
+    链接: https://github.com/saadkamal/opensky
+
+#30  skuza-oss/vodka
+    日均 +1149 星 | 总星 13,785 | Fork 1,614 | HLSL
+    发现: 30天黑马
+    建库: 2026-12-06
+    简介: VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9
+    链接: https://github.com/skuza-oss/vodka
+
+#31  jonathanmuller/NoModem
+    日均 +1105 星 | 总星 1,105 | Fork 77 | C
+    发现: 7天新锐
+    建库: 2026-12-17
+    简介: LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.
+    链接: https://github.com/jonathanmuller/NoModem
+
+#32  SirilLM/siri-llm
+    日均 +980 星 | 总星 1,960 | Fork 246 | JavaScript
+    发现: 7天新锐
+    建库: 2026-12-16
+    简介: Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型
+    链接: https://github.com/SirilLM/siri-llm
+
+#33  51bodila/all-uncensored-ai
+    日均 +979 星 | 总星 7,831 | Fork 825 | Python
+    发现: 30天黑马, 近期飙升
+    建库: 2026-12-10
+    标签: abliterated, cli, gguf, llm, local-ai
+    简介: Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.
+    链接: https://github.com/51bodila/all-uncensored-ai
+
+#34  lymvista/DeskDive
+    日均 +962 星 | 总星 2,886 | Fork 332 | Rust
+    发现: 7天新锐
+    建库: 2026-12-15
+    标签: codex, computer-use, computer-use-agent, deepseek, desktop-agent
+    简介: Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.
+    链接: https://github.com/lymvista/DeskDive
+
+#35  51bodila/101-percent-of-astra-6.3
+    日均 +778 星 | 总星 778 | Fork 28 | PowerShell
+    发现: 7天新锐
+    建库: 2026-12-17
+    简介: unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install
+    链接: https://github.com/51bodila/101-percent-of-astra-6.3
+
+#36  HKUDS/Game-Anything
+    日均 +695 星 | 总星 8,342 | Fork 802 | JavaScript
+    发现: 30天黑马
+    建库: 2026-12-06
+    标签: agentic-ai, ai-agents, browser-games, edtech, game-based-learning
+    简介: Game-Anything: Play Games. Learn Anything
+    链接: https://github.com/HKUDS/Game-Anything
+
+#37  LewisOrton/tailremote
+    日均 +682 星 | 总星 10,907 | Fork 930 | C
+    发现: 30天黑马
+    建库: 2026-12-02
+    标签: hevc, hyprland, linux, low-latency, macos
+    简介: The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ultra-low-latency, butter smooth, over Tailscale & LAN.
+    链接: https://github.com/LewisOrton/tailremote
+
+#38  azakhary/humanoit
+    日均 +662 星 | 总星 1,985 | Fork 281 | JavaScript
+    发现: 7天新锐
+    建库: 2026-12-15
+    简介: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.
+    链接: https://github.com/azakhary/humanoit
+
+#39  rokartur/rscode
+    日均 +576 星 | 总星 13,248 | Fork 788 | Rust
+    发现: 30天黑马
+    建库: 2026-11-25
+    简介: Visual Studio Code, rebuilt in Rust
+    链接: https://github.com/rokartur/rscode
+
+#40  mxhm11cr/WSM
+    日均 +490 星 | 总星 7,838 | Fork 506 | C++
+    发现: 30天黑马
+    建库: 2026-12-02
+    简介: Run Mac apps on Windows in their own windows, with Xcode, iOS Simulator and desktop integration. macOS 27 support is experimental. Download only from the official repository: https://github.com/mxhm11cr/WSM/releases
+    链接: https://github.com/mxhm11cr/WSM
+
+#41  gary23w/f-ck_data_brokers
+    日均 +481 星 | 总星 10,584 | Fork 773 | Python
+    发现: 30天黑马
+    建库: 2026-11-26
+    标签: ccpa, cli, data-brokers, data-deletion, gdpr
+    简介: f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.
+    链接: https://github.com/gary23w/f-ck_data_brokers
+
+#42  nvdriver/nvdriver
+    日均 +449 星 | 总星 9,420 | Fork 1,181 | Rust
+    发现: 30天黑马
+    建库: 2026-11-27
+    标签: cuda, drm, gpu-driver, linux-kernel, nvidia
+    简介: Clean-room Rust Linux kernel driver for NVIDIA GPUs (Maxwell through Blackwell) with stock 580/620 CUDA, NVML, Vulkan, and DRM/KMS compatibility
+    链接: https://github.com/nvdriver/nvdriver
+
+#43  yushu-ing/MacOverseas
+    日均 +418 星 | 总星 835 | Fork 64 | Swift
+    发现: 7天新锐
+    建库: 2026-12-16
+    标签: cat-app, liquid-glass, macos, swiftui
+    简介: 【Mac外区伴侣 / MacOverseas】原生 macOS 跨区 Apple 生态体检与解锁启动台（Liquid Glass · 简体中文 / 日本語）
+    链接: https://github.com/yushu-ing/MacOverseas
+
+#44  xzx34/PaperDraw
+    日均 +416 星 | 总星 832 | Fork 44 | Python
+    发现: 7天新锐
+    建库: 2026-12-16
+    简介: PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex
+    链接: https://github.com/xzx34/PaperDraw
+
+#45  anomalyco/blood
+    日均 +407 星 | 总星 2,440 | Fork 33
+    发现: 7天新锐
+    建库: 2026-12-12
+    标签: algebraic-effects, blood, cli, compiler, programming-language
+    简介: A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.
+    链接: https://github.com/anomalyco/blood
+
+#46  TiElixir/blender-anything
+    日均 +396 星 | 总星 793 | Fork 54 | Python
+    发现: 7天新锐
+    建库: 2026-12-16
+    标签: 3d-reconstruction, agent-skills, blender, camera-tracking, claude-code
+    简介: Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.
+    链接: https://github.com/TiElixir/blender-anything
+
+#47  alesha-pro/llm.asm
+    日均 +387 星 | 总星 8,900 | Fork 1,336 | Assembly
+    发现: 30天黑马
+    建库: 2026-11-25
+    标签: assembly, avx2, bare-metal, gpu, llm
+    简介: Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).
+    链接: https://github.com/alesha-pro/llm.asm
+
+#48  nexu-io/opentv
+    日均 +344 星 | 总星 1,375 | Fork 279 | TypeScript
+    发现: 7天新锐
+    建库: 2026-12-14
+    标签: agent-skills, ai-agents, ai-video, claude-code, codex
+    简介: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.
+    链接: https://github.com/nexu-io/opentv
+
+#49  nexu-io/opengame
+    日均 +313 星 | 总星 7,190 | Fork 1,077 | TypeScript
+    发现: 30天黑马, 近期飙升
+    建库: 2026-11-25
+    标签: agent-skills, ai-agents, ai-game-generator, claude-code, codex
+    简介: The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).
+    链接: https://github.com/nexu-io/opengame
+
+#50  DeadInternetStudios/100x-engineer-skill
+    日均 +312 星 | 总星 7,791 | Fork 552 | JavaScript
+    发现: 30天黑马, 近期飙升
+    建库: 2026-11-23
+    标签: agent-skill, agent-tools, agentic-engineering, ai-agent-skills, ai-code-review
+    简介: 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code
+    链接: https://github.com/DeadInternetStudios/100x-engineer-skill
+
+#51  EL4CTEO/fast-anything
+    日均 +291 星 | 总星 7,864 | Fork 625 | Rust
+    发现: 30天黑马, 近期飙升
+    建库: 2026-11-21
+    标签: agent-skills, ai-agents, claude-code, claude-code-plugin, codex
+    简介: Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.
+    链接: https://github.com/EL4CTEO/fast-anything
+
+#52  cayden970207/nb3-pixel-character-craft
+    日均 +231 星 | 总星 1,153 | Fork 136 | Python
+    发现: 7天新锐
+    建库: 2026-12-13
+    标签: agent-skill, cc0, gamedev, godot, indie-game
+    简介: Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.
+    链接: https://github.com/cayden970207/nb3-pixel-character-craft
+
+#53  huami1314/Facet
+    日均 +219 星 | 总星 1,314 | Fork 96 | Swift
+    发现: 7天新锐
+    建库: 2026-12-12
+    简介: iOS Wallet card face, status bar & system customization utility (iOS 16.0–27.3 RC)
+    链接: https://github.com/huami1314/Facet
+
+#54  vanwayplus/open_solved_jepa
+    日均 +207 星 | 总星 829 | Fork 164 | Python
+    发现: 7天新锐
+    建库: 2026-12-14
+    简介: Open 'Solved JEPA'
+    链接: https://github.com/vanwayplus/open_solved_jepa
+
+#55  zhenbai123/GPT-code-video-skills
+    日均 +185 星 | 总星 1,110 | Fork 136 | Python
+    发现: 7天新锐
+    建库: 2026-12-12
+    简介: GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本
+    链接: https://github.com/zhenbai123/GPT-code-video-skills
+
+#56  baidu-baige/LoongSage
+    日均 +18 星 | 总星 2,055 | Fork 45 | Python
+    发现: HelloGitHub
+    建库: 2026-08-28
+    标签: 精选
+    简介: 轻量易用的大模型强化学习框架。这是一款面向前沿大模型的工业级高效 Agentic RL 框架，提供经过数千卡时验证的开箱即用配方，持续覆盖最新的 DeepSeek V4.1(QAT)、ERN
+    链接: https://github.com/baidu-baige/LoongSage
+
+#57  setube/github-chinese
+    日均 +52 星 | 总星 2,742 | Fork 162 | TypeScript
+    发现: HelloGitHub
+    建库: 2026-10-26
+    标签: 精选, chinese-localization, chrome-extension, edge-extension
+    简介: GitHub 界面汉化与增强插件。这是一款将 GitHub 界面翻译成中文的浏览器插件，可跟随页面切换实时翻译，支持下载加速、搜索结果过滤、图片预览和文件夹打包下载，适用于 Chrome、Edg
+    链接: https://github.com/setube/github-chinese
+
+#58  t8y2/motty
+    日均 +84 星 | 总星 4,786 | Fork 444 | Go
+    发现: HelloGitHub
+    建库: 2026-10-22
+    标签: 精选, ai-assistant, golang, native
+    简介: 集成 AI 助手的远程连接工具。这是一款用 Go 编写的桌面 SSH 客户端，不依赖 Electron 和内嵌浏览器。它把终端、SFTP 文件面板、端口转发、远程桌面和 AI 助手放在同一个窗
+    链接: https://github.com/t8y2/motty
+
+#59  Ciao1019/ArcMD
+    日均 +51 星 | 总星 2,000 | Fork 137 | Go
+    发现: HelloGitHub
+    建库: 2026-11-09
+    标签: 精选, arc-inspired, cross-platform, desktop-app
+    简介: Arc 风格的 Markdown 编辑器。这是一款用纯 Go 开发的 Markdown 编辑器，借鉴 Arc 浏览器的侧边栏与多空间设计，直接读写本地文件。它支持所见即所得编辑、12 种手绘标注、双向链
+    链接: https://github.com/Ciao1019/ArcMD
+
+#60  DeanChensj/jiangshan-map
+    日均 +74 星 | 总星 10,941 | Fork 1,322 | JavaScript
+    发现: HelloGitHub
+    建库: 2026-07-23
+    标签: 精选, ancient-china, cartography, china-map
+    简介: 可拖动时间轴的中国历史地图。这是一款名为《江山时序》的中国历史交互地图，涵盖公元前 403 年至今的 18 个历史时期，拖动时间轴即可查看疆域变化。它支持古今地名对照、城市查询、历史人物行
+    链接: https://github.com/DeanChensj/jiangshan-map
+
+#61  KnifeLemon/Filee
+    日均 +468 星 | 总星 37,442 | Fork 2,114 | C#
+    发现: HelloGitHub
+    建库: 2026-09-29
+    标签: 精选, audio-converter, avalonia, batch-conversion
+    简介: 拖一下就能转换格式的工具。这是一款用 C# 开发的离线文件格式转换器，支持图片、PDF、Office 文档、电子书、音视频、压缩包、CAD 等 200 多种格式。操作简单，按住 Ctrl
+    链接: https://github.com/KnifeLemon/Filee
+
+#62  Vincentwei1021/video-shotcraft
+    日均 +183 星 | 总星 27,791 | Fork 2,513 | TypeScript
+    发现: HelloGitHub
+    建库: 2026-07-19
+    标签: 精选, agent-skills, ai-agents, ai-video
+    简介: 让 AI 帮你做产品宣传片。这是一款适用于 Claude Code 和 Codex 的 AI 制作视频技能，能够基于产品的真实页面截图，用 Remotion 绘制可编辑的产品宣传片。它内置
+    链接: https://github.com/Vincentwei1021/video-shotcraft
+
+#63  eternity4719/HowToLiveBetter
+    日均 +780 星 | 总星 79,601 | Fork 7,061 | HTML
+    发现: HelloGitHub
+    建库: 2026-09-07
+    标签: 精选
+    简介: 《高性价比人生指南》。这是一本介绍用少的钱、时间和精力，换回更多寿命、金钱的生活指南，涵盖长寿防病、急救、省钱理财、法律红线、失业救助、医保社保、恋爱婚育和创业合规等内容。
+    链接: https://github.com/eternity4719/HowToLiveBetter
+
+#64  DozenTwelve/Papermorph
+    日均 +43 星 | 总星 3,260 | Fork 429 | JavaScript
+    发现: HelloGitHub
+    建库: 2026-10-03
+    标签: 精选, ai-agents, ai-education, animation
+    简介: 把课本变成会讲解的互动网页。这是一款适用于 Claude Code 和 OpenCode 的 AI 技能，可将 PDF 教材、故事转化为带旁白、动画和交互内容的网页。支持随堂测验、学习进度
+    链接: https://github.com/DozenTwelve/Papermorph
+
+#65  oinkvm/oink
+    日均 +76 星 | 总星 4,568 | Fork 405 | Rust
+    发现: HelloGitHub
+    建库: 2026-10-19
+    标签: 精选, audio-sharing, barrier-alternative, clipboard-sync
+    简介: 一套键鼠操控多台 Mac 和 PC。这是一款跨电脑共享键鼠与音频的工具，支持 Windows 和 macOS 系统。它可用任意电脑的键鼠操控其他电脑，支持剪贴板同步、跨设备拖拽文件、局域网自动发现
+    链接: https://github.com/oinkvm/oink
+
+#66  thtbee/nectarlink
+    日均 +136 星 | 总星 10,180 | Fork 802 | Rust
+    发现: HelloGitHub
+    建库: 2026-10-04
+    标签: 精选, android, jetpack-compose, kde-connect-features
+    简介: 安卓手机与电脑的互联工具。这是一款连接 Android 手机与 Windows、Linux 电脑的开源工具，无需注册，支持本地直连和端到端加密。它集成通知同步、消息回复、剪贴板共享、文件
+    链接: https://github.com/thtbee/nectarlink
+
+#67  pengchujin/aerial-tv
+    日均 +255 星 | 总星 15,024 | Fork 1,305 | Kotlin
+    发现: HelloGitHub
+    建库: 2026-10-20
+    标签: 精选
+    简介: 给电视换上 Apple TV 风格的桌面。这是一款参照 tvOS 设计的开源 Android TV 桌面，没有广告和推荐流，开机自动进入，适用于小米、TCL、创维等国产电视，以及盒子和投影仪。它支持整理
+    链接: https://github.com/pengchujin/aerial-tv
+
+#68  designfuchen/word-atlas
+    日均 +113 星 | 总星 6,090 | Fork 1,281 | TypeScript
+    发现: HelloGitHub
+    建库: 2026-10-25
+    标签: 精选, chinese, dataset, english-learning
+    简介: 一词一画的雅思背单词工具。这是一款免费开源的雅思背单词网页应用，打开浏览器就能用，无需注册。它收录 7000 多个雅思核心词，每个词都配有一幅原创插画、两条原创例句和英美发音，基于 FS
+    链接: https://github.com/designfuchen/word-atlas
+
+#69  shanliuling/dsh-image-gen
+    日均 +18 星 | 总星 2,172 | Fork 204 | TypeScript
+    发现: HelloGitHub
+    建库: 2026-08-17
+    标签: 精选, ai-agent, ai-image-generation-api, comfyui
+    简介: DSH 的 AI 绘图插件。这是一款为 DeepSeek Harness 开发的图像创作插件，可在对话中直接生成、编辑图片。它支持一句话批量生成整组配图、选局部修改和生成 GIF 动图，内
+    链接: https://github.com/shanliuling/dsh-image-gen
+
+#70  Smart-Paocai/VioletToolBox
+    日均 +27 星 | 总星 2,626 | Fork 244 | C#
+    发现: HelloGitHub
+    建库: 2026-09-11
+    标签: 精选
+    简介: 开源的安卓刷机工具箱。该项目是 Android 设备的免费开源工具箱，在 Windows 上通过图形界面提供约 100 多个功能。它支持可视化分区刷写、刷机镜像提取、手机投屏、应用管
+    链接: https://github.com/Smart-Paocai/VioletToolBox
+
+#71  DuarteSantos8/openGym
+    日均 +176 星 | 总星 26,978 | Fork 3,704 | JavaScript
+    发现: HelloGitHub
+    建库: 2026-07-18
+    标签: 精选, apple-watch, bodyweight, docker
+    简介: 数据由自己掌控的健身记录应用。这是一款可自托管的健身和体重记录应用，没有订阅、广告和遥测，用 Docker 一行命令即可部署。它内置 5000 多个带动画演示的动作，支持按星期安排训练计划
+    链接: https://github.com/DuarteSantos8/openGym
+
+#72  patch-gg/pixelfx
+    日均 +269 星 | 总星 13,201 | Fork 1,644 | JavaScript
+    发现: HelloGitHub
+    建库: 2026-10-30
+    标签: 精选, agent-skills, animation, canvas
+    简介: 用代码生成的像素游戏特效库。这是一个零依赖的 JavaScript 像素特效库，内置火焰、爆炸、魔法、天气等 200 多种特效与动画。它支持修改配色、镜像和导出精灵图，可直接用于网页游戏或
+    链接: https://github.com/patch-gg/pixelfx
+
+#73  HeyPuter/everything
+    日均 +169 星 | 总星 11,156 | Fork 1,255 | JavaScript
+    发现: HelloGitHub
+    建库: 2026-10-13
+    标签: 精选, adobe, cad, microsoft
+    简介: 从零打造商业软件的开源替代品。这是由 Puter 团队发起的开源项目，目标是从零开始重新打造商业软件的免费开源替代品。目前已有 50 多款应用，包括 Excel、PPT、PS、AutoCAD
+    链接: https://github.com/HeyPuter/everything
+
+#74  egoist/mygo
+    日均 +103 星 | 总星 8,580 | Fork 615 | Go
+    发现: HelloGitHub
+    建库: 2026-09-26
+    标签: 精选
+    简介: 纯 Go 的跨平台桌面开发框架。这是一个纯 Go 编写的桌面应用开发框架，支持用 Web 前端或原生界面构建应用，可生成几 MB 的可执行文件。它无需 cgo，提供系统托盘、全局快捷键和自动更
+    链接: https://github.com/egoist/mygo
+
+#75  da-luce/astroterm
+    日均 +2 星 | 总星 2,704 | Fork 74 | C
+    发现: HelloGitHub
+    建库: 2023-06-16
+    标签: 第128期, C, ascii, ascii-art
+    简介: 终端里的天文馆。这是一款用 C 语言编写的终端星图工具，能用 ASCII 字符实时显示恒星、行星、月亮和星座的位置。它支持自定义日期和地理位置，可以查看过去、现在或未来的星空，还能显示精确的月相和星座连线。
+    链接: https://github.com/da-luce/astroterm
+
+#76  wireshark/wireshark
+    日均 +2 星 | 总星 10,642 | Fork 2,316 | C
+    发现: HelloGitHub
+    建库: 2014-06-29
+    标签: 第128期, C, packet-capture, stratoshark
+    简介: 跨平台的网络抓包分析工具。这是一款开源的网络协议分析工具，可实时捕获数据包或读取抓包文件，解析数百种协议，让你看清网络上正在发生的事。它支持数据包过滤、离线分析、着色标记和多种格式导出，提供图形界面及 TShark 命令行工具，适用于 Windows、Linux 和 macOS。
+    链接: https://github.com/wireshark/wireshark
+
+#77  MoFeng2223/BrimDeck
+    日均 +14 星 | 总星 1,467 | Fork 129 | C#
+    发现: HelloGitHub
+    建库: 2026-09-03
+    标签: 第128期, C#, dynamic-island, media-controls
+    简介: 查看 AI 编程额度的灵动岛。这是一款用 C# 编写的 Windows 灵动岛工具，可在屏幕顶部查看 Claude、Codex、Cursor 等 AI 编程工具的额度与用量，并集成音乐控制、系统监控、设备电量显示、剪贴板记录等功能。
+    链接: https://github.com/MoFeng2223/BrimDeck
+
+#78  JiaFeiMiao-K-Cat/DiscImageStudio
+    日均 +103 星 | 总星 12,098 | Fork 488 | C#
+    发现: HelloGitHub
+    建库: 2026-08-23
+    标签: 第128期, C#
+    简介: 在光盘上刻出图案的工具。这是一款用 C# 编写的光盘绘图工具，可在兼容的 CD、DVD 和单层蓝光盘上刻出肉眼可见的图案。它支持图层排版、影调调整、盘面预览与镜像导出，提供 Windows 桌面版以及 Linux 和 macOS 的命令行版本。
+    链接: https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio
+
+#79  hanxi/cups-web
+    日均 +5 星 | 总星 1,865 | Fork 223 | Go
+    发现: HelloGitHub
+    建库: 2025-12-30
+    标签: 第128期, Go, cups, cups-docker
+    简介: 把家用打印机变成网络打印服务。这是一款基于通用打印系统实现的网页打印工具，可通过浏览器上传文件，向家用 USB 打印机下发打印任务。它支持 PDF、图片和 Office 文档打印，提供打印预览、多用户管理和打印记录查询，可用 Docker 部署，适合家庭和小型办公室使用。
+    链接: https://github.com/hanxi/cups-web
+
+#80  TwiN/gatus
+    日均 +5 星 | 总星 13,171 | Fork 957 | Go
+    发现: HelloGitHub
+    建库: 2019-09-04
+    标签: 第128期, Go, alerting, container
+    简介: 可自托管的服务状态监控工具。这是一款用 Go 编写的服务监控工具，能够定期检查服务健康状况，并通过网页展示运行状态。它支持用 YAML 配置检查规则，可根据状态码、响应时间、返回内容和证书有效期判断异常，通过 Slack、Teams 等渠道发送告警，支持 Docker 部署。
+    链接: https://github.com/TwiN/gatus
