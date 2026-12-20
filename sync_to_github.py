@@ -410,22 +410,11 @@ def build_daily_data_js(
     data: dict,
     zh: dict,
     date_str: str,
-    prev_html: str,
+    prev_html: str = "",
     archive_index: list[dict] | None = None,
 ) -> str:
-    prev_obj = {}
-    block_m = re.search(r"<!-- SYNC:DATA -->(.*?)<!-- /SYNC:DATA -->", prev_html, re.S)
-    if block_m:
-        m = re.search(r"window\.__DAILY_DATA__\s*=\s*(\{.*\});", block_m.group(1), re.S)
-        if m:
-            try:
-                prev_obj = json.loads(m.group(1).replace(r"<\/", "</"))
-            except json.JSONDecodeError:
-                prev_obj = {}
-
-    # 仅同日增量重同步时继承 prev_obj；跨日绝不把前一日旧板块冒充今日数据
-    same_day = prev_obj.get("date") == date_str
-    out = build_issue_payload(data, zh, date_str, prev_obj if same_day else None)
+    """严格基于当日磁盘日报构建数据载荷，不继承旧页面残留板块。"""
+    out = build_issue_payload(data, zh, date_str)
     if archive_index is not None:
         out["archive"] = archive_index
     return "window.__DAILY_DATA__ = " + js_safe_json(out) + ";"
@@ -510,11 +499,10 @@ def run_self_test() -> int:
     js_line = build_daily_data_js({"github": gh}, {}, "2026-12-19", "")
     assert "</script>" not in js_line and r"<\/script>" in js_line
     wrapped = f"<!-- SYNC:DATA -->\n<script id=\"daily-data\">\n{js_line}\n</script>\n<!-- /SYNC:DATA -->\n<script>var x = {{a: 1}};</script>"
-    # 同日增量同步保留已有字段
+    # 无论同日或跨日，均严格以磁盘当日日报为准，绝不泄漏旧页面残留字段
     js_same = build_daily_data_js({}, {}, "2026-12-19", wrapped)
     parsed_same = json.loads(js_same.split("=", 1)[1].rstrip(";").replace(r"<\/", "</"))
-    assert parsed_same["gh_count"] == 2 and "};" in parsed_same["github"][0]["desc"]
-    # 跨日同步绝不泄漏前一日旧板块
+    assert "github" not in parsed_same and "gh_count" not in parsed_same
     js_next = build_daily_data_js({}, {}, "2026-12-20", wrapped)
     parsed_next = json.loads(js_next.split("=", 1)[1].rstrip(";").replace(r"<\/", "</"))
     assert "github" not in parsed_next and "gh_count" not in parsed_next
@@ -564,7 +552,7 @@ def main() -> int:
 
     missing = [REPORTS[k] for k, v in data.items() if v is None]
     if missing:
-        print(f"警告: 缺少/无法解析 {len(missing)} 份日报: {', '.join(missing)}（对应板块保持原样）")
+        print(f"警告: 缺少/无法解析 {len(missing)} 份日报: {', '.join(missing)}（对应板块留空）")
 
     idx_path = REPO / "index.html"
     text = idx_path.read_text(encoding="utf-8")
