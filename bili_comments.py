@@ -82,15 +82,30 @@ def fetch_hot_videos(client: httpx.Client, limit: int) -> list[dict]:
 
 
 def fetch_comments(client: httpx.Client, aid: int, pages: int) -> list[dict]:
-    """按热度取评论区前 pages 页（每页20条，热评优先）。"""
+    """按热度取评论区前 pages 页（游客接口默认仅第 1 页返回 3 条热评）。"""
     items = []
     for pn in range(1, pages + 1):
-        try:
-            d = client.get("https://api.bilibili.com/x/v2/reply",
-                           params={"pn": pn, "type": 1, "oid": aid, "sort": 2}).json()
-        except Exception:
+        d = None
+        for attempt in range(2):
+            try:
+                d = client.get("https://api.bilibili.com/x/v2/reply",
+                               params={"pn": pn, "type": 1, "oid": aid, "sort": 2}).json()
+            except Exception as exc:
+                if attempt == 0:
+                    time.sleep(2.0)
+                    continue
+                print(f"    ! 评论接口异常 aid={aid}: {exc}", flush=True)
+                d = None
+                break
+            code = d.get("code")
+            if code in (-412, -352, -799) and attempt == 0:
+                print(f"    ! 触发限流 code={code}，退避 3s 重试 aid={aid}", flush=True)
+                time.sleep(3.0)
+                continue
             break
-        if d.get("code") != 0:
+        if not d or d.get("code") != 0:
+            if d and d.get("code") not in (0, 12002):
+                print(f"    ! 评论接口返回 code={d.get('code')} msg={d.get('message')} aid={aid}", flush=True)
             break
         replies = (d.get("data") or {}).get("replies") or []
         if not replies:
@@ -104,7 +119,8 @@ def fetch_comments(client: httpx.Client, aid: int, pages: int) -> list[dict]:
                 "ctime": rep.get("ctime", 0),
                 "rcount": rep.get("rcount", 0),
             })
-        time.sleep(0.5)
+        if pn < pages:
+            time.sleep(0.8)
     return items
 
 
@@ -118,7 +134,7 @@ def format_time(ts: int) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description="B站热门视频高赞评论采集")
     ap.add_argument("--video-count", type=int, default=10, help="采集热门视频数，默认 10")
-    ap.add_argument("--pages", type=int, default=2, help="每个视频取评论页数(每页20条热评)，默认 2")
+    ap.add_argument("--pages", type=int, default=1, help="每个视频取评论页数(游客接口第1页即返回热评)，默认 1")
     ap.add_argument("--min-likes", type=int, default=100, help="最低点赞数，默认 100")
     ap.add_argument("--top-n", type=int, default=50, help="全局榜最多条数")
     ap.add_argument("--recent-hours", type=int, default=0, help="仅保留近 N 小时发布的评论，0 为不限")
@@ -148,7 +164,7 @@ def main() -> int:
         all_comments.extend(hot)
         video_results.append({**v, "fetched": len(comments), "hot": len(hot), "top": hot[:5]})
         print(f"[{i}/{len(videos)}] {v['title'][:36]} | 评论{len(comments)}条 | 高赞{len(hot)}条")
-        time.sleep(1)
+        time.sleep(1.5)
 
     all_comments.sort(key=lambda c: c["likes"], reverse=True)
     seen: set[int] = set()

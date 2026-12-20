@@ -99,10 +99,11 @@ def main() -> int:
 
     if not args.skip_xhs:
         cleanup_zombie_edge()
-        for mode, sort_type, min_likes, extra in (
+        today_jsonl = MC_DIR / "data" / "xhs" / "jsonl" / f"search_comments_{today}.jsonl"
+        for idx, (mode, sort_type, min_likes, extra) in enumerate((
             ("经典高赞", "popularity_descending", CLASSIC_MIN_LIKES, []),
             ("今日最新", "time_descending", TODAY_MIN_LIKES, ["--recent-hours", str(TODAY_RECENT_HOURS)]),
-        ):
+        )):
             set_xhs_sort(sort_type)
             ok = run(
                 [PY, "main.py", "--platform", "xhs", "--type", "search",
@@ -122,6 +123,10 @@ def main() -> int:
                     ROOT, f"筛选-{mode}",
                 )
             results[f"小红书-{mode}"] = ok and filter_ok
+            if idx == 0 and not results[f"小红书-{mode}"] and not today_jsonl.exists():
+                print("[小红书-今日最新] 首轮未完成登录且无当日缓存，跳过第二轮以避免重复等待扫码超时", flush=True)
+                results["小红书-今日最新"] = False
+                break
 
     if not args.skip_bili:
         ok = run(
@@ -136,7 +141,7 @@ def main() -> int:
             [PY, str(ROOT / "bili_comments.py"),
              "--video-count", str(BILI_VIDEO_COUNT),
              "--min-likes", str(BILI_COMMENTS_MIN_LIKES),
-             "--top-n", "50", "--pages", "5",
+             "--top-n", "50", "--pages", "1",
              "-o", str(out_dir / "B站_高赞评论.txt")],
             ROOT, "B站高赞评论",
         )

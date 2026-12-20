@@ -54,7 +54,9 @@ def is_noise(text: str) -> bool:
     # 过滤纯拉丁短缩写/颜文字噪音（保留 4+ 字符或明确英文单词? 过滤 kksk / o_O 之类）
     if SHORT_LOW_VALUE.match(t) and len(re.sub(r"[^a-zA-Z]", "", t)) <= 4:
         return True
-    if not re.search(r"[\u4e00-\u9fffa-zA-Z]", t):
+    compact = re.sub(r"\s+", "", t)
+    alnum_cjk = re.findall(r"[\u4e00-\u9fffa-zA-Z0-9]", compact)
+    if not alnum_cjk or len(alnum_cjk) / max(1, len(compact)) < 0.5:
         return True
     return False
 

@@ -423,7 +423,9 @@ def build_daily_data_js(
             except json.JSONDecodeError:
                 prev_obj = {}
 
-    out = build_issue_payload(data, zh, date_str, prev_obj)
+    # 仅同日增量重同步时继承 prev_obj；跨日绝不把前一日旧板块冒充今日数据
+    same_day = prev_obj.get("date") == date_str
+    out = build_issue_payload(data, zh, date_str, prev_obj if same_day else None)
     if archive_index is not None:
         out["archive"] = archive_index
     return "window.__DAILY_DATA__ = " + js_safe_json(out) + ";"
@@ -508,9 +510,14 @@ def run_self_test() -> int:
     js_line = build_daily_data_js({"github": gh}, {}, "2026-12-19", "")
     assert "</script>" not in js_line and r"<\/script>" in js_line
     wrapped = f"<!-- SYNC:DATA -->\n<script id=\"daily-data\">\n{js_line}\n</script>\n<!-- /SYNC:DATA -->\n<script>var x = {{a: 1}};</script>"
-    js_line2 = build_daily_data_js({}, {}, "2026-12-20", wrapped)
-    parsed2 = json.loads(js_line2.split("=", 1)[1].rstrip(";").replace(r"<\/", "</"))
-    assert parsed2["gh_count"] == 2 and "};" in parsed2["github"][0]["desc"]
+    # 同日增量同步保留已有字段
+    js_same = build_daily_data_js({}, {}, "2026-12-19", wrapped)
+    parsed_same = json.loads(js_same.split("=", 1)[1].rstrip(";").replace(r"<\/", "</"))
+    assert parsed_same["gh_count"] == 2 and "};" in parsed_same["github"][0]["desc"]
+    # 跨日同步绝不泄漏前一日旧板块
+    js_next = build_daily_data_js({}, {}, "2026-12-20", wrapped)
+    parsed_next = json.loads(js_next.split("=", 1)[1].rstrip(";").replace(r"<\/", "</"))
+    assert "github" not in parsed_next and "gh_count" not in parsed_next
 
     # 验证小红书陈旧 jsonl 拒绝复用护栏
     import mc_comment_filter as mcf
