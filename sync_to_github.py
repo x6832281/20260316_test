@@ -278,44 +278,82 @@ def hero_score(likes: int, text: str, time_str: str, date_str: str) -> float:
 
 
 def build_hero_v2(data: dict, date_str: str) -> str:
+    gh_entries = (data.get("github") or {}).get("entries") or []
+    if gh_entries:
+        def cover_score(r: dict) -> float:
+            has_img = 1000 if r.get("image_url") else 0
+            is_today = 450 if (r.get("stars_today") or 0) > 0 else 0
+            hg_bonus = 220 if any(b.startswith("HelloGitHub") for b in (r.get("buckets") or [])) else 0
+            rate = r.get("stars_today") or r.get("stars_avg") or 0
+            return has_img + is_today + hg_bonus + (r.get("hg_7d") or 0) * 0.25 + (r.get("hg_votes") or 0) * 8 + rate * 0.08
+
+        g = max(gh_entries, key=cover_score)
+        rate = g.get("stars_today") or g.get("stars_avg") or 0
+        rate_lbl = "今日新增" if (g.get("stars_today") or 0) > 0 else "日均增速"
+        headline = f"{g['title_zh']}：{g['repo']}" if g.get("title_zh") else g["repo"]
+        desc = g.get("desc_zh") or g.get("desc") or "暂无简介"
+        kicker = "今日封面开源项目" if any(b.startswith("HelloGitHub") for b in (g.get("buckets") or [])) else "今日增速领跑项目"
+        stars_txt = f"{g['total_stars']:,}" if (g.get("total_stars") or 0) > 0 else "—"
+        forks_txt = f"{g['forks']:,}" if (g.get("forks") or 0) > 0 else "—"
+        rate_txt = f"+{rate:,}" if rate > 0 else "—"
+        if g.get("image_url"):
+            media = f'<img src="{html.escape(g["image_url"], quote=True)}" alt="{html.escape(g["repo"], quote=True)} 产品界面">'
+        else:
+            short = g["repo"].split("/")[-1]
+            media = (
+                f'<div class="typo-cover"><div class="tc-top"><span>{esc(g.get("lang") or "CODE")}</span>'
+                f'<span>{esc("建库 " + g["created"] if g.get("created") else "OPEN SOURCE")}</span></div>'
+                f'<div class="tc-name">{esc(short)}</div>'
+                f'<div class="tc-stats"><div><strong>{esc(stars_txt)}</strong><span>总星标</span></div>'
+                f'<div><strong>{esc(rate_txt)}</strong><span>{rate_lbl}</span></div></div></div>'
+            )
+        extra_link = f'<a class="btn-link" href="{html.escape(g["homepage"], quote=True)}" target="_blank" rel="noopener">访问官网</a>' if g.get("homepage") else ""
+        return (
+            '  <section class="lead-section" id="hero-spread">\n'
+            '    <div class="wrap lead-grid">\n'
+            '      <div>\n'
+            f'        <div class="lead-kicker">{kicker}</div>\n'
+            f'        <h1 class="lead-title">{esc(headline)}</h1>\n'
+            f'        <p class="lead-sub">{esc(desc)}</p>\n'
+            '        <div class="lead-metrics num">\n'
+            f'          <div><span class="lm-val">{esc(stars_txt)}</span><span class="lm-lbl">总星标</span></div>\n'
+            f'          <div><span class="lm-val is-up">{esc(rate_txt)}</span><span class="lm-lbl">{rate_lbl}</span></div>\n'
+            f'          <div><span class="lm-val">{esc(forks_txt)}</span><span class="lm-lbl">Fork</span></div>\n'
+            '        </div>\n'
+            '        <div class="lead-actions">\n'
+            f'          <a class="btn-solid" href="{html.escape(g["url"], quote=True)}" target="_blank" rel="noopener">打开仓库</a>\n'
+            f'          {extra_link}\n'
+            '        </div>\n'
+            '      </div>\n'
+            f'      <div class="lead-frame">{media}</div>\n'
+            '    </div>\n'
+            '  </section>'
+        )
+
     candidates = []
     if data.get("xhs_classic"):
         for e in data["xhs_classic"]["entries"]:
-            candidates.append(("xhs", "小红书", e["likes"], e["user"], e["content"],
-                               e["note"], f"笔记赞 {e['note_likes']}", e.get("url", ""), e.get("time", "")))
+            candidates.append((e["likes"], e["user"], e["content"], e.get("url", ""), e.get("time", "")))
     if data.get("bili_comments"):
         for e in data["bili_comments"]["entries"]:
-            candidates.append(("bili", "B站", e["likes"], e["user"], e["content"],
-                               e["video"], f"播放 {fmt_wan(e['view'])}", e.get("url", ""), e.get("time", "")))
+            candidates.append((e["likes"], e["user"], e["content"], e.get("url", ""), e.get("time", "")))
     if not candidates:
         raise ValueError("无可用头条数据")
-    best = max(candidates, key=lambda c: hero_score(c[2], c[4], c[8], date_str))
-    tag_cls, plat, likes, user, raw_text, src_title, extra, url, c_time = best
+    likes, user, raw_text, url, _ = max(candidates, key=lambda c: hero_score(c[0], c[2], c[4], date_str))
     text = clean_display_comment(raw_text) or raw_text
-
-    split_idx = max(text.rfind("，"), text.rfind("。"), text.rfind("？"))
-    if 4 < split_idx < len(text) - 3:
-        head_html = f'{esc(text[:split_idx + 1])}<span class="hl-mark">{esc(text[split_idx + 1:])}</span>'
-    else:
-        head_html = f'<span class="hl-mark">{esc(text)}</span>'
-
-    badge_cls = "badge xhs" if tag_cls == "xhs" else "badge"
-    gh_note = ""
-    if data.get("github") and data["github"]["entries"]:
-        top_gh = max(data["github"]["entries"], key=lambda g: g.get("stars_today") or g.get("stars_avg", 0))
-        top_rate = top_gh.get("stars_today") or top_gh.get("stars_avg", 0)
-        gh_note = f"；开源雷达由 {esc(top_gh['repo'])}（+{top_rate:,} ★）领跑"
-
+    btn = f'<a class="btn-solid" href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">查看原文</a>' if url else ""
     return (
-        '    <div class="spread-left" id="hero-spread">\n'
-        f'      <div class="spread-tag"><span class="{badge_cls}">编辑部头条</span> {plat}近期高赞精选</div>\n'
-        f'      <h1 class="spread-headline">「{head_html}」</h1>\n'
-        f'      <p class="editor-note">编者手记：{esc(date_str)} 精选近期高共鸣评论来自 {plat}《{esc(cut(src_title, 26))}》（{esc(extra)}），作者 {esc(user)} 获 {likes:,} 赞{gh_note}。</p>\n'
-        '      <div class="spread-meta">\n'
-        f'        <span>作者：<strong>{esc(user)}</strong> / 出自 {src_link(url, f"《{esc(cut(src_title, 28))}》")}</span>\n'
-        f'        <span class="spread-likes">♥ {likes:,} 赞</span>\n'
+        '  <section class="lead-section" id="hero-spread">\n'
+        '    <div class="wrap lead-grid">\n'
+        '      <div>\n'
+        '        <div class="lead-kicker">本期精选热评</div>\n'
+        f'        <h1 class="lead-title">{esc(text)}</h1>\n'
+        f'        <p class="lead-sub">作者 {esc(user)}，获 {likes:,} 赞。</p>\n'
+        f'        <div class="lead-actions">{btn}</div>\n'
         '      </div>\n'
-        '    </div>'
+        f'      <div class="lead-frame"><div class="typo-cover"><div class="tc-top"><span>{esc(date_str)}</span><span>社区声音</span></div><div class="tc-name">{likes:,} 赞</div></div></div>\n'
+        '    </div>\n'
+        '  </section>'
     )
 
 
@@ -494,7 +532,9 @@ def run_self_test() -> int:
     assert "</script>" in gh["entries"][0]["desc"] and "&amp;" not in gh["entries"][0]["desc"]
 
     hero = build_hero_v2({"bili_comments": bc, "github": gh}, "2026-12-19")
-    assert "Tester" in hero and "a/b" in hero
+    assert "c/d" in hero and "lead-section" in hero
+    hero_cmt = build_hero_v2({"bili_comments": bc}, "2026-12-19")
+    assert "Tester" in hero_cmt and "lead-section" in hero_cmt
 
     js_line = build_daily_data_js({"github": gh}, {}, "2026-12-19", "")
     assert "</script>" not in js_line and r"<\/script>" in js_line
@@ -574,7 +614,7 @@ def main() -> int:
         data_js = '<script id="daily-data">\n' + build_daily_data_js(data, zh, args.date, text, archive_index) + "\n</script>"
         text = replace_anchor(text, "DATA", data_js)
 
-    if "<!-- SYNC:HERO -->" in text and (data["xhs_classic"] or data["bili_comments"]):
+    if "<!-- SYNC:HERO -->" in text and (data["github"] or data["xhs_classic"] or data["bili_comments"]):
         try:
             text = replace_anchor(text, "HERO", build_hero_v2(data, args.date))
         except ValueError:

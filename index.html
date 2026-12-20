@@ -4,14 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<title>评论区日报 · 跨平台热评与开源雷达</title>
-<meta name="description" content="每日筛选小红书、B站高质量热评与去噪弹幕，联动 GitHub Trending、HelloGitHub 精选与 Hacker News，编排成一份克制耐读的都市田野情报志。">
-<meta name="theme-color" content="#F4F4EF">
-<meta property="og:title" content="评论区日报 · 跨平台热评与开源雷达">
-<meta property="og:description" content="小红书与 B 站去噪热评、热门弹幕观察与 GitHub / HelloGitHub / HN 四路开源雷达，支持往期归档翻阅。">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/700.css">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.1/900.css">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<title>评论区日报 · 开源图览与社区精选</title>
+<meta name="description" content="每日精选 B站与小红书高质量热评、去噪弹幕，联动 GitHub Trending、HelloGitHub 精选与 Hacker News，以纯净白盒排版呈现。">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="评论区日报 · 开源图览与社区精选">
+<meta property="og:description" content="跨平台去噪热评、热门弹幕观察与四路开源雷达，支持近 30 期归档翻阅。">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="./assets/app.css">
 <script>
   (function () {
@@ -20,222 +18,233 @@
       var legacy = localStorage.getItem('comments_daily_theme');
       var theme = tw.theme || legacy;
       if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-      if (theme === 'dark' || theme === 'warm' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark' || theme === 'tint' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
       if (tw.fontScale) document.documentElement.style.setProperty('--body-size', tw.fontScale + 'px');
     } catch (e) {}
   })();
 </script>
 </head>
 <body>
-<div class="mag-container">
-  <header class="mag-header">
-    <div class="mag-running">
-      <div class="running-left">
-        <span id="run-issue">COMMENT SECTION DAILY / 数据日期 2026-12-20 星期日</span>
-        <select id="issue-select" class="issue-select" aria-label="切换往期日报" hidden></select>
-        <span id="archive-badge" class="archive-badge" hidden>往期回看</span>
-      </div>
-      <span>去噪策展 · 评论 · 弹幕 · GitHub / HelloGitHub / HN</span>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand-group">
+      <a class="brand" href="#top">评论区日报</a>
+      <span class="brand-date" id="run-issue">数据日期 2026-12-20 星期日</span>
+      <select id="issue-select" class="issue-select" aria-label="切换往期日报" hidden></select>
+      <span id="archive-badge" class="archive-badge" hidden>往期</span>
     </div>
-    <div class="mag-title-row">
-      <div class="mag-logo">评论区日报<span>全网田野观察志</span></div>
-      <div class="mag-tools">
-        <nav class="tool-links" aria-label="数据源站点">
-          <a href="https://www.bilibili.com" target="_blank" rel="noopener">B站</a>
-          <a href="https://github.com/trending" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://hellogithub.com" target="_blank" rel="noopener">HelloGitHub</a>
-          <a href="https://www.google.com/" target="_blank" rel="noopener">Google</a>
-        </nav>
-        <div class="header-tweaks-wrap">
-          <button id="tweaks-open" class="tool-btn" type="button" aria-expanded="false" aria-controls="tweaks-panel">版式</button>
-          <div class="tweaks-panel" id="tweaks-panel" hidden>
-            <div class="tweaks-head">
-              <strong>阅读版式</strong>
-              <button class="tweaks-close" id="tweaks-close" type="button" aria-label="关闭版式面板">×</button>
-            </div>
-            <div class="tw-group">
-              <span class="tw-label">纸张色温</span>
-              <div class="tw-opts">
-                <button class="tw-opt" data-tw-theme="light" type="button">银石纸</button>
-                <button class="tw-opt" data-tw-theme="warm" type="button">暖宣纸</button>
-                <button class="tw-opt" data-tw-theme="dark" type="button">暗室</button>
-              </div>
-            </div>
-            <div class="tw-group">
-              <span class="tw-label">正文字号</span>
-              <div class="tw-opts">
-                <button class="tw-opt" data-tw-size="15" type="button">标准</button>
-                <button class="tw-opt" data-tw-size="16.5" type="button">舒适</button>
-                <button class="tw-opt" data-tw-size="18" type="button">大字</button>
-              </div>
-            </div>
-            <div class="tw-group">
-              <span class="tw-label">热评默认条数</span>
-              <div class="tw-opts">
-                <button class="tw-opt" data-tw-density="5" type="button">5 条</button>
-                <button class="tw-opt" data-tw-density="12" type="button">12 条</button>
-                <button class="tw-opt" data-tw-density="all" type="button">全部</button>
-              </div>
-            </div>
-            <button class="tw-reset" id="tweaks-reset" type="button">恢复默认</button>
-          </div>
-        </div>
-        <button id="theme-toggle" class="theme-pill" type="button">暗室模式</button>
-      </div>
-    </div>
-  </header>
 
-  <section class="spread">
-    <!-- SYNC:HERO -->
-    <div class="spread-left" id="hero-spread">
-      <div class="spread-tag"><span class="badge">编辑部头条</span> B站近期高赞精选</div>
-      <h1 class="spread-headline">「<span class="hl-mark">他在隐秘的角落真的是本色出演</span>」</h1>
-      <p class="editor-note">编者手记：2026-12-20 精选近期高共鸣评论来自 B站《聚众银乱？荣梓杉涉嫌强奸罪被刑拘！从朱朝阳到荣某某，…》（播放 220.6万），作者 是白岚吖ovo 获 5,535 赞；开源雷达由 anthropics/rattle（+7,084 ★）领跑。</p>
-      <div class="spread-meta">
-        <span>作者：<strong>是白岚吖ovo</strong> / 出自 <a class="cm-link" href="https://www.bilibili.com/video/BV1yUmZzrEgh" target="_blank" rel="noopener">《聚众银乱？荣梓杉涉嫌强奸罪被刑拘！从朱朝阳到荣某某，荣梓…》</a></span>
-        <span class="spread-likes">♥ 5,535 赞</span>
-      </div>
-    </div>
-    <!-- /SYNC:HERO -->
-
-    <div class="matrix-wrap">
-      <div class="matrix-caption">本期核心指标 <span id="matrix-date">实时口径</span></div>
-      <div class="matrix-grid" id="matrix-grid"></div>
-    </div>
-  </section>
-
-  <div class="index-bar">
-    <nav class="sec-jumps" aria-label="版块跳转">
-      <a href="#sec-tracks">双城热评</a>
-      <a href="#sec-danmaku">弹幕观察</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#sec-gallery">开源图览</a>
+      <a href="#sec-voices">社区声音</a>
       <a href="#sec-charts">数据读图</a>
-      <a href="#sec-github">开源雷达</a>
+      <a href="#sec-directory">全部仓库</a>
+      <a href="https://www.google.com/" target="_blank" rel="noopener">Google</a>
     </nav>
-    <div class="search-wrap">
-      <input id="global-search" class="search-input" type="search" placeholder="全站检索：评论 / 弹幕 / 仓库 / 看点…" aria-label="全站检索">
+
+    <div class="header-tools">
+      <div class="tweaks-wrap">
+        <button id="tweaks-open" class="tool-btn" type="button" aria-expanded="false" aria-controls="tweaks-panel">版式</button>
+        <div class="tweaks-panel" id="tweaks-panel" hidden>
+          <div class="tweaks-head">
+            <strong>阅读设置</strong>
+            <button class="tweaks-close" id="tweaks-close" type="button" aria-label="关闭阅读设置">×</button>
+          </div>
+          <div class="tw-group">
+            <span class="tw-label">画布色调</span>
+            <div class="tw-opts">
+              <button class="tw-opt" data-tw-theme="light" type="button">纯白</button>
+              <button class="tw-opt" data-tw-theme="tint" type="button">冷雾</button>
+              <button class="tw-opt" data-tw-theme="dark" type="button">暗房</button>
+            </div>
+          </div>
+          <div class="tw-group">
+            <span class="tw-label">正文字号</span>
+            <div class="tw-opts">
+              <button class="tw-opt" data-tw-size="14.5" type="button">紧凑</button>
+              <button class="tw-opt" data-tw-size="15.5" type="button">舒适</button>
+              <button class="tw-opt" data-tw-size="17" type="button">大字</button>
+            </div>
+          </div>
+          <div class="tw-group">
+            <span class="tw-label">默认评论条数</span>
+            <div class="tw-opts">
+              <button class="tw-opt" data-tw-density="6" type="button">6 条</button>
+              <button class="tw-opt" data-tw-density="12" type="button">12 条</button>
+              <button class="tw-opt" data-tw-density="all" type="button">全部</button>
+            </div>
+          </div>
+          <button class="tw-reset" id="tweaks-reset" type="button">恢复默认</button>
+        </div>
+      </div>
+      <button id="theme-toggle" class="tool-btn is-primary-ghost" type="button">暗房</button>
+      <a class="tool-btn mobile-hide" href="https://github.com/x6832281/20260316_test" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
+</header>
 
-  <section class="mag-sec" id="sec-tracks">
-    <div class="mag-sec-head">
-      <h2>双城记：小红书与 B 站精选热评</h2>
-      <span class="sub" id="tracks-sub">已过滤推广链接、超短灌水与原始表情码，并按来源去重限额（单帖最多 2 条）</span>
-    </div>
-    <div class="tracks">
+<main id="top">
+  <!-- SYNC:HERO -->
+  <section class="lead-section" id="hero-spread">
+    <div class="wrap lead-grid">
       <div>
-        <div class="track-head">
-          <span class="track-title xhs">小红书 / 消费与日常</span>
-          <span class="track-meta" id="xhs-meta">加载中…</span>
+        <div class="lead-kicker">今日封面开源项目</div>
+        <h1 class="lead-title">让多个 AI 编程智能体并行开发的 IDE：stablyai/orca</h1>
+        <p class="lead-sub">这是一款跨平台的 AI 编程智能体编排工具，能够让 Claude Code、Codex 等分别在独立的 Git 工作树中并行运行，并通过同一界面统一管理。它能将同一个提示词同时发送给多个 Agent，对比结果后合并最优方案。还可通过手机 App 查看进度、接收通知和发送指令，适用于 Windows、macOS 和 Linux。</p>
+        <div class="lead-metrics num">
+          <div><span class="lm-val">196,825</span><span class="lm-lbl">总星标</span></div>
+          <div><span class="lm-val is-up">+2,737</span><span class="lm-lbl">日均增速</span></div>
+          <div><span class="lm-val">12,745</span><span class="lm-lbl">Fork</span></div>
         </div>
-        <div class="xhs-subtabs" role="group" aria-label="小红书榜单切换">
-          <button type="button" class="subtab-btn" id="tab-xhs-classic" aria-pressed="true">精选高赞</button>
-          <button type="button" class="subtab-btn" id="tab-xhs-today" aria-pressed="false">24 小时最新</button>
+        <div class="lead-actions">
+          <a class="btn-solid" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">打开仓库</a>
+          <a class="btn-link" href="https://orca.dev" target="_blank" rel="noopener">访问官网</a>
         </div>
-        <div id="xhs-featured"></div>
-        <ol class="rank-list" id="xhs-list"></ol>
-        <div class="track-actions">
-          <button class="mag-btn" id="xhs-more" type="button">展开全部小红书热评</button>
+      </div>
+      <div class="lead-frame"><img src="https://img.hellogithub.com/i/YzglvN4tV9RHsjB_1790355055.jpg" alt="stablyai/orca 产品界面"></div>
+    </div>
+  </section>
+  <!-- /SYNC:HERO -->
+
+  <section class="gallery-section" id="sec-gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>编辑精选图览</h2>
+          <p id="gallery-sub">来自 HelloGitHub 最新月刊与每日精选的真实界面预览</p>
+        </div>
+        <div class="search-inline">
+          <input id="global-search" class="search-input" type="search" placeholder="检索项目、热评或弹幕…" aria-label="全站检索">
+          <kbd class="search-kbd">/</kbd>
         </div>
       </div>
 
-      <div>
-        <div class="track-head">
-          <span class="track-title bili">B站 / 社区高赞</span>
-          <span class="track-meta" id="bili-meta">加载中…</span>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="summary-band" id="summary-band"></div>
+    </div>
+  </section>
+
+  <section class="voices-section" id="sec-voices">
+    <div class="wrap digest-grid">
+      <div class="voices-col">
+        <div class="sec-head compact">
+          <div>
+            <h2>社区高赞声音</h2>
+            <p id="voices-meta">加载中…</p>
+          </div>
+          <div class="seg-tabs" role="tablist" aria-label="评论渠道">
+            <button type="button" class="seg-btn" id="tab-bili" role="tab" aria-selected="true">B站热评</button>
+            <button type="button" class="seg-btn" id="tab-xhs-classic" role="tab" aria-selected="false">小红书</button>
+            <button type="button" class="seg-btn" id="tab-xhs-today" role="tab" aria-selected="false">24h 新帖</button>
+          </div>
         </div>
-        <div id="bili-featured"></div>
-        <ol class="rank-list" id="bili-list"></ol>
-        <div class="track-actions">
-          <button class="mag-btn" id="bili-more" type="button">展开全部 B 站热评</button>
+        <div id="voices-list" class="voice-list"></div>
+        <div class="list-actions">
+          <button class="quiet-btn" id="voices-more" type="button" hidden>查看全部热评</button>
+        </div>
+        <p class="honest-note" id="xhs-status-note" hidden></p>
+      </div>
+
+      <aside class="pulse-panel">
+        <div class="pulse-head">
+          <h3>热门视频弹幕频次</h3>
+          <span id="dm-meta">已去噪归一化</span>
+        </div>
+        <div id="dm-bars" class="bar-list"></div>
+        <div class="dm-inspect" id="dm-inspect">点击任意词条查看跨视频累计频次</div>
+        <div class="pulse-foot">
+          <button class="quiet-btn is-sm" id="dm-more" type="button" hidden>展开前 24 项</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="charts-section" id="sec-charts">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>今日数据读图</h2>
+          <p>点击柱条直达原帖或视频，点击散点图例筛选渠道</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>高赞评论排行 TOP 10</h3>
+          <p class="chart-sub">跨平台去噪精选，按点赞数降序</p>
+          <div class="echart-box" id="chart-top-comments"></div>
+        </div>
+        <div class="chart-card">
+          <h3>去噪弹幕占比 TOP 12</h3>
+          <p class="chart-sub">面积正比于跨视频实际出现次数</p>
+          <div class="echart-box" id="chart-danmaku"></div>
+        </div>
+        <div class="chart-card is-wide">
+          <h3>开源热度象限（总星标 × 日均增速）</h3>
+          <p class="chart-sub">双对数坐标，气泡面积对应 Fork 数，悬停圆点查看详情，点击打开仓库</p>
+          <div class="echart-box is-tall" id="chart-github"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="mag-sec" id="sec-danmaku">
-    <div class="mag-sec-head">
-      <h2>热门视频弹幕热力观察</h2>
-      <span class="sub" id="dm-sub">已合并繁简与标点变体，剔除平台干杯模板、风控提示及无意义灌水</span>
-    </div>
-    <div class="heat-grid" id="heat-grid"></div>
-    <div class="heat-legend">
-      <div class="dm-inspect" id="dm-inspect">点击上方任意弹幕砖块，查看跨视频频次详情。</div>
-      <div class="heat-actions">
-        <span>色阶：深墨 ≥100 / 琥珀 ≥40 / 浅黄 ≥20 / 纸白 &lt;20</span>
-        <button class="mag-btn" id="dm-more" type="button" style="min-height:36px;padding:4px 12px">展开全部弹幕</button>
+  <section class="directory-section" id="sec-directory">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>全部开源雷达</h2>
+          <p id="dir-sub">GitHub Trending / 细分赛道 / HelloGitHub / Hacker News 四路聚合</p>
+        </div>
+        <span class="dir-count" id="dir-count">100 项</span>
       </div>
-    </div>
-  </section>
 
-  <section class="mag-sec" id="sec-charts">
-    <div class="mag-sec-head">
-      <h2>今日数据读图</h2>
-      <span class="sub">精选高赞对比、弹幕频次面积图与 GitHub 双对数象限分布（点击图例可显隐渠道）</span>
-    </div>
-    <div class="mag-charts">
-      <div class="mag-chart-box">
-        <h3>精选高赞 TOP 10</h3>
-        <p>点击柱条直达原笔记或视频</p>
-        <div class="echart-canvas" id="chart-top-comments"></div>
-      </div>
-      <div class="mag-chart-box">
-        <h3>去噪弹幕占比（TOP 12）</h3>
-        <p>面积正比于跨视频实际出现次数</p>
-        <div class="echart-canvas" id="chart-danmaku"></div>
-      </div>
-      <div class="mag-chart-box wide">
-        <h3>GitHub 开源热度象限（总星数 × 增速 · 双对数）</h3>
-        <p>横轴为总星数，纵轴为日增或日均 Star，气泡大小对应 Fork 数；悬停任意圆点查看详情，点击直达仓库</p>
-        <div class="echart-canvas tall" id="chart-github"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="mag-sec" id="sec-github" style="border-bottom: none;">
-    <div class="mag-sec-head">
-      <h2>GitHub 开源雷达与 HelloGitHub 策展</h2>
-      <span class="sub" id="gh-sub">四路联动：Trending · 细分赛道 · HelloGitHub（精选 / 月刊 / 投稿 / 馆藏反查）· Hacker News</span>
-    </div>
-
-    <div class="gh-spot-head">
-      <strong>编辑部四象限头牌推荐</strong>
-      <span>有真实产品截图展示图览，其余以杂志数据封面统一排版</span>
-    </div>
-    <div class="gh-spot-grid" id="gh-spotlights"></div>
-
-    <div class="gh-radar-bar">
-      <div class="gh-filter-row">
-        <span class="gh-filter-lbl">通道</span>
-        <div class="lang-pills" id="bucket-pills"></div>
-      </div>
-      <div class="gh-filter-row">
-        <span class="gh-filter-lbl">领域</span>
-        <div class="lang-pills" id="cat-pills"></div>
-      </div>
-      <div class="gh-controls">
-        <div class="lang-pills" id="lang-pills"></div>
-        <div class="gh-right-tools">
-          <button class="lang-pill" id="gh-only-new" aria-pressed="false" type="button">新入榜</button>
-          <button class="lang-pill" id="gh-only-cn" aria-pressed="false" type="button">中文</button>
-          <button class="lang-pill" id="gh-only-img" aria-pressed="false" type="button">有图览</button>
-          <button class="lang-pill" id="gh-only-fav" aria-pressed="false" type="button">★ 收藏 (0)</button>
-          <button class="lang-pill gh-reset-btn" id="gh-reset-btn" type="button" hidden>重置筛选</button>
-          <button class="mag-btn" id="gh-sort-btn" type="button" style="min-height:36px;padding:4px 12px">排序：综合推荐</button>
+      <div class="dir-toolbar" id="dir-toolbar">
+        <div class="filter-pills" id="bucket-pills" role="group" aria-label="来源渠道"></div>
+        <div class="toolbar-right">
+          <select id="cat-select" class="ctrl-sel" aria-label="领域筛选">
+            <option value="全部领域">全部领域</option>
+          </select>
+          <select id="lang-select" class="ctrl-sel" aria-label="语言筛选">
+            <option value="全部">全部语言</option>
+          </select>
+          <select id="sort-select" class="ctrl-sel" aria-label="排序方式">
+            <option value="mix">综合推荐</option>
+            <option value="rate">增长速度</option>
+            <option value="newest">最新建库</option>
+            <option value="total">全网总星</option>
+          </select>
         </div>
       </div>
-    </div>
 
-    <div class="gh-grid" id="gh-grid"></div>
-    <div class="track-actions">
-      <button class="mag-btn" id="gh-more" type="button">展开全部开源项目</button>
+      <div class="dir-subbar" id="dir-subbar">
+        <div class="toggle-group">
+          <button class="chip-toggle" id="gh-only-new" aria-pressed="false" type="button">新入榜</button>
+          <button class="chip-toggle" id="gh-only-cn" aria-pressed="false" type="button">中文</button>
+          <button class="chip-toggle" id="gh-only-img" aria-pressed="false" type="button">有截图</button>
+          <button class="chip-toggle" id="gh-only-fav" aria-pressed="false" type="button">收藏 (0)</button>
+        </div>
+        <button class="reset-link" id="gh-reset-btn" type="button" hidden>重置筛选</button>
+      </div>
+
+      <div class="repo-grid" id="gh-grid"></div>
+      <div class="list-actions">
+        <button class="quiet-btn" id="gh-more" type="button" hidden>展开全部项目</button>
+      </div>
     </div>
   </section>
+</main>
 
-  <footer>
-    <span id="footer-note">评论区日报 / 采集底座 MediaCrawler + GitHub / HelloGitHub / HN，仅供学习研究</span>
-    <span><a href="https://github.com/x6832281/20260316_test" target="_blank" rel="noopener">github.com/x6832281/20260316_test</a></span>
-  </footer>
-</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span id="footer-note">评论区日报 / 数据经由公开接口采集，仅供学习研究</span>
+    <div class="footer-links">
+      <a href="https://github.com/trending" target="_blank" rel="noopener">GitHub Trending</a>
+      <a href="https://hellogithub.com" target="_blank" rel="noopener">HelloGitHub</a>
+      <a href="https://www.bilibili.com" target="_blank" rel="noopener">B站</a>
+      <a href="https://github.com/x6832281/20260316_test" target="_blank" rel="noopener">源码仓库</a>
+    </div>
+  </div>
+</footer>
 
 <!-- SYNC:DATA -->
 <script id="daily-data">
