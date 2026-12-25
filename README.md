@@ -6,8 +6,9 @@
 
 | 日报 | 内容 | 当前筛选标准 |
 |---|---|---|
-| `小红书_经典高赞.txt` | 热度排序爆款笔记评论 | `≥50 赞`，清理表情码、截短多行标题、单帖限 2 条 |
-| `小红书_今日最新.txt` | 时间排序新笔记评论 | `≥10 赞` + 近 24 小时，缺失当日文件时拒绝复用陈旧缓存 |
+| `全网_热点汇总.txt` | B站 / 抖音 / 微博 / 知乎 免登录热榜汇总 | 跨平台聚类去重、7+1 主题分类、合并保留全部直达链接 |
+| `小红书_经典高赞.txt` | 热度排序爆款笔记评论（默认跳过，`--with-xhs` 手动启用） | `≥50 赞`，清理表情码、截短多行标题、单帖限 2 条 |
+| `小红书_今日最新.txt` | 时间排序新笔记评论（默认跳过，`--with-xhs` 手动启用） | `≥10 赞` + 近 24 小时，缺失当日文件时拒绝复用陈旧缓存 |
 | `B站_热门弹幕.txt` | 50 个热门/榜视频弹幕聚合 | `≥10 次`，繁简/标点归一化，过滤干杯模板、风控提示及刷屏词 |
 | `B站_高赞评论.txt` | 50 个热门/榜视频热评 | `≥30 赞`，屏蔽推广链接与超短灌水，单视频限 2 条 |
 | `GitHub_热门项目.txt` | 四路开源雷达（默认 Top 100） | Trending + Search + HelloGitHub 全辑 + HN + 7 日曲线与历史增量 |
@@ -15,7 +16,8 @@
 ## 仓库结构
 
 ```text
-daily_run.py           # 每日采集编排入口（自动清理残留浏览器，支持 --skip-* / --no-sync）
+daily_run.py           # 每日采集编排入口（默认全免登录；--with-xhs 手动补采小红书）
+hotboard.py            # 全网热点汇总总榜（B站 / 抖音 / 微博 / 知乎，去重+分类+多链）
 mc_comment_filter.py   # 小红书评论清洗与日期护栏（--expected-date）
 bili_danmaku.py        # B站热门视频弹幕采集、归一化聚合与去噪
 bili_comments.py       # B站高赞评论采集与推广过滤
@@ -41,11 +43,15 @@ pip install -r requirements.txt
 git clone https://github.com/NanmiCoder/MediaCrawler.git
 pip install -r MediaCrawler/requirements.txt
 
-# 3. 执行每日采集并自动同步上线
-python daily_run.py --keywords "手机"
+# 3. 执行每日采集并自动同步上线（默认 0 登录、0 弹窗）
+python daily_run.py
+
+# 如需手动扫码补采小红书评论
+python daily_run.py --with-xhs --keywords "手机"
 
 # 4. 仅同步当日数据（不推送）或运行自检
-python sync_to_github.py --date 2026-12-19 --no-push
+python sync_to_github.py --date 2026-12-25 --no-push
+python hotboard.py --self-test
 python github_trending.py --self-test
 python sync_to_github.py --self-test
 ```

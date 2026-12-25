@@ -83,8 +83,10 @@ def set_xhs_sort(sort_type: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--keywords", default="手机", help="小红书搜索关键词，逗号分隔")
-    ap.add_argument("--skip-xhs", action="store_true", help="跳过小红书采集")
+    ap.add_argument("--keywords", default="手机", help="小红书搜索关键词，逗号分隔（仅 --with-xhs 时生效）")
+    ap.add_argument("--with-xhs", action="store_true", help="显式启用小红书采集（需人工扫码登录）")
+    ap.add_argument("--skip-xhs", action="store_true", help="兼容旧参数：默认已跳过小红书")
+    ap.add_argument("--skip-hotboard", action="store_true", help="跳过全网热点汇总采集")
     ap.add_argument("--skip-bili", action="store_true", help="跳过B站采集")
     ap.add_argument("--skip-github", action="store_true", help="跳过GitHub Trending采集")
     ap.add_argument("--no-sync", action="store_true", help="采集后不同步GitHub/Pages")
@@ -97,7 +99,16 @@ def main() -> int:
 
     results = {}
 
-    if not args.skip_xhs:
+    if not args.skip_hotboard:
+        ok = run(
+            [PY, str(ROOT / "hotboard.py"),
+             "--per-platform", "25",
+             "-o", str(out_dir / "全网_热点汇总.txt")],
+            ROOT, "全网热点汇总",
+        )
+        results["全网热点汇总"] = ok
+
+    if args.with_xhs and not args.skip_xhs:
         cleanup_zombie_edge()
         today_jsonl = MC_DIR / "data" / "xhs" / "jsonl" / f"search_comments_{today}.jsonl"
         for idx, (mode, sort_type, min_likes, extra) in enumerate((
@@ -127,6 +138,9 @@ def main() -> int:
                 print("[小红书-今日最新] 首轮未完成登录且无当日缓存，跳过第二轮以避免重复等待扫码超时", flush=True)
                 results["小红书-今日最新"] = False
                 break
+
+    if not args.with_xhs or args.skip_xhs:
+        print("[小红书] 默认免登录跳过（如需人工扫码补采，请加 --with-xhs）", flush=True)
 
     if not args.skip_bili:
         ok = run(

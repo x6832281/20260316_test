@@ -25,6 +25,7 @@ GH = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
 REPO_SLUG = "x6832281/20260316_test"
 
 REPORTS = {
+    "hotboard": "全网_热点汇总.txt",
     "xhs_classic": "小红书_经典高赞.txt",
     "xhs_today": "小红书_今日最新.txt",
     "bili_comments": "B站_高赞评论.txt",
@@ -33,7 +34,7 @@ REPORTS = {
 }
 
 SCRIPTS = [
-    "daily_run.py", "mc_comment_filter.py", "bili_danmaku.py", "bili_comments.py",
+    "daily_run.py", "hotboard.py", "mc_comment_filter.py", "bili_danmaku.py", "bili_comments.py",
     "github_trending.py", "sync_to_github.py", "gh_desc_zh.json", "requirements.txt",
 ]
 ASSET_FILES = ["app.css", "app.js", "charts.js"]
@@ -331,6 +332,15 @@ def build_hero_v2(data: dict, date_str: str) -> str:
         )
 
     candidates = []
+    if data.get("hotboard"):
+        hb = data["hotboard"]
+        out.update({
+            "hb_platforms": hb["platforms"],
+            "hb_raw": hb["raw_count"],
+            "hb_count": hb["dedup_count"],
+            "hb_merged": hb["merged_dups"],
+            "hotboard": hb["entries"],
+        })
     if data.get("xhs_classic"):
         for e in data["xhs_classic"]["entries"]:
             candidates.append((e["likes"], e["user"], e["content"], e.get("url", ""), e.get("time", "")))
@@ -357,8 +367,64 @@ def build_hero_v2(data: dict, date_str: str) -> str:
     )
 
 
+def parse_hotboard_text(text: str) -> dict | None:
+    head = re.search(
+        r"平台数: (\d+) \(([^)]*)\) \| 原始条目: (\d+) \| 去重后: (\d+) \| 合并重复: (\d+)",
+        text,
+    )
+    if not head:
+        return None
+    platforms = [p.strip() for p in head.group(2).split(",") if p.strip()]
+    entries = []
+    for block in re.split(r"(?m)^(?=#\d+\s+\[)", text):
+        lines = block.splitlines()
+        if not lines:
+            continue
+        top = re.match(
+            r"^#(\d+)\s+\[([\d.]+)\s*分\]\s+\[([^\]]+)\](\s+\[跨平台共热\])?\s+(.+)$",
+            lines[0].strip(),
+        )
+        if not top:
+            continue
+        summary_m = re.search(r"^\s+摘要:\s*(.+)$", block, re.M)
+        sources = []
+        for sm in re.finditer(r"^\s+↳ 来源:\s*(\S+)\s+#(\d+)\s+\(([^)]*)\)\s*\|\s*(\S+)\s*$", block, re.M):
+            sources.append({
+                "platform": sm.group(1),
+                "rank": int(sm.group(2)),
+                "hot_text": sm.group(3).strip(),
+                "url": sm.group(4).strip(),
+            })
+        if not sources:
+            continue
+        entries.append({
+            "rank": int(top.group(1)),
+            "score": float(top.group(2)),
+            "category": html.unescape(top.group(3).strip()),
+            "cross_platform": bool(top.group(4)) or len(sources) > 1,
+            "title": html.unescape(top.group(5).strip()),
+            "summary": html.unescape(summary_m.group(1).strip()) if summary_m else "",
+            "sources": sources,
+            "primary_url": sources[0]["url"],
+        })
+    if not entries:
+        return None
+    return {
+        "platforms": platforms,
+        "raw_count": int(head.group(3)),
+        "dedup_count": int(head.group(4)),
+        "merged_dups": int(head.group(5)),
+        "entries": entries,
+    }
+
+
+def parse_hotboard(path: Path) -> dict | None:
+    return parse_hotboard_text(path.read_text(encoding="utf-8-sig")) if path.exists() else None
+
+
 def parse_day_reports(day_dir: Path) -> dict:
     parsers = {
+        "hotboard": parse_hotboard,
         "xhs_classic": parse_xhs,
         "xhs_today": parse_xhs,
         "bili_comments": parse_bili_comments,
@@ -379,6 +445,15 @@ def build_issue_payload(data: dict, zh: dict, date_str: str, base_obj: dict | No
     out["date"] = date_str
     out["weekday"] = weekday_cn(date_str)
 
+    if data.get("hotboard"):
+        hb = data["hotboard"]
+        out.update({
+            "hb_platforms": hb["platforms"],
+            "hb_raw": hb["raw_count"],
+            "hb_count": hb["dedup_count"],
+            "hb_merged": hb["merged_dups"],
+            "hotboard": hb["entries"],
+        })
     if data.get("xhs_classic"):
         xc = data["xhs_classic"]
         out.update({"xhs_total": xc["total"], "xhs_selected": xc["selected"], "xhs_min_likes": xc["min_likes"], "xhs": xc["entries"]})
@@ -432,6 +507,7 @@ def export_archive_issues(
         index.append({
             "date": d,
             "weekday": weekday_cn(d),
+            "hb": len(payload.get("hotboard") or []),
             "xhs": len(payload.get("xhs") or []),
             "bili": len(payload.get("bili") or []),
             "dm": int(payload.get("dm_total") or 0),
@@ -555,6 +631,18 @@ def run_self_test() -> int:
         assert mcf.resolve_comments_path(None, "2026-12-19", False, d) is None
         assert mcf.resolve_comments_path(None, "2026-12-19", True, d) is not None
 
+    sample_hb = (
+        "平台数: 4 (B站, 抖音, 微博, 知乎) | 原始条目: 85 | 去重后: 78 | 合并重复: 7 | 生成时间: 2026-12-25 18:00:00\n\n"
+        "#1  [100.0 分]  [文娱影视] [跨平台共热]  后会友期大结局\n"
+        "    摘要: 两平台共同讨论\n"
+        "    ↳ 来源: 微博 #1 (热榜 #1) | https://s.weibo.com/weibo?q=test\n"
+        "    ↳ 来源: 知乎 #3 (311 万热度) | https://www.zhihu.com/question/123\n"
+    )
+    hb = parse_hotboard_text(sample_hb)
+    assert hb and hb["dedup_count"] == 78 and hb["merged_dups"] == 7
+    assert hb["entries"][0]["cross_platform"] and len(hb["entries"][0]["sources"]) == 2
+    assert hb["entries"][0]["sources"][1]["platform"] == "知乎"
+
     # 验证往期归档导出与过期清理
     with tempfile.TemporaryDirectory() as td:
         base = Path(td)
@@ -621,6 +709,8 @@ def main() -> int:
             pass
 
     parts = []
+    if data["hotboard"]:
+        parts.append(f"全网热点 {data['hotboard']['dedup_count']} 条(合并{data['hotboard']['merged_dups']}组)")
     if data["xhs_classic"]:
         parts.append(f"小红书经典 {data['xhs_classic']['selected']} 条")
     if data["xhs_today"]:

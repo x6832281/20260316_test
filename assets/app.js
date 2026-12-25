@@ -166,7 +166,10 @@
     onlyCn: false,
     onlyImg: false,
     onlyFav: false,
-    ghSort: 'mix'
+    ghSort: 'mix',
+    hbCat: '全部',
+    hbPlat: '全部',
+    hbExpanded: false
   };
 
   function toggleFav(repo) {
@@ -305,7 +308,14 @@
     var xhsCnt = (D.xhs || []).length;
     var biliCnt = (D.bili || []).length;
     var cmtLbl = (xhsCnt && biliCnt) ? '精选热评（' + xhsCnt + '+' + biliCnt + '）' : (biliCnt ? 'B站高赞热评入选' : '小红书高赞入选');
-    var sumItems = [
+    var hbCnt = (D.hotboard || []).length;
+    var hbPlatCnt = (D.hb_platforms && D.hb_platforms.length) ? D.hb_platforms.length : 4;
+    var sumItems = hbCnt > 0 ? [
+      { v: String(hbCnt), l: '全网去重热点（' + hbPlatCnt + ' 平台）' },
+      { v: repos.length ? String(D.gh_count || repos.length) : '—', l: '今日收录开源项目' },
+      { v: repos.length ? String(hgTotal) : '—', l: 'HelloGitHub 交叉收录' },
+      { v: hasDm ? Number(D.dm_total || 0).toLocaleString() : '—', l: 'B站去噪弹幕样本' }
+    ] : [
       { v: repos.length ? String(D.gh_count || repos.length) : '—', l: '今日收录开源项目' },
       { v: repos.length ? String(hgTotal) : '—', l: 'HelloGitHub 交叉收录' },
       { v: hasDm ? Number(D.dm_total || 0).toLocaleString() : '—', l: 'B站去噪弹幕样本' },
@@ -315,6 +325,105 @@
       return '<div><span class="sum-val">' + esc(it.v) + '</span><span class="sum-lbl">' + esc(it.l) + '</span></div>';
     }).join('');
     if (sec) sec.hidden = false;
+  }
+
+  function renderHotboard() {
+    var sec = document.getElementById('sec-hotboard');
+    if (!sec) return;
+    var q = state.query.trim().toLowerCase();
+    var all = D.hotboard || [];
+    var subEl = document.getElementById('hb-sub');
+    var cntEl = document.getElementById('hb-count');
+    var catPills = document.getElementById('hb-cat-pills');
+    var platSel = document.getElementById('hb-plat-select');
+    var resetBtn = document.getElementById('hb-reset-btn');
+    var grid = document.getElementById('hb-grid');
+    var moreBtn = document.getElementById('hb-more');
+    var toolbar = document.getElementById('hb-toolbar');
+
+    if (!all.length) {
+      if (toolbar) toolbar.hidden = true;
+      if (cntEl) cntEl.textContent = '本期未收录';
+      if (subEl) subEl.textContent = D.date + ' 尚未启用全网热点汇总采集（切换至最新期号查看）。';
+      grid.innerHTML = '<p class="empty-block" style="grid-column:1/-1">本期归档无跨平台热点汇总记录。</p>';
+      moreBtn.hidden = true;
+      return;
+    }
+
+    if (toolbar) toolbar.hidden = false;
+    var plats = (D.hb_platforms && D.hb_platforms.length) ? D.hb_platforms.join('、') : 'B站、抖音、微博、知乎';
+    var mergedN = D.hb_merged || 0;
+    var rawN = D.hb_raw || all.length;
+    if (subEl) subEl.textContent = '汇总 ' + plats + '（原始 ' + rawN + ' 条，自动去重 ' + mergedN + ' 组同题，保留全部直达链接）';
+
+    var catFreq = {};
+    all.forEach(function (it) { catFreq[it.category] = (catFreq[it.category] || 0) + 1; });
+    var catOrder = ['全部'].concat(Object.keys(catFreq).sort(function (a, b) {
+      if (a === '综合热点') return 1;
+      if (b === '综合热点') return -1;
+      return catFreq[b] - catFreq[a];
+    }));
+    if (catOrder.indexOf(state.hbCat) === -1) state.hbCat = '全部';
+    catPills.innerHTML = catOrder.map(function (c) {
+      var n = c === '全部' ? all.length : catFreq[c];
+      return '<button type="button" class="pill-btn" aria-pressed="' + (c === state.hbCat) + '" data-hb-cat="' + esc(c) + '">' + esc(c) + ' (' + n + ')</button>';
+    }).join('');
+    catPills.querySelectorAll('[data-hb-cat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.hbCat = btn.getAttribute('data-hb-cat');
+        state.hbExpanded = false;
+        renderHotboard();
+      });
+    });
+
+    if (platSel) platSel.value = state.hbPlat;
+
+    var list = all.filter(function (it) {
+      if (state.hbCat !== '全部' && it.category !== state.hbCat) return false;
+      if (state.hbPlat === '跨平台' && !it.cross_platform) return false;
+      if (state.hbPlat !== '全部' && state.hbPlat !== '跨平台') {
+        if (!(it.sources || []).some(function (s) { return s.platform === state.hbPlat; })) return false;
+      }
+      if (!q) return true;
+      var hay = [it.title, it.summary || '', it.category || ''].concat((it.sources || []).map(function (s) { return s.platform; })).join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    var hasActive = Boolean(q) || state.hbCat !== '全部' || state.hbPlat !== '全部';
+    if (resetBtn) resetBtn.hidden = !hasActive;
+    if (cntEl) cntEl.textContent = hasActive ? (list.length + ' / ' + all.length + ' 条') : (all.length + ' 条');
+
+    if (!list.length) {
+      grid.innerHTML = '<p class="empty-block" style="grid-column:1/-1">当前筛选条件下无匹配热点。</p>';
+      moreBtn.hidden = true;
+      return;
+    }
+
+    var shown = (state.hbExpanded || hasActive) ? list : list.slice(0, 16);
+    grid.innerHTML = shown.map(function (it) {
+      var srcsHtml = (it.sources || []).map(function (s) {
+        var cls = it.cross_platform ? 'hb-src-link is-cross' : 'hb-src-link';
+        return '<a class="' + cls + '" href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.hot_text || '') + '">' + esc(s.platform) + ' #' + s.rank + '</a>';
+      }).join('');
+      return '<article class="hb-row">' +
+        '<div class="hb-top">' +
+          '<a class="hb-title" href="' + esc(it.primary_url || ((it.sources || [])[0] || {}).url || '#') + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' +
+          '<span class="hb-score' + (it.cross_platform ? ' is-cross' : '') + '">' + (it.cross_platform ? '共热 ' : '') + Number(it.score || 0).toFixed(0) + '</span>' +
+        '</div>' +
+        (it.summary ? '<p class="hb-sum">' + esc(it.summary) + '</p>' : '') +
+        '<div class="hb-foot">' +
+          '<span class="rr-tag is-cat">' + esc(it.category) + '</span>' +
+          srcsHtml +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    if (!hasActive && list.length > 16) {
+      moreBtn.hidden = false;
+      moreBtn.textContent = state.hbExpanded ? '收起至前 16 条热点' : '展开全部 ' + list.length + ' 条热点';
+    } else {
+      moreBtn.hidden = true;
+    }
   }
 
   function renderVoices() {
@@ -386,7 +495,7 @@
     if (noteEl) {
       if (isBili && !(D.xhs || []).length) {
         noteEl.hidden = false;
-        noteEl.textContent = '小红书说明：' + D.date + ' 尚未完成扫码登录，本期诚实保留空态，未混入昨日旧评论。';
+        noteEl.textContent = '小红书说明：' + D.date + ' 默认免登录跳过小红书采集，如需人工补采可加 --with-xhs，未混入昨日旧评论。';
       } else {
         noteEl.hidden = true;
       }
@@ -599,6 +708,10 @@
       var el = document.getElementById(id);
       if (el) el.setAttribute('aria-pressed', 'false');
     });
+    state.hbCat = '全部';
+    state.hbPlat = '全部';
+    state.hbExpanded = false;
+    renderHotboard();
     renderVoices();
     renderDanmakuBars();
     renderDirectory();
@@ -611,6 +724,7 @@
     var picks = pickCoverAndGallery(repos);
     renderHeaderAndHero(repos, picks);
     renderGalleryAndSummary(repos, picks);
+    renderHotboard();
     renderVoices();
     renderDanmakuBars();
     renderDirectory();
@@ -637,6 +751,9 @@
     state.dmExpanded = false;
     state.dmSelected = '';
     state.ghExpanded = false;
+    state.hbCat = '全部';
+    state.hbPlat = '全部';
+    state.hbExpanded = false;
     var insp = document.getElementById('dm-inspect');
     if (insp) insp.textContent = '点击任意词条查看跨视频累计频次';
     renderAll();
@@ -674,10 +791,18 @@
   // 事件绑定
   document.getElementById('global-search').addEventListener('input', function (e) {
     state.query = e.target.value;
+    renderHotboard();
     renderVoices();
     renderDanmakuBars();
     renderDirectory();
   });
+
+  var hbPlatSel = document.getElementById('hb-plat-select');
+  if (hbPlatSel) hbPlatSel.addEventListener('change', function () { state.hbPlat = this.value; state.hbExpanded = false; renderHotboard(); });
+  var hbMoreBtn = document.getElementById('hb-more');
+  if (hbMoreBtn) hbMoreBtn.addEventListener('click', function () { state.hbExpanded = !state.hbExpanded; renderHotboard(); });
+  var hbResetBtn = document.getElementById('hb-reset-btn');
+  if (hbResetBtn) hbResetBtn.addEventListener('click', function () { state.hbCat = '全部'; state.hbPlat = '全部'; state.hbExpanded = false; renderHotboard(); });
 
   document.addEventListener('keydown', function (e) {
     var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -689,6 +814,7 @@
       if (e.target.value) {
         e.target.value = '';
         state.query = '';
+        renderHotboard();
         renderVoices();
         renderDanmakuBars();
         renderDirectory();
