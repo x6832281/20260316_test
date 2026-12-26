@@ -41,6 +41,12 @@ ASSET_FILES = ["app.css", "app.js", "charts.js"]
 ARCHIVE_MAX_DAYS = 30
 DATE_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
+ADULT_UNCENSORED_RE = re.compile(
+    r"(?:\b(?:hentai|porn|nsfw|onlyfans|nude|xxx|erotic|jav|uncensored|r18|abliterated|ai[- ]girlfriend|ai[- ]waifu)\b"
+    r"|(?<!\w)18\+(?!\w)|\(18\+\)|\badult[\s\-]+(?:content|only|ai|image|video|game|18|site)\b|\bfor\s+adults\b"
+    r"|成人向|无审查|未审查|18禁|里番|涩图|色情)",
+    re.I,
+)
 
 
 def esc(s) -> str:
@@ -203,6 +209,8 @@ def parse_github_text(text: str) -> dict | None:
         topics = [x.strip() for x in topics_m.group(1).split(",") if x.strip()] if topics_m else []
         desc_val = html.unescape(desc_m.group(1).strip()) if desc_m else ""
         has_cn = ("中文支持" in feat_str) or bool(re.search(r"[\u4e00-\u9fff]", desc_val))
+        blob = " ".join([top.group(2), desc_val, " ".join(topics)])
+        is_adult = ("18+ / 无审查" in feat_str) or bool(ADULT_UNCENSORED_RE.search(blob))
         spark = [int(x) for x in spark_m.group(1).split(",") if x.isdigit()] if spark_m else []
 
         entries.append({
@@ -221,6 +229,7 @@ def parse_github_text(text: str) -> dict | None:
             "pushed": pushed_m.group(1) if pushed_m else "",
             "license": lic_m.group(1).strip() if lic_m else "",
             "is_new_entry": "新入榜" in dyn_str,
+            "is_adult": is_adult,
             "star_delta": int(sdelta_m.group(1)) if sdelta_m else 0,
             "streak_days": int(streak_m.group(1)) if streak_m else 1,
             "rank_delta": int(rdelta_m.group(1)) if rdelta_m else 0,
@@ -279,7 +288,7 @@ def hero_score(likes: int, text: str, time_str: str, date_str: str) -> float:
 
 
 def build_hero_v2(data: dict, date_str: str) -> str:
-    gh_entries = (data.get("github") or {}).get("entries") or []
+    gh_entries = [r for r in ((data.get("github") or {}).get("entries") or []) if not r.get("is_adult")]
     if gh_entries:
         def cover_score(r: dict) -> float:
             has_img = 1000 if r.get("image_url") else 0
@@ -332,15 +341,6 @@ def build_hero_v2(data: dict, date_str: str) -> str:
         )
 
     candidates = []
-    if data.get("hotboard"):
-        hb = data["hotboard"]
-        out.update({
-            "hb_platforms": hb["platforms"],
-            "hb_raw": hb["raw_count"],
-            "hb_count": hb["dedup_count"],
-            "hb_merged": hb["merged_dups"],
-            "hotboard": hb["entries"],
-        })
     if data.get("xhs_classic"):
         for e in data["xhs_classic"]["entries"]:
             candidates.append((e["likes"], e["user"], e["content"], e.get("url", ""), e.get("time", "")))
@@ -348,6 +348,24 @@ def build_hero_v2(data: dict, date_str: str) -> str:
         for e in data["bili_comments"]["entries"]:
             candidates.append((e["likes"], e["user"], e["content"], e.get("url", ""), e.get("time", "")))
     if not candidates:
+        hb_entries = (data.get("hotboard") or {}).get("entries") or []
+        if hb_entries:
+            h0 = hb_entries[0]
+            btn = f'<a class="btn-solid" href="{html.escape(h0["primary_url"], quote=True)}" target="_blank" rel="noopener">查看原文</a>' if h0.get("primary_url") else ""
+            sub = h0.get("summary") or f"所属分类：{h0.get('category', '综合热点')}。"
+            return (
+                '  <section class="lead-section" id="hero-spread">\n'
+                '    <div class="wrap lead-grid">\n'
+                '      <div>\n'
+                '        <div class="lead-kicker">今日全网焦点</div>\n'
+                f'        <h1 class="lead-title">{esc(h0["title"])}</h1>\n'
+                f'        <p class="lead-sub">{esc(sub)}</p>\n'
+                f'        <div class="lead-actions">{btn}</div>\n'
+                '      </div>\n'
+                f'      <div class="lead-frame"><div class="typo-cover"><div class="tc-top"><span>{esc(date_str)}</span><span>{esc(h0.get("category", "热点"))}</span></div><div class="tc-name">热度 {h0.get("score", 0):.0f}</div></div></div>\n'
+                '    </div>\n'
+                '  </section>'
+            )
         raise ValueError("无可用头条数据")
     likes, user, raw_text, url, _ = max(candidates, key=lambda c: hero_score(c[0], c[2], c[4], date_str))
     text = clean_display_comment(raw_text) or raw_text
@@ -468,8 +486,10 @@ def build_issue_payload(data: dict, zh: dict, date_str: str, base_obj: dict | No
         out.update({"dm_videos": dm["videos"], "dm_total": dm["total"], "danmaku": dm["entries"]})
     if data.get("github"):
         gh = data["github"]
-        out["gh_count"] = gh["count"]
-        out["github"] = [dict(e, desc_zh=zh.get(e["repo"], "")) for e in gh["entries"]]
+        gh_items = [dict(e, desc_zh=zh.get(e["repo"], "")) for e in gh["entries"]]
+        out["gh_count"] = sum(1 for e in gh_items if not e.get("is_adult"))
+        out["gh_adult_count"] = sum(1 for e in gh_items if e.get("is_adult"))
+        out["github"] = gh_items
     return out
 
 
@@ -511,7 +531,8 @@ def export_archive_issues(
             "xhs": len(payload.get("xhs") or []),
             "bili": len(payload.get("bili") or []),
             "dm": int(payload.get("dm_total") or 0),
-            "gh": len(payload.get("github") or []),
+            "gh": sum(1 for e in (payload.get("github") or []) if not e.get("is_adult")),
+            "gh_adult": sum(1 for e in (payload.get("github") or []) if e.get("is_adult")),
         })
 
     for stale in out_dir.glob("*.js"):
@@ -643,6 +664,17 @@ def run_self_test() -> int:
     assert hb["entries"][0]["cross_platform"] and len(hb["entries"][0]["sources"]) == 2
     assert hb["entries"][0]["sources"][1]["platform"] == "知乎"
 
+    # 回归测试：无 GitHub 时 build_hero_v2 搭配 hotboard 不得抛出 NameError，且成人/无审查项不进入封面
+    hero_no_gh = build_hero_v2({"hotboard": hb, "bili_comments": bc}, "2026-12-26")
+    assert "Tester" in hero_no_gh
+    hero_hb_only = build_hero_v2({"hotboard": hb}, "2026-12-26")
+    assert "后会友期大结局" in hero_hb_only
+    adult_gh = {"count": 1, "entries": [dict(gh["entries"][0], repo="x/uncensored-demo", is_adult=True, desc="Uncensored AI (18+)")]}
+    hero_adult_skip = build_hero_v2({"hotboard": hb, "github": adult_gh}, "2026-12-26")
+    assert "uncensored-demo" not in hero_adult_skip and "后会友期大结局" in hero_adult_skip
+    assert not ADULT_UNCENSORED_RE.search("patch-gg/pixelfx JavaScript pixel library")
+    assert ADULT_UNCENSORED_RE.search("cvhris144/uncensored-ai-photo-video-generators adults (18+)")
+
     # 验证往期归档导出与过期清理
     with tempfile.TemporaryDirectory() as td:
         base = Path(td)
@@ -679,8 +711,12 @@ def main() -> int:
     data = parse_day_reports(daily_dir)
 
     missing = [REPORTS[k] for k, v in data.items() if v is None]
+    xhs_only = set(missing) <= {REPORTS["xhs_classic"], REPORTS["xhs_today"]}
     if missing:
-        print(f"警告: 缺少/无法解析 {len(missing)} 份日报: {', '.join(missing)}（对应板块留空）")
+        if xhs_only:
+            print(f"提示: 小红书已按默认免登录模式留空（{', '.join(missing)}）")
+        else:
+            print(f"警告: 缺少/无法解析 {len(missing)} 份日报: {', '.join(missing)}（对应板块留空）")
 
     idx_path = REPO / "index.html"
     text = idx_path.read_text(encoding="utf-8")
@@ -702,7 +738,7 @@ def main() -> int:
         data_js = '<script id="daily-data">\n' + build_daily_data_js(data, zh, args.date, text, archive_index) + "\n</script>"
         text = replace_anchor(text, "DATA", data_js)
 
-    if "<!-- SYNC:HERO -->" in text and (data["github"] or data["xhs_classic"] or data["bili_comments"]):
+    if "<!-- SYNC:HERO -->" in text and (data["github"] or data["xhs_classic"] or data["bili_comments"] or data["hotboard"]):
         try:
             text = replace_anchor(text, "HERO", build_hero_v2(data, args.date))
         except ValueError:
@@ -720,7 +756,9 @@ def main() -> int:
     if data["danmaku"]:
         parts.append(f"弹幕 {data['danmaku']['total']:,} 条")
     if data["github"]:
-        parts.append(f"GitHub {data['github']['count']} 项目")
+        gh_main = sum(1 for e in data["github"]["entries"] if not e.get("is_adult"))
+        gh_adult = sum(1 for e in data["github"]["entries"] if e.get("is_adult"))
+        parts.append(f"GitHub {gh_main} 项目" + (f"(另18+/无审查 {gh_adult})" if gh_adult else ""))
     if archive_index is not None:
         parts.append(f"归档 {len(archive_index)} 期")
     summary = " / ".join(parts) if parts else "无新数据"
@@ -774,8 +812,16 @@ def main() -> int:
         return 1
     ok, out = run_git("push", "origin", "main")
     if not ok:
-        print(f"git push 失败: {out}")
-        return 1
+        if any(k in out.lower() for k in ("non-fast-forward", "fetch first", "rejected")):
+            print("远端有新提交，尝试 pull --rebase 后重试推送…")
+            rok, rout = run_git("pull", "--rebase", "origin", "main")
+            if rok:
+                ok, out = run_git("push", "origin", "main")
+            else:
+                out = f"rebase 失败: {rout}"
+        if not ok:
+            print(f"git push 失败: {out}")
+            return 1
     print(f"已推送: {msg}")
 
     if Path(GH).exists():

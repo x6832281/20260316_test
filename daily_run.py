@@ -178,11 +178,12 @@ def main() -> int:
     ok_all = all(results.values()) if results else False
     print(f"整体状态: {'全部成功' if ok_all else '存在失败项'}")
 
+    sync_ok = True
     if not args.no_sync and any(results.values()):
-        run([PY, str(ROOT / "sync_to_github.py"), "--date", today],
-            ROOT, "同步GitHub/Pages", timeout=300)
+        sync_ok = run([PY, str(ROOT / "sync_to_github.py"), "--date", today],
+                      ROOT, "同步GitHub/Pages", timeout=300)
 
-    return 0 if ok_all else 1
+    return 0 if (ok_all and sync_ok) else 1
 
 
 if __name__ == "__main__":

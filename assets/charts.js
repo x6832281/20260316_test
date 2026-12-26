@@ -31,10 +31,15 @@
     });
     merged.sort(function (a, b) { return b.value - a.value; });
 
+    var ADULT_RE = /(?:\b(?:hentai|porn|nsfw|onlyfans|nude|xxx|erotic|jav|uncensored|r18|abliterated|ai[- ]girlfriend|ai[- ]waifu)\b|(?<!\w)18\+(?!\w)|\(18\+\)|\badult[\s\-]+(?:content|only|ai|image|video|game|18|site)\b|\bfor\s+adults\b|成人向|无审查|未审查|18禁|里番|涩图|色情)/i;
     return {
       top10: merged.slice(0, 10).reverse(),
       dm12: (dd.danmaku || []).slice(0, 12).map(function (d) { return { name: d.text, value: d.count }; }),
-      ghList: (dd.github || []).slice()
+      ghList: (dd.github || []).filter(function (g) {
+        if (g.is_adult) return false;
+        var hay = [g.repo || '', g.title_zh || '', g.desc || ''].concat(g.topics || []).join(' ');
+        return !ADULT_RE.test(hay);
+      })
     };
   }
 

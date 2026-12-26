@@ -196,10 +196,16 @@ button, input, select { font-family: inherit; color: inherit; }
 .typo-cover.is-sm .tc-stats strong { font-size: 15px; }
 
 /* 通用区块标题 */
-.gallery-section, .hotboard-section, .voices-section, .charts-section, .directory-section {
+.gallery-section, .hotboard-section, .voices-section, .charts-section, .directory-section, .adult-section {
   padding: 58px 0; border-bottom: 1px solid var(--line);
 }
-.directory-section { border-bottom: none; }
+.adult-section { border-bottom: none; background: color-mix(in srgb, var(--subtle) 42%, var(--bg)); }
+.adult-notice {
+  font-size: 13px; color: var(--muted); line-height: 1.6;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line); background: var(--elevated);
+  margin-bottom: 8px;
+}
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
 .sec-head.compact { align-items: center; margin-bottom: 20px; }
 .sec-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.3; }
@@ -348,6 +354,8 @@ button, input, select { font-family: inherit; color: inherit; }
 }
 .pill-btn:hover { color: var(--text); border-color: var(--line-strong); }
 .pill-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.pill-btn.is-adult { border-color: color-mix(in srgb, var(--xhs) 34%, transparent); color: var(--xhs); }
+.pill-btn.is-adult[aria-pressed="true"] { background: var(--xhs); border-color: var(--xhs); color: #FFFFFF; }
 
 .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; }
 .ctrl-sel {
@@ -404,6 +412,8 @@ button, input, select { font-family: inherit; color: inherit; }
 .rr-tag { font-size: 11.5px; padding: 1px 7px; border-radius: 99px; background: var(--subtle); color: var(--muted); }
 .rr-tag.is-new { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
 .rr-tag.is-hg { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.rr-tag.is-adult { background: color-mix(in srgb, var(--xhs) 12%, transparent); color: var(--xhs); font-weight: 600; }
+.rr-tag.is-warn { background: color-mix(in srgb, var(--hn) 14%, transparent); color: var(--hn); font-weight: 500; }
 .rr-expand-btn { border: none; background: transparent; color: var(--accent); font-size: 12.5px; font-weight: 500; cursor: pointer; padding: 0; }
 .rr-expand-btn:hover { text-decoration: underline; }
 .rr-foot a:hover { color: var(--accent); }
@@ -439,7 +449,7 @@ button, input, select { font-family: inherit; color: inherit; }
   .brand-date { display: none; }
   .mobile-hide { display: none; }
   .lead-section { padding: 32px 0 40px; }
-  .gallery-section, .hotboard-section, .voices-section, .charts-section, .directory-section { padding: 40px 0; }
+  .gallery-section, .hotboard-section, .voices-section, .charts-section, .directory-section, .adult-section { padding: 40px 0; }
   .summary-band { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 20px; gap: 16px; }
   .bar-row { grid-template-columns: 80px 1fr 42px; }
   .tweaks-panel { position: fixed; top: 64px; right: 16px; left: 16px; width: auto; }

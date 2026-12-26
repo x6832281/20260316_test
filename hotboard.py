@@ -10,6 +10,7 @@ import argparse
 import math
 import re
 import sys
+import time
 import unicodedata
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -17,6 +18,12 @@ from pathlib import Path
 from urllib.parse import quote
 
 import httpx
+
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 
 PLATFORMS = [
     ("bilibili", "B站"),
@@ -232,11 +239,25 @@ def rank_base_score(rank: int) -> float:
     return round(100.0 / (1.0 + 0.08 * max(0, rank - 1)), 1)
 
 
+def http_get_json(client: httpx.Client, url: str, *, params: dict | None = None, headers: dict | None = None, timeout: int = 12, retries: int = 2) -> dict:
+    last_exc: Exception | None = None
+    for attempt in range(retries + 1):
+        try:
+            r = client.get(url, params=params, headers=headers, timeout=timeout)
+            if r.status_code != 200:
+                raise RuntimeError(f"HTTP {r.status_code}")
+            return r.json()
+        except Exception as exc:
+            last_exc = exc
+            if attempt < retries and isinstance(exc, (httpx.TransportError, ValueError)):
+                time.sleep(1.2 * (attempt + 1))
+                continue
+            break
+    raise RuntimeError(str(last_exc))
+
+
 def fetch_uapis_platform(client: httpx.Client, api_type: str, label: str, limit: int = 25) -> list[dict]:
-    r = client.get(f"https://uapis.cn/api/v1/misc/hotboard", params={"type": api_type}, timeout=12)
-    if r.status_code != 200:
-        raise RuntimeError(f"HTTP {r.status_code}")
-    data = r.json()
+    data = http_get_json(client, "https://uapis.cn/api/v1/misc/hotboard", params={"type": api_type})
     if not is_fresh_iso(str(data.get("update_time") or "")):
         raise RuntimeError(f"数据已过期: {data.get('update_time')}")
     items = []
@@ -278,12 +299,70 @@ def fetch_uapis_platform(client: httpx.Client, api_type: str, label: str, limit:
     return items
 
 
-def fetch_zhihu_direct(client: httpx.Client, limit: int = 25) -> list[dict]:
-    r = client.get("https://api.zhihu.com/topstory/hot-lists/total", params={"limit": limit}, timeout=12)
-    if r.status_code != 200:
-        raise RuntimeError(f"HTTP {r.status_code}")
+def parse_weibo_direct_payload(data: dict, limit: int = 25) -> list[dict]:
+    if data.get("ok") != 1:
+        raise RuntimeError(f"ok={data.get('ok')}")
+    rows = (data.get("data") or {}).get("realtime") or []
     items = []
-    for idx, row in enumerate((r.json().get("data") or [])[:limit], 1):
+    for row in rows:
+        if row.get("is_ad") or row.get("is_gov") or row.get("is_top"):
+            continue
+        title = clean_text(row.get("word") or row.get("note") or "")
+        if not title:
+            continue
+        rank = len(items) + 1
+        raw_hot = str(row.get("raw_hot") or row.get("num") or "").strip()
+        hot_text = format_hot_value(raw_hot, "微博") if raw_hot else f"热榜 #{rank}"
+        items.append({
+            "platform": "微博",
+            "rank": rank,
+            "title": title,
+            "url": make_search_url("微博", title),
+            "hot_text": hot_text,
+            "summary": clean_text(row.get("category") or "", 40),
+            "tname": "",
+            "base_score": rank_base_score(rank),
+        })
+        if len(items) >= limit:
+            break
+    return items
+
+
+def fetch_weibo_direct(client: httpx.Client, limit: int = 25) -> list[dict]:
+    data = http_get_json(client, "https://weibo.com/ajax/side/hotSearch", headers={"Referer": "https://weibo.com/"})
+    return parse_weibo_direct_payload(data, limit)
+
+
+def fetch_douyin_direct(client: httpx.Client, limit: int = 25) -> list[dict]:
+    data = http_get_json(client, "https://www.douyin.com/aweme/v1/web/hot/search/list/", headers={"Referer": "https://www.douyin.com/"})
+    rows = (data.get("data") or {}).get("word_list") or []
+    items = []
+    for row in rows:
+        title = clean_text(row.get("word") or "")
+        if not title:
+            continue
+        rank = len(items) + 1
+        raw_hot = str(row.get("hot_value") or "").strip()
+        hot_text = format_hot_value(raw_hot, "抖音") if raw_hot else f"热榜 #{rank}"
+        items.append({
+            "platform": "抖音",
+            "rank": rank,
+            "title": title,
+            "url": make_search_url("抖音", title),
+            "hot_text": hot_text,
+            "summary": "",
+            "tname": "",
+            "base_score": rank_base_score(rank),
+        })
+        if len(items) >= limit:
+            break
+    return items
+
+
+def fetch_zhihu_direct(client: httpx.Client, limit: int = 25) -> list[dict]:
+    data = http_get_json(client, "https://api.zhihu.com/topstory/hot-lists/total", params={"limit": limit}, headers={"Referer": "https://www.zhihu.com/"})
+    items = []
+    for idx, row in enumerate((data.get("data") or [])[:limit], 1):
         tgt = row.get("target") or {}
         title = clean_text(tgt.get("title") or "")
         if not title:
@@ -306,10 +385,7 @@ def fetch_zhihu_direct(client: httpx.Client, limit: int = 25) -> list[dict]:
 
 
 def fetch_bili_direct(client: httpx.Client, limit: int = 25) -> list[dict]:
-    r = client.get("https://api.bilibili.com/x/web-interface/ranking/v2", params={"rid": 0, "type": "all"}, timeout=12)
-    if r.status_code != 200:
-        raise RuntimeError(f"HTTP {r.status_code}")
-    d = r.json()
+    d = http_get_json(client, "https://api.bilibili.com/x/web-interface/ranking/v2", params={"rid": 0, "type": "all"})
     if d.get("code") != 0:
         raise RuntimeError(f"code={d.get('code')}")
     items = []
@@ -400,10 +476,12 @@ def format_report(results: list[dict], raw_count: int, merged_dups: int, active_
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     cat_cnt = Counter(r["category"] for r in results)
     cat_summary = " / ".join(f"{k}({v})" for k, v in cat_cnt.most_common())
+    cross_cnt = sum(1 for r in results if r["cross_platform"])
+    same_cnt = max(0, merged_dups - cross_cnt)
     lines = [
         "=" * 60,
         "全网热点汇总总榜（B站 / 抖音 / 微博 / 知乎 · 免登录去重）",
-        f"平台数: {len(active_platforms)} ({', '.join(active_platforms)}) | 原始条目: {raw_count} | 去重后: {len(results)} | 合并重复: {merged_dups} | 生成时间: {now}",
+        f"平台数: {len(active_platforms)} ({', '.join(active_platforms)}) | 原始条目: {raw_count} | 去重后: {len(results)} | 合并重复: {merged_dups}（跨平台共热 {cross_cnt} / 同平台去重 {same_cnt}） | 生成时间: {now}",
         f"分类分布: {cat_summary}",
         "=" * 60,
         "",
@@ -436,6 +514,15 @@ def run_self_test() -> int:
     assert any(r["category"] == "财经商业" for r in merged)
     assert not is_fresh_iso("2026-10-27T07:16:45.661Z", 48)
     assert not is_same_topic("查看你的抖音2026年度回忆", "京东2026年年终奖发放计划通知")
+    wb_sample = {
+        "ok": 1,
+        "data": {"realtime": [
+            {"word": "广告词条", "num": 999999, "is_ad": 1},
+            {"word": "AI开源新进展", "num": 500000},
+        ]},
+    }
+    wb_parsed = parse_weibo_direct_payload(wb_sample, 10)
+    assert len(wb_parsed) == 1 and wb_parsed[0]["title"] == "AI开源新进展"
     print("hotboard self-test passed")
     return 0
 
@@ -452,21 +539,26 @@ def main() -> int:
 
     raw_items: list[dict] = []
     active_platforms: list[str] = []
+    direct_fetchers = {
+        "B站": fetch_bili_direct,
+        "抖音": fetch_douyin_direct,
+        "微博": fetch_weibo_direct,
+        "知乎": fetch_zhihu_direct,
+    }
     with httpx.Client(headers=UA_HEADERS, follow_redirects=True) as client:
         for api_type, label in PLATFORMS:
             got: list[dict] = []
             try:
-                got = fetch_uapis_platform(client, api_type, label, args.per_platform)
-                print(f"[{label}] 获取 {len(got)} 条（uapis）", flush=True)
+                got = direct_fetchers[label](client, args.per_platform)
+                if not got:
+                    raise RuntimeError("返回为空")
+                print(f"[{label}] 获取 {len(got)} 条（直连）", flush=True)
             except Exception as exc:
-                print(f"[{label}] uapis 失败({exc})，尝试备源…", flush=True)
+                print(f"[{label}] 直连失败({exc})，尝试 uapis 备源…", flush=True)
                 try:
-                    if label == "知乎":
-                        got = fetch_zhihu_direct(client, args.per_platform)
-                    elif label == "B站":
-                        got = fetch_bili_direct(client, args.per_platform)
+                    got = fetch_uapis_platform(client, api_type, label, args.per_platform)
                     if got:
-                        print(f"[{label}] 备源成功获取 {len(got)} 条", flush=True)
+                        print(f"[{label}] 备源成功获取 {len(got)} 条（uapis）", flush=True)
                 except Exception as exc2:
                     print(f"[{label}] 备源失败: {exc2}", flush=True)
             if got:

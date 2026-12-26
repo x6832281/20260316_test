@@ -10,6 +10,15 @@
 
   var EMOTE_RE = /\[[^\[\]]{1,20}\]/g;
   var FRESH_BUCKETS = { '7天新锐': 1, '14天潜质': 1, '30天黑马': 1, '效率自托管': 1, '极客硬件': 1, '近期飙升': 1 };
+  var ADULT_BUCKET = '18+ / 无审查';
+  var ADULT_RE = /(?:\b(?:hentai|porn|nsfw|onlyfans|nude|xxx|erotic|jav|uncensored|r18|abliterated|ai[- ]girlfriend|ai[- ]waifu)\b|(?<!\w)18\+(?!\w)|\(18\+\)|\badult[\s\-]+(?:content|only|ai|image|video|game|18|site)\b|\bfor\s+adults\b|成人向|无审查|未审查|18禁|里番|涩图|色情)/i;
+
+  function isAdultRepo(g) {
+    if (!g) return false;
+    if (g.is_adult) return true;
+    var hay = [g.repo || '', g.title_zh || '', g.desc || ''].concat(g.topics || []).join(' ');
+    return ADULT_RE.test(hay);
+  }
 
   function esc(s) {
     return String(s || '').replace(/[&<>'"]/g, function (c) {
@@ -49,7 +58,9 @@
   }
 
   function matchBucket(g, bucket) {
-    if (bucket === '全部') return true;
+    if (bucket === '全部') return !g.is_adult;
+    if (bucket === ADULT_BUCKET) return Boolean(g.is_adult);
+    if (g.is_adult) return false;
     var bs = g.buckets || [];
     if (bucket === 'HelloGitHub') return bs.some(function (b) { return b.indexOf('HelloGitHub') === 0; });
     if (bucket === 'Hacker News') return bs.indexOf('Hacker News') !== -1 || (g.hn_points || 0) > 0;
@@ -86,15 +97,26 @@
 
   function normalizeRepos() {
     return (D.github || []).map(function (g) {
-      return Object.assign({
+      var item = Object.assign({
         buckets: ['今日热榜'], category: '', created: '', pushed: '', license: '', topics: [],
         stars_avg: g.stars_today || 0, title_zh: '', highlights: '',
-        has_chinese: false, image_url: '', homepage: '',
+        has_chinese: false, is_adult: false, image_url: '', homepage: '',
         is_new_entry: false, star_delta: 0, streak_days: 1, rank_delta: 0,
         hg_7d: 0, hg_spark: [], hg_score: '', hg_vol: 0, hg_votes: 0,
         hn_points: 0, hn_comments: 0, hn_url: ''
       }, g);
+      item.is_adult = isAdultRepo(item);
+      return item;
     });
+  }
+
+  function splitRepos() {
+    var all = normalizeRepos();
+    return {
+      main: all.filter(function (g) { return !g.is_adult; }),
+      adult: all.filter(function (g) { return g.is_adult; }),
+      all: all
+    };
   }
 
   function pickCoverAndGallery(repos) {
@@ -312,11 +334,11 @@
     var hbPlatCnt = (D.hb_platforms && D.hb_platforms.length) ? D.hb_platforms.length : 4;
     var sumItems = hbCnt > 0 ? [
       { v: String(hbCnt), l: '全网去重热点（' + hbPlatCnt + ' 平台）' },
-      { v: repos.length ? String(D.gh_count || repos.length) : '—', l: '今日收录开源项目' },
+      { v: repos.length ? String(repos.length) : '—', l: '今日收录开源项目' },
       { v: repos.length ? String(hgTotal) : '—', l: 'HelloGitHub 交叉收录' },
       { v: hasDm ? Number(D.dm_total || 0).toLocaleString() : '—', l: 'B站去噪弹幕样本' }
     ] : [
-      { v: repos.length ? String(D.gh_count || repos.length) : '—', l: '今日收录开源项目' },
+      { v: repos.length ? String(repos.length) : '—', l: '今日收录开源项目' },
       { v: repos.length ? String(hgTotal) : '—', l: 'HelloGitHub 交叉收录' },
       { v: hasDm ? Number(D.dm_total || 0).toLocaleString() : '—', l: 'B站去噪弹幕样本' },
       { v: (xhsCnt + biliCnt) > 0 ? String(xhsCnt + biliCnt) : '—', l: cmtLbl }
@@ -353,8 +375,9 @@
     if (toolbar) toolbar.hidden = false;
     var plats = (D.hb_platforms && D.hb_platforms.length) ? D.hb_platforms.join('、') : 'B站、抖音、微博、知乎';
     var mergedN = D.hb_merged || 0;
+    var crossN = all.filter(function (it) { return it.cross_platform; }).length;
     var rawN = D.hb_raw || all.length;
-    if (subEl) subEl.textContent = '汇总 ' + plats + '（原始 ' + rawN + ' 条，自动去重 ' + mergedN + ' 组同题，保留全部直达链接）';
+    if (subEl) subEl.textContent = '汇总 ' + plats + '（原始 ' + rawN + ' 条，去重 ' + mergedN + ' 组' + (crossN ? '，含跨平台共热 ' + crossN + ' 组' : '') + '，保留全部直达链接）';
 
     var catFreq = {};
     all.forEach(function (it) { catFreq[it.category] = (catFreq[it.category] || 0) + 1; });
@@ -546,18 +569,100 @@
     }
   }
 
+  function buildRepoRowHtml(g, hideMedia) {
+    var desc = g.desc_zh || g.desc || '暂无简介';
+    var rateVal = g.stars_today > 0 ? g.stars_today : g.stars_avg;
+    var rateTxt = g.stars_today > 0 ? '+' + rateVal.toLocaleString() + ' 今日' : (rateVal > 0 ? '+' + rateVal.toLocaleString() + ' / 日' : '精选');
+    var isSaved = Boolean(savedMap[g.repo.toLowerCase()]);
+    var showImg = !hideMedia && !g.is_adult && Boolean(g.image_url);
+    var canExpand = desc.length > 86 || Boolean(g.highlights) || showImg;
+    var tagHtml = '';
+    if (g.is_adult) tagHtml += '<span class="rr-tag is-adult">18+ / 无审查</span>';
+    if (g.is_adult && g.total_stars >= 500 && (g.forks || 0) <= 10) tagHtml += '<span class="rr-tag is-warn">低 Fork 慎辨</span>';
+    if (g.is_new_entry) tagHtml += '<span class="rr-tag is-new">新入榜</span>';
+    if (!g.is_adult && matchBucket(g, 'HelloGitHub')) tagHtml += '<span class="rr-tag is-hg">HelloGitHub</span>';
+    else if (!g.is_adult && g.hn_points > 0) tagHtml += '<span class="rr-tag">HN ' + g.hn_points + '</span>';
+
+    return '<article class="repo-row">' +
+      '<div class="rr-top">' +
+        '<a class="rr-name" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(g.repo) + '</a>' +
+        '<span class="rr-right">' + sparkSvg(g.hg_spark) + '<span class="rr-rate">' + esc(rateTxt) + '</span>' +
+          '<button type="button" class="fav-btn" aria-pressed="' + isSaved + '" data-fav="' + esc(g.repo) + '" title="收藏">' + (isSaved ? '★' : '☆') + '</button></span>' +
+      '</div>' +
+      (g.title_zh ? '<div class="rr-hook">' + esc(g.title_zh) + '</div>' : '') +
+      '<p class="rr-desc">' + esc(desc) + '</p>' +
+      (canExpand ? '<div class="rr-expand">' +
+        (g.highlights ? '<div class="rr-hl">' + esc(g.highlights) + '</div>' : '') +
+        (showImg ? '<img loading="lazy" src="' + esc(g.image_url) + '" alt="' + esc(g.repo) + '" onerror="this.remove()">' : '') +
+      '</div>' : '') +
+      '<div class="rr-foot">' +
+        tagHtml +
+        '<span>' + esc(g.lang || '—') + '</span>' +
+        '<span>' + (g.total_stars > 0 ? g.total_stars.toLocaleString() + ' 星标' : '人工精选') + '</span>' +
+        (g.is_adult && g.total_stars > 0 ? '<span>' + (g.forks || 0).toLocaleString() + ' Fork</span>' : '') +
+        (g.created ? '<span>' + esc(g.created) + '</span>' : '') +
+        (!g.is_adult && g.homepage ? '<a href="' + esc(g.homepage) + '" target="_blank" rel="noopener">官网</a>' : '') +
+        (!g.is_adult && g.hn_url ? '<a href="' + esc(g.hn_url) + '" target="_blank" rel="noopener">HN 讨论</a>' : '') +
+        (canExpand ? '<button type="button" class="rr-expand-btn">详情</button>' : '') +
+      '</div>' +
+    '</article>';
+  }
+
+  function bindRepoRowEvents(root) {
+    if (!root) return;
+    root.querySelectorAll('.rr-expand-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var row = btn.closest('.repo-row');
+        if (!row) return;
+        var open = row.classList.toggle('is-open');
+        btn.textContent = open ? '收起' : '详情';
+      });
+    });
+    root.querySelectorAll('[data-fav]').forEach(function (btn) {
+      btn.addEventListener('click', function () { toggleFav(btn.dataset.fav); });
+    });
+  }
+
+  function renderAdultSection(adultRepos, q) {
+    var sec = document.getElementById('sec-adult');
+    var grid = document.getElementById('adult-grid');
+    var cnt = document.getElementById('adult-count');
+    if (!sec || !grid || !cnt) return;
+    var list = adultRepos.filter(function (g) {
+      if (!q) return true;
+      var hay = [g.repo, g.title_zh || '', g.desc_zh || '', g.desc || '', g.lang || ''].concat(g.topics || []).join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }).sort(function (a, b) {
+      return (b.stars_today || b.stars_avg) - (a.stars_today || a.stars_avg) || b.total_stars - a.total_stars;
+    });
+    cnt.textContent = q ? (list.length + ' / ' + adultRepos.length + ' 项') : (adultRepos.length + ' 项');
+    if (!list.length) {
+      grid.innerHTML = '<p class="empty-block" style="grid-column:1/-1">' + esc(q ? '当前关键词下无匹配的 18+ / 无审查项目。' : D.date + ' 本期未发现带 uncensored / 18+ 标签的热门开源项目。') + '</p>';
+      return;
+    }
+    grid.innerHTML = list.map(function (g) { return buildRepoRowHtml(g, true); }).join('');
+    bindRepoRowEvents(grid);
+  }
+
   function renderDirectory() {
     var q = state.query.trim().toLowerCase();
-    var repos = normalizeRepos();
+    var split = splitRepos();
+    var repos = split.main;
+    var adultRepos = split.adult;
+    var isAdultView = state.curBucket === ADULT_BUCKET;
+    var activePool = isAdultView ? adultRepos : repos;
 
-    // 通道胶囊（精简 6 项）
-    var bucketGroups = ['全部', '今日热榜', '本周热榜', 'HelloGitHub', 'Hacker News', '近30天新锐'];
+    // 通道胶囊（主榜 6 项 + 独立 18+ / 无审查 标签栏位）
+    var bucketGroups = ['全部', '今日热榜', '本周热榜', 'HelloGitHub', 'Hacker News', '近30天新锐', ADULT_BUCKET];
     var bucketCounts = {};
-    bucketGroups.forEach(function (b) { bucketCounts[b] = repos.filter(function (g) { return matchBucket(g, b); }).length; });
+    bucketGroups.forEach(function (b) {
+      bucketCounts[b] = (b === ADULT_BUCKET ? adultRepos.length : repos.filter(function (g) { return matchBucket(g, b); }).length);
+    });
     if (bucketGroups.indexOf(state.curBucket) === -1) state.curBucket = '全部';
     var bPills = document.getElementById('bucket-pills');
-    bPills.innerHTML = bucketGroups.filter(function (b) { return b === '全部' || bucketCounts[b]; }).map(function (b) {
-      return '<button type="button" class="pill-btn" aria-pressed="' + (b === state.curBucket) + '" data-bucket="' + esc(b) + '">' + esc(b) + ' (' + (bucketCounts[b] || 0) + ')</button>';
+    bPills.innerHTML = bucketGroups.filter(function (b) { return b === '全部' || b === ADULT_BUCKET || bucketCounts[b]; }).map(function (b) {
+      var cls = b === ADULT_BUCKET ? 'pill-btn is-adult' : 'pill-btn';
+      return '<button type="button" class="' + cls + '" aria-pressed="' + (b === state.curBucket) + '" data-bucket="' + esc(b) + '">' + esc(b) + ' (' + (bucketCounts[b] || 0) + ')</button>';
     }).join('');
     bPills.querySelectorAll('[data-bucket]').forEach(function (btn) {
       btn.addEventListener('click', function () { state.curBucket = btn.dataset.bucket; state.ghExpanded = false; renderDirectory(); });
@@ -566,7 +671,7 @@
     // 领域与语言下拉（保持克制单行）
     var catSet = {};
     var langFreq = {};
-    repos.forEach(function (g) {
+    activePool.forEach(function (g) {
       if (g.category) catSet[g.category] = (catSet[g.category] || 0) + 1;
       if (g.lang && g.lang !== '—') langFreq[g.lang] = (langFreq[g.lang] || 0) + 1;
     });
@@ -588,12 +693,12 @@
     langSel.value = state.curLang;
 
     var favBtn = document.getElementById('gh-only-fav');
-    var savedCnt = repos.filter(function (g) { return savedMap[g.repo.toLowerCase()]; }).length;
+    var savedCnt = split.all.filter(function (g) { return savedMap[g.repo.toLowerCase()]; }).length;
     favBtn.textContent = '收藏 (' + savedCnt + ')';
     favBtn.setAttribute('aria-pressed', String(state.onlyFav));
 
-    var list = repos.filter(function (g) {
-      if (!matchBucket(g, state.curBucket)) return false;
+    var list = activePool.filter(function (g) {
+      if (!isAdultView && !matchBucket(g, state.curBucket)) return false;
       if (state.curCat !== '全部领域' && g.category !== state.curCat) return false;
       if (state.curLang !== '全部' && g.lang !== state.curLang) return false;
       if (state.onlyNew && !g.is_new_entry) return false;
@@ -617,79 +722,33 @@
 
     var hasActive = Boolean(q) || state.curBucket !== '全部' || state.curCat !== '全部领域' || state.curLang !== '全部' || state.onlyNew || state.onlyCn || state.onlyImg || state.onlyFav;
     document.getElementById('gh-reset-btn').hidden = !hasActive;
-    document.getElementById('dir-count').textContent = repos.length ? (hasActive ? list.length + ' / ' + repos.length + ' 项' : repos.length + ' 项') : '0 项';
+    document.getElementById('dir-count').textContent = activePool.length ? (hasActive ? list.length + ' / ' + activePool.length + ' 项' : activePool.length + ' 项') : '0 项';
 
     var grid = document.getElementById('gh-grid');
     var moreBtn = document.getElementById('gh-more');
-    if (!repos.length) {
-      grid.innerHTML = '<p class="empty-block" style="grid-column:1/-1">' + esc(D.date) + ' 本期未收录 GitHub 开源项目数据。</p>';
+    if (!activePool.length) {
+      grid.innerHTML = '<p class="empty-block" style="grid-column:1/-1">' + esc(isAdultView ? D.date + ' 本期未发现 18+ / 无审查项目。' : D.date + ' 本期未收录 GitHub 开源项目数据。') + '</p>';
       moreBtn.hidden = true;
-      return;
-    }
-    if (!list.length) {
+    } else if (!list.length) {
       grid.innerHTML = '<p class="empty-block" style="grid-column:1/-1">当前筛选条件下无匹配仓库。 <button type="button" class="reset-link" id="inline-reset">重置全部筛选</button></p>';
       var ir = document.getElementById('inline-reset');
       if (ir) ir.addEventListener('click', resetFilters);
       moreBtn.hidden = true;
-      return;
-    }
-
-    var showAll = state.ghExpanded || hasActive;
-    var shown = showAll ? list : list.slice(0, 12);
-
-    grid.innerHTML = shown.map(function (g) {
-      var desc = g.desc_zh || g.desc || '暂无简介';
-      var rateVal = g.stars_today > 0 ? g.stars_today : g.stars_avg;
-      var rateTxt = g.stars_today > 0 ? '+' + rateVal.toLocaleString() + ' 今日' : (rateVal > 0 ? '+' + rateVal.toLocaleString() + ' / 日' : '精选');
-      var isSaved = Boolean(savedMap[g.repo.toLowerCase()]);
-      var canExpand = desc.length > 86 || Boolean(g.highlights) || Boolean(g.image_url);
-      var tagHtml = '';
-      if (g.is_new_entry) tagHtml += '<span class="rr-tag is-new">新入榜</span>';
-      if (matchBucket(g, 'HelloGitHub')) tagHtml += '<span class="rr-tag is-hg">HelloGitHub</span>';
-      else if (g.hn_points > 0) tagHtml += '<span class="rr-tag">HN ' + g.hn_points + '</span>';
-
-      return '<article class="repo-row">' +
-        '<div class="rr-top">' +
-          '<a class="rr-name" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(g.repo) + '</a>' +
-          '<span class="rr-right">' + sparkSvg(g.hg_spark) + '<span class="rr-rate">' + esc(rateTxt) + '</span>' +
-            '<button type="button" class="fav-btn" aria-pressed="' + isSaved + '" data-fav="' + esc(g.repo) + '" title="收藏">' + (isSaved ? '★' : '☆') + '</button></span>' +
-        '</div>' +
-        (g.title_zh ? '<div class="rr-hook">' + esc(g.title_zh) + '</div>' : '') +
-        '<p class="rr-desc">' + esc(desc) + '</p>' +
-        (canExpand ? '<div class="rr-expand">' +
-          (g.highlights ? '<div class="rr-hl">' + esc(g.highlights) + '</div>' : '') +
-          (g.image_url ? '<img loading="lazy" src="' + esc(g.image_url) + '" alt="' + esc(g.repo) + '" onerror="this.remove()">' : '') +
-        '</div>' : '') +
-        '<div class="rr-foot">' +
-          tagHtml +
-          '<span>' + esc(g.lang || '—') + '</span>' +
-          '<span>' + (g.total_stars > 0 ? g.total_stars.toLocaleString() + ' 星标' : '人工精选') + '</span>' +
-          (g.created ? '<span>' + esc(g.created) + '</span>' : '') +
-          (g.homepage ? '<a href="' + esc(g.homepage) + '" target="_blank" rel="noopener">官网</a>' : '') +
-          (g.hn_url ? '<a href="' + esc(g.hn_url) + '" target="_blank" rel="noopener">HN 讨论</a>' : '') +
-          (canExpand ? '<button type="button" class="rr-expand-btn">详情</button>' : '') +
-        '</div>' +
-      '</article>';
-    }).join('');
-
-    grid.querySelectorAll('.rr-expand-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var row = btn.closest('.repo-row');
-        if (!row) return;
-        var open = row.classList.toggle('is-open');
-        btn.textContent = open ? '收起' : '详情';
-      });
-    });
-    grid.querySelectorAll('[data-fav]').forEach(function (btn) {
-      btn.addEventListener('click', function () { toggleFav(btn.dataset.fav); });
-    });
-
-    if (!hasActive && list.length > 12) {
-      moreBtn.hidden = false;
-      moreBtn.textContent = state.ghExpanded ? '收起至前 12 项' : '展开全部 ' + list.length + ' 个开源项目';
     } else {
-      moreBtn.hidden = true;
+      var showAll = state.ghExpanded || hasActive;
+      var shown = showAll ? list : list.slice(0, 12);
+      grid.innerHTML = shown.map(function (g) { return buildRepoRowHtml(g, isAdultView); }).join('');
+      bindRepoRowEvents(grid);
+
+      if (!hasActive && list.length > 12) {
+        moreBtn.hidden = false;
+        moreBtn.textContent = state.ghExpanded ? '收起至前 12 项' : '展开全部 ' + list.length + ' 个开源项目';
+      } else {
+        moreBtn.hidden = true;
+      }
     }
+
+    renderAdultSection(adultRepos, q);
   }
 
   function resetFilters() {
@@ -720,7 +779,7 @@
   function renderAll() {
     var archBadge = document.getElementById('archive-badge');
     if (archBadge) archBadge.hidden = (D.date === INITIAL_DATE);
-    var repos = normalizeRepos();
+    var repos = splitRepos().main;
     var picks = pickCoverAndGallery(repos);
     renderHeaderAndHero(repos, picks);
     renderGalleryAndSummary(repos, picks);

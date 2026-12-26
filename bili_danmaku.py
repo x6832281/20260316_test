@@ -14,6 +14,12 @@ from pathlib import Path
 
 import httpx
 
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 TIME_NOISE = re.compile(r"^(刚刚|现在|刚来|才来)[!！。.]*$|^[\d一二两三四五六七八九十半几\.]+\s*个?\s*(秒|分钟|小时|钟头|天|日|周|月|年)\s*[前以]*[!！。.+＋]*$")
 COUNT_NOISE = re.compile(r"^[\d.,]+\s*万?\s*人?\s*(出来|出来蹲|整|楼|层|位|报名|签到)?[+＋!！。.]*$")
 LAUGH_NOISE = re.compile(r"^[哈啊嘿嘻吼嗨]{2,}[！!。.~～]*$")
@@ -90,10 +96,15 @@ def fetch_hot_videos(client: httpx.Client, limit: int) -> list[dict]:
         ("https://api.bilibili.com/x/web-interface/popular", {"ps": 20, "pn": 2}, "热门"),
         ("https://api.bilibili.com/x/web-interface/ranking/v2", {"rid": 0, "type": "all"}, "排行榜"),
     ):
-        try:
-            d = client.get(url, params=params).json()
-        except Exception:
-            continue
+        for attempt in range(2):
+            try:
+                d = client.get(url, params=params).json()
+                break
+            except Exception:
+                if attempt == 0:
+                    time.sleep(1.5)
+                    continue
+                d = {}
         if d.get("code") != 0:
             continue
         for v in d.get("data", {}).get("list", []):

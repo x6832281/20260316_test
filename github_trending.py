@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -48,7 +49,12 @@ HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
 DEFAULT_TRENDING_LANGS = ["", "python", "typescript", "rust", "go", "c++"]
 LANG_DISPLAY = {"": "总榜", "python": "Python", "typescript": "TypeScript", "rust": "Rust", "go": "Go", "c++": "C++"}
 
-NSFW_RE = re.compile(r"\b(hentai|porn|nsfw|onlyfans|nude|xxx|sex|erotic|jav)\b", re.I)
+ADULT_UNCENSORED_RE = re.compile(
+    r"(?:\b(?:hentai|porn|nsfw|onlyfans|nude|xxx|erotic|jav|uncensored|r18|abliterated|ai[- ]girlfriend|ai[- ]waifu)\b"
+    r"|(?<!\w)18\+(?!\w)|\(18\+\)|\badult[\s\-]+(?:content|only|ai|image|video|game|18|site)\b|\bfor\s+adults\b"
+    r"|成人向|无审查|未审查|18禁|里番|涩图|色情)",
+    re.I,
+)
 LOW_SIGNAL_RE = re.compile(r"(unlock\s+101%|100%\s+of\s+gpt|free\s+nitro|crack\s+key)", re.I)
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
@@ -94,11 +100,30 @@ def gh_token() -> str:
         return ""
 
 
+def http_get_retry(client: httpx.Client, url: str, *, retries: int = 2, **kwargs) -> httpx.Response:
+    last_exc: Exception | None = None
+    for attempt in range(retries + 1):
+        try:
+            r = client.get(url, **kwargs)
+            r.raise_for_status()
+            return r
+        except Exception as exc:
+            last_exc = exc
+            if attempt < retries and isinstance(exc, httpx.TransportError):
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
+    raise last_exc  # pragma: no cover
+
+
+def is_adult_repo(item: dict) -> bool:
+    blob = f"{item.get('full_name', '')} {item.get('title_zh', '')} {item.get('desc', '')} {' '.join(item.get('topics', []))}"
+    return bool(ADULT_UNCENSORED_RE.search(blob))
+
+
 def is_noise_repo(item: dict) -> bool:
-    """过滤明显色情擦边、空描述占位或纯标题党营销仓（保留有 HG/HN 背书的项目）。"""
+    """过滤空描述占位或纯标题党营销仓（uncensored/18+ 不再拦截，改由独立栏位展示）。"""
     blob = f"{item.get('full_name', '')} {item.get('desc', '')} {' '.join(item.get('topics', []))}"
-    if NSFW_RE.search(blob):
-        return True
     has_editorial = any(b.startswith("HelloGitHub") or b == "Hacker News" for b in item.get("buckets", []))
     if has_editorial:
         return False
@@ -174,6 +199,7 @@ def new_repo_record(**kwargs) -> dict:
         "homepage": "",
         "image_url": "",
         "has_chinese": False,
+        "is_adult": False,
         "hg_vol": 0,
         "hg_score": "",
         "hg_votes": 0,
@@ -246,19 +272,22 @@ def extract_hg_detail_fields(it: dict, detail: dict, bucket: str, source: str) -
 
 
 def fetch_hg_detail_by_rid(rid: str) -> dict:
-    try:
-        rd = httpx.get(HG_DETAIL_URL.format(rid=rid), headers={"User-Agent": HEADERS["User-Agent"]}, timeout=10)
-        if rd.status_code == 200:
-            return rd.json().get("data") or {}
-    except Exception:
-        pass
+    for attempt in range(2):
+        try:
+            rd = httpx.get(HG_DETAIL_URL.format(rid=rid), headers={"User-Agent": HEADERS["User-Agent"]}, timeout=10)
+            if rd.status_code == 200:
+                return rd.json().get("data") or {}
+            return {}
+        except Exception:
+            if attempt == 0:
+                time.sleep(1.0)
+                continue
     return {}
 
 
 def fetch_trending(client: httpx.Client, since: str, language: str) -> list[dict]:
     url = f"{TRENDING_URL}/{language}" if language else TRENDING_URL
-    r = client.get(url, params={"since": since})
-    r.raise_for_status()
+    r = http_get_retry(client, url, params={"since": since})
     page = r.text
 
     bucket = "本周热榜" if since == "weekly" else "今日热榜"
@@ -305,8 +334,7 @@ def fetch_trending(client: httpx.Client, since: str, language: str) -> list[dict
 
 
 def fetch_search_bucket(client: httpx.Client, api_headers: dict, bucket: str, query: str, per_page: int, today: date) -> list[dict]:
-    r = client.get(SEARCH_API_URL, params={"q": query, "sort": "stars", "order": "desc", "per_page": per_page}, headers=api_headers)
-    r.raise_for_status()
+    r = http_get_retry(client, SEARCH_API_URL, params={"q": query, "sort": "stars", "order": "desc", "per_page": per_page}, headers=api_headers)
     out = []
     for it in r.json().get("items", []):
         created = (it.get("created_at") or "")[:10]
@@ -349,8 +377,7 @@ def fetch_hellogithub_featured(client: httpx.Client) -> list[dict]:
     for sort_by, pages in (("featured", (1, 2)), ("all", (1,))):
         for page in pages:
             try:
-                r = client.get(HG_LIST_URL, params={"sort_by": sort_by, "page": page})
-                r.raise_for_status()
+                r = http_get_retry(client, HG_LIST_URL, params={"sort_by": sort_by, "page": page})
                 for it in r.json().get("data", []):
                     slug = (it.get("full_name") or "").strip("/")
                     rid = it.get("item_id") or ""
@@ -379,8 +406,7 @@ def fetch_hellogithub_periodical(client: httpx.Client) -> list[dict]:
     out: list[dict] = []
     vol_num = 0
     try:
-        r_per = client.get(HG_PERIODICAL_URL)
-        r_per.raise_for_status()
+        r_per = http_get_retry(client, HG_PERIODICAL_URL)
         vols = r_per.json().get("volumes") or []
         if vols:
             vol_num = int(vols[0]["num"])
@@ -392,8 +418,7 @@ def fetch_hellogithub_periodical(client: httpx.Client) -> list[dict]:
         return out
 
     try:
-        r_vol = client.get(HG_VOLUME_URL, params={"num": vol_num})
-        r_vol.raise_for_status()
+        r_vol = http_get_retry(client, HG_VOLUME_URL, params={"num": vol_num})
         for cat in r_vol.json().get("data") or []:
             cat_name = (cat.get("category_name") or "").replace("项目", "").strip()
             for it in cat.get("items") or []:
@@ -876,6 +901,10 @@ def run_self_test() -> int:
     assert infer_category({"full_name": "lostfnm/hotd0g", "desc": "Researcher releases iOS zero-day", "language": "Objective-C"}) == "开发 · 底层"
     assert is_noise_repo({"full_name": "x/101-percent", "desc": "unlock 101% of GPT-6.3 Astra", "buckets": ["7天新锐"]})
     assert not is_noise_repo({"full_name": "x/tool", "desc": "cool tool", "buckets": ["HelloGitHub投稿"]})
+    assert not is_noise_repo({"full_name": "cvhris144/uncensored-ai", "desc": "Uncensored AI (18+)", "buckets": ["7天新锐"]})
+    assert is_adult_repo({"full_name": "cvhris144/uncensored-ai", "desc": "Uncensored AI (18+)", "topics": []})
+    assert is_adult_repo({"full_name": "51bodila/all-uncensored-ai", "desc": "local Ollama model", "topics": ["abliterated"]})
+    assert not is_adult_repo({"full_name": "patch-gg/pixelfx", "desc": "JavaScript pixel library", "topics": []})
     assert clean_md("**独立**运行 `libkrun`") == "独立运行 libkrun"
 
     # 测试历史增量与新入榜逻辑
@@ -956,6 +985,7 @@ def main() -> int:
             ("效率自托管", f"created:>{(today - timedelta(days=35)).isoformat()} topic:cli stars:>120 archived:false", 10),
             ("极客硬件", f"created:>{(today - timedelta(days=35)).isoformat()} topic:gamedev stars:>50 archived:false", 10),
             ("近期飙升", f"pushed:>{(today - timedelta(days=3)).isoformat()} created:>{(today - timedelta(days=90)).isoformat()} stars:350..8000 archived:false", 12),
+            ("18+ / 无审查", f"created:>{(today - timedelta(days=90)).isoformat()} uncensored stars:>80 archived:false", 15),
         ]
         for bucket, q, per_page in search_specs:
             try:
@@ -1002,16 +1032,29 @@ def main() -> int:
         enrich_repo_stats(enrich_targets, api_headers, today)
         candidates = [r for r in pre_sorted if not r.get("_archived") and not is_noise_repo(r)]
 
-    repos = select_balanced(candidates, args.count, today)
+    main_candidates = [r for r in candidates if not is_adult_repo(r)]
+    adult_candidates = [r for r in candidates if is_adult_repo(r)]
+    for r in adult_candidates:
+        r["is_adult"] = True
+        if "18+ / 无审查" not in r["buckets"]:
+            r["buckets"].append("18+ / 无审查")
 
-    # 往期馆藏反查：为英文入选项目自动补全 HelloGitHub 往期中文解读、截图与 7 日曲线
+    main_repos = select_balanced(main_candidates, args.count, today)
+    adult_repos = sorted(
+        adult_candidates,
+        key=lambda r: -(r["stars_today"] or r["stars_avg"] or r["total_stars"]),
+    )[:25]
+    repos = main_repos + adult_repos
+
+    # 往期馆藏反查：仅为主榜英文入选项目补全 HelloGitHub 往期中文解读、截图与 7 日曲线
     if not args.language:
-        hg_arch_cnt = cross_match_hellogithub(repos, seen)
+        hg_arch_cnt = cross_match_hellogithub(main_repos, seen)
 
     if tok:
         enrich_repo_stats(repos, api_headers, today)
 
     for r in repos:
+        r["is_adult"] = bool(r.get("is_adult")) or is_adult_repo(r)
         r["category"] = infer_category(r)
         if r["stars_today"] == 0 and r["stars_avg"] == 0 and r["total_stars"] > 0 and r.get("created_at"):
             try:
@@ -1071,6 +1114,8 @@ def main() -> int:
         if r.get("highlights"):
             lines.append(f"    亮点: {r['highlights']}")
         feat_parts = []
+        if r.get("is_adult"):
+            feat_parts.append("18+ / 无审查")
         if r.get("has_chinese"):
             feat_parts.append("中文支持")
         if r.get("hg_7d"):
@@ -1098,8 +1143,8 @@ def main() -> int:
 
     out_path.write_text("\n".join(lines), encoding="utf-8-sig")
     print(
-        f"GitHub 发掘 {len(repos)} 个项目（候选池 {len(seen)}，"
-        f"Trending {trending_ok}/{len(langs)}，Search {api_ok}/7，"
+        f"GitHub 发掘 {len(main_repos)} 个主榜项目 + {len(adult_repos)} 个 18+/无审查项目（候选池 {len(seen)}，"
+        f"Trending {trending_ok}/{len(langs)}，Search {api_ok}/8，"
         f"HG精选 {hg_feat_cnt} / 月刊 {hg_vol_cnt} / 投稿 {hg_iss_cnt} / 馆藏匹配 {hg_arch_cnt}，"
         f"HN {hn_cnt}，跨日增星 {delta_cnt}）"
     )

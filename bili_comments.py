@@ -10,6 +10,12 @@ from pathlib import Path
 
 import httpx
 
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 EMOTE_TAG_RE = re.compile(r"\[[^\[\]]{1,20}\]")
 AD_COMMENT_RE = re.compile(
     r"(https?://(?:www\.)?bilibili\.com/bangumi/|来都来了[，,]\s*那就看看正片吧|点击链接.*购买|淘宝|拼多多|券后|私信领取|加[Vv微])",
@@ -55,10 +61,15 @@ def fetch_hot_videos(client: httpx.Client, limit: int) -> list[dict]:
         ("https://api.bilibili.com/x/web-interface/popular", {"ps": 20, "pn": 2}, "热门"),
         ("https://api.bilibili.com/x/web-interface/ranking/v2", {"rid": 0, "type": "all"}, "排行榜"),
     ):
-        try:
-            d = client.get(url, params=params).json()
-        except Exception:
-            continue
+        for attempt in range(2):
+            try:
+                d = client.get(url, params=params).json()
+                break
+            except Exception:
+                if attempt == 0:
+                    time.sleep(1.5)
+                    continue
+                d = {}
         if d.get("code") != 0:
             continue
         for v in d.get("data", {}).get("list", []):
