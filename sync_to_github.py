@@ -107,26 +107,11 @@ def to_int(s: str) -> int:
     return int(str(s).replace(",", ""))
 
 
-def cut(s: str, n: int) -> str:
-    return s if len(s) <= n else s[:n] + "…"
-
-
-def fmt_wan(v: int) -> str:
-    return f"{v / 10000:.1f}万" if v >= 10000 else str(v)
-
-
 def weekday_cn(date_str: str) -> str:
     try:
         return WEEKDAYS[datetime.strptime(date_str, "%Y-%m-%d").weekday()]
     except ValueError:
         return ""
-
-
-def src_link(url: str | None, label_html: str, tail: str = "") -> str:
-    if not url:
-        return label_html + tail
-    return (f'<a class="cm-link" href="{html.escape(url, quote=True)}" '
-            f'target="_blank" rel="noopener">{label_html}</a>{tail}')
 
 
 # ---------- 日报文本解析 ----------
@@ -662,11 +647,13 @@ def export_archive_issues(
     out_dir.mkdir(parents=True, exist_ok=True)
     zh_hash = hashlib.sha1(json.dumps(zh, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
     cache: dict = {}
+    cache_meta_ok = False
     if cache_path and cache_path.exists():
         try:
             loaded = json.loads(cache_path.read_text(encoding="utf-8"))
             if isinstance(loaded, dict) and loaded.get("_v") == 2 and loaded.get("_zh") == zh_hash:
                 cache = loaded.get("days") or {}
+                cache_meta_ok = True
         except Exception:
             cache = {}
 
@@ -696,7 +683,14 @@ def export_archive_issues(
         payload = build_issue_payload(parsed, zh, d)
         collected.append((d, payload, sig, True))
 
-    # 基于近期连续归档计算热榜话题寿命（仅对变动期或热榜日期重算）
+    # 若往期某天发生变动，向前传播 6 期以同步热榜连续天数
+    dirty_flags = [d_flag for _, _, _, d_flag in collected]
+    for j in range(1, len(collected)):
+        if dirty_flags[j]:
+            for i in range(max(0, j - 6), j):
+                collected[i] = (collected[i][0], collected[i][1], collected[i][2], True)
+
+    # 基于近期连续归档计算热榜话题寿命（仅对变动期重算）
     for i, (_, payload, _, dirty) in enumerate(collected):
         if not dirty:
             continue
@@ -739,13 +733,21 @@ def export_archive_issues(
         })
 
     if cache_path:
-        try:
-            cache_path.write_text(
-                json.dumps({"_v": 2, "_zh": zh_hash, "days": new_cache_days}, ensure_ascii=False),
-                encoding="utf-8",
-            )
-        except Exception:
-            pass
+        cache_dirty = (
+            (not cache_meta_ok)
+            or any(dirty for d, _, _, dirty in collected if d != current_date)
+            or set(new_cache_days.keys()) != set(cache.keys())
+        )
+        if cache_dirty:
+            try:
+                tmp_cache = cache_path.with_suffix(".json.tmp")
+                tmp_cache.write_text(
+                    json.dumps({"_v": 2, "_zh": zh_hash, "days": new_cache_days}, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+                tmp_cache.replace(cache_path)
+            except Exception:
+                pass
 
     for stale in out_dir.glob("*.js"):
         if stale.name not in kept:

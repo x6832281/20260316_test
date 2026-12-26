@@ -7,7 +7,6 @@
 """
 
 import argparse
-import math
 import re
 import sys
 import time

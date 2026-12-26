@@ -259,8 +259,12 @@
       var rateLbl = g.stars_today > 0 ? '今日新增' : '日均增速';
       var headline = g.title_zh ? (g.title_zh + '：' + g.repo) : g.repo;
       var desc = g.desc_zh || g.desc || '暂无简介';
-      var media = g.image_url
-        ? '<img data-fb-repo="' + esc(g.repo) + '" src="' + esc(g.image_url) + '" alt="' + esc(g.repo) + ' 产品界面">'
+      var gImg = safeUrl(g.image_url);
+      var gUrl = safeUrl(g.url);
+      var gHp = safeUrl(g.homepage);
+      var gHn = safeUrl(g.hn_url);
+      var media = gImg
+        ? '<img data-fb-repo="' + esc(g.repo) + '" src="' + esc(gImg) + '" alt="' + esc(g.repo) + ' 产品界面">'
         : buildTypoCover(g, false);
       heroEl.innerHTML =
         '<div class="wrap lead-grid">' +
@@ -274,9 +278,9 @@
               '<div><span class="lm-val">' + (g.forks > 0 ? g.forks.toLocaleString() : '—') + '</span><span class="lm-lbl">Fork</span></div>' +
             '</div>' +
             '<div class="lead-actions">' +
-              '<a class="btn-solid" href="' + esc(g.url) + '" target="_blank" rel="noopener">打开仓库</a>' +
-              (g.homepage ? '<a class="btn-link" href="' + esc(g.homepage) + '" target="_blank" rel="noopener">访问官网</a>' : '') +
-              (g.hn_url ? '<a class="btn-link" href="' + esc(g.hn_url) + '" target="_blank" rel="noopener">Hacker News 讨论</a>' : '') +
+              (gUrl ? '<a class="btn-solid" href="' + esc(gUrl) + '" target="_blank" rel="noopener">打开仓库</a>' : '') +
+              (gHp ? '<a class="btn-link" href="' + esc(gHp) + '" target="_blank" rel="noopener">访问官网</a>' : '') +
+              (gHn ? '<a class="btn-link" href="' + esc(gHn) + '" target="_blank" rel="noopener">Hacker News 讨论</a>' : '') +
             '</div>' +
           '</div>' +
           '<div class="lead-frame">' + media + '</div>' +
@@ -289,6 +293,7 @@
     allC.sort(function (a, b) { return b.likes - a.likes; });
     if (allC.length) {
       var c0 = allC[0];
+      var c0Url = safeUrl(c0.url);
       heroEl.innerHTML =
         '<div class="wrap lead-grid">' +
           '<div>' +
@@ -296,7 +301,7 @@
             '<h1 class="lead-title">' + esc(cleanComment(c0.content) || c0.content) + '</h1>' +
             '<p class="lead-sub">作者 ' + esc(c0.user) + '，获 ' + c0.likes.toLocaleString() + ' 赞。</p>' +
             '<div class="lead-actions">' +
-              (c0.url ? '<a class="btn-solid" href="' + esc(c0.url) + '" target="_blank" rel="noopener">查看原文</a>' : '') +
+              (c0Url ? '<a class="btn-solid" href="' + esc(c0Url) + '" target="_blank" rel="noopener">查看原文</a>' : '') +
             '</div>' +
           '</div>' +
           '<div class="lead-frame"><div class="typo-cover"><div class="tc-top"><span>' + esc(D.date) + '</span><span>社区声音</span></div><div class="tc-name">' + c0.likes.toLocaleString() + ' 赞</div><div class="tc-stats"><div><strong>' + allC.length + '</strong><span>本期入选热评</span></div></div></div></div>' +
@@ -321,13 +326,15 @@
         var rateVal = g.stars_today > 0 ? g.stars_today : (g.stars_avg || 0);
         var rateTxt = g.stars_today > 0 ? '+' + rateVal.toLocaleString() + ' 今日' : (rateVal > 0 ? '+' + rateVal.toLocaleString() + ' / 日' : '精选');
         var desc = g.desc_zh || g.desc || '暂无简介';
-        var media = g.image_url
-          ? '<img data-fb-repo="' + esc(g.repo) + '" data-fb-sm="1" src="' + esc(g.image_url) + '" alt="' + esc(g.repo) + ' 界面截图">'
+        var gImg = safeUrl(g.image_url);
+        var gUrl = safeUrl(g.url);
+        var media = gImg
+          ? '<img data-fb-repo="' + esc(g.repo) + '" data-fb-sm="1" src="' + esc(gImg) + '" alt="' + esc(g.repo) + ' 界面截图">'
           : buildTypoCover(g, true);
         return '<article class="g-card">' +
-          '<a class="g-media" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + media + '</a>' +
+          (gUrl ? '<a class="g-media" href="' + esc(gUrl) + '" target="_blank" rel="noopener">' + media + '</a>' : '<div class="g-media">' + media + '</div>') +
           '<div class="g-top">' +
-            '<a class="g-name" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(shortName) + '</a>' +
+            (gUrl ? '<a class="g-name" href="' + esc(gUrl) + '" target="_blank" rel="noopener">' + esc(shortName) + '</a>' : '<span class="g-name">' + esc(shortName) + '</span>') +
             '<span class="g-rate">' + esc(rateTxt) + '</span>' +
           '</div>' +
           (g.title_zh ? '<div class="g-hook">' + esc(g.title_zh) + '</div>' : '') +

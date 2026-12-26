@@ -203,9 +203,10 @@ def main() -> int:
     ap.add_argument("-o", "--output", default=None, help="输出 TXT 路径")
     args = ap.parse_args()
 
-    client = make_client()
-    hot_searches = fetch_hot_search(client, 15)
-    videos = fetch_hot_videos(client, args.video_count)
+    with make_client() as client:
+        hot_searches = fetch_hot_search(client, 15)
+        videos = fetch_hot_videos(client, args.video_count)
+        init_cookies = dict(client.cookies)
     if not videos:
         print("未获取到热门视频列表")
         return 1
@@ -216,7 +217,6 @@ def main() -> int:
     word_vid_hits: Counter[str] = Counter()
     word_best: dict[str, tuple[int, str, str]] = {}
     video_results = []
-    init_cookies = dict(client.cookies)
     tls = threading.local()
     thread_clients: list[httpx.Client] = []
     clients_lock = threading.Lock()

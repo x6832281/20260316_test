@@ -152,36 +152,36 @@ def main() -> int:
     ap.add_argument("-o", "--output", default=None, help="输出 TXT 路径")
     args = ap.parse_args()
 
-    client = make_client()
-    videos = fetch_hot_videos(client, args.video_count)
-    if not videos:
-        print("未获取到热门视频列表")
-        return 1
-    print(f"热门视频 {len(videos)} 个，开始采集评论...")
-
     cutoff = time.time() - args.recent_hours * 3600 if args.recent_hours > 0 else None
     all_comments: list[dict] = []
     video_results = []
     delay = 0.35
     throttled_hits = 0
-    for i, v in enumerate(videos, 1):
-        if not v.get("aid"):
-            continue
-        comments = fetch_comments(client, v["aid"], args.pages)
-        if not comments and i > 3:
-            throttled_hits += 1
-            if throttled_hits >= 2:
-                delay = 1.5
-        if cutoff is not None:
-            comments = [c for c in comments if c["ctime"] >= cutoff]
-        hot = [c for c in comments if c["likes"] >= args.min_likes]
-        hot.sort(key=lambda c: c["likes"], reverse=True)
-        for c in hot:
-            c["video"] = v
-        all_comments.extend(hot)
-        video_results.append({**v, "fetched": len(comments), "hot": len(hot), "top": hot[:5]})
-        print(f"[{i}/{len(videos)}] {v['title'][:36]} | 评论{len(comments)}条 | 高赞{len(hot)}条")
-        time.sleep(delay)
+    with make_client() as client:
+        videos = fetch_hot_videos(client, args.video_count)
+        if not videos:
+            print("未获取到热门视频列表")
+            return 1
+        print(f"热门视频 {len(videos)} 个，开始采集评论...")
+
+        for i, v in enumerate(videos, 1):
+            if not v.get("aid"):
+                continue
+            comments = fetch_comments(client, v["aid"], args.pages)
+            if not comments and i > 3:
+                throttled_hits += 1
+                if throttled_hits >= 2:
+                    delay = 1.5
+            if cutoff is not None:
+                comments = [c for c in comments if c["ctime"] >= cutoff]
+            hot = [c for c in comments if c["likes"] >= args.min_likes]
+            hot.sort(key=lambda c: c["likes"], reverse=True)
+            for c in hot:
+                c["video"] = v
+            all_comments.extend(hot)
+            video_results.append({**v, "fetched": len(comments), "hot": len(hot), "top": hot[:5]})
+            print(f"[{i}/{len(videos)}] {v['title'][:36]} | 评论{len(comments)}条 | 高赞{len(hot)}条")
+            time.sleep(delay)
 
     all_comments.sort(key=lambda c: c["likes"], reverse=True)
     seen: set[int] = set()

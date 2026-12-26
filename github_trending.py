@@ -13,6 +13,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import html as html_lib
+import json
 import re
 import shutil
 import subprocess
@@ -45,6 +46,35 @@ HG_RAW_MD_URL = "https://raw.githubusercontent.com/521xueweihan/HelloGitHub/mast
 HG_ISSUES_URL = "https://api.github.com/repos/521xueweihan/HelloGitHub/issues"
 HG_IMG_HOST = "https://img.hellogithub.com"
 HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
+HG_CACHE_PATH = Path(__file__).resolve().parent / ".hg_cache.json"
+HG_DETAIL_TTL = 24 * 3600
+HG_MATCH_TTL = 7 * 24 * 3600
+HG_PERIODICAL_TTL = 24 * 3600
+
+
+def load_hg_cache() -> dict:
+    if HG_CACHE_PATH.exists():
+        try:
+            data = json.loads(HG_CACHE_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("_v") == 1:
+                return {
+                    "_v": 1,
+                    "detail": data.get("detail") if isinstance(data.get("detail"), dict) else {},
+                    "match": data.get("match") if isinstance(data.get("match"), dict) else {},
+                    "periodical": data.get("periodical") if isinstance(data.get("periodical"), dict) else {},
+                }
+        except Exception:
+            pass
+    return {"_v": 1, "detail": {}, "match": {}, "periodical": {}}
+
+
+def save_hg_cache(cache: dict) -> None:
+    try:
+        tmp = HG_CACHE_PATH.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(HG_CACHE_PATH)
+    except Exception:
+        pass
 
 DEFAULT_TRENDING_LANGS = ["", "python", "typescript", "rust", "go", "c++"]
 LANG_DISPLAY = {"": "总榜", "python": "Python", "typescript": "TypeScript", "rust": "Rust", "go": "Go", "c++": "C++"}
@@ -374,8 +404,8 @@ def fetch_search_bucket(client: httpx.Client, api_headers: dict, bucket: str, qu
     return out
 
 
-def fetch_hellogithub_featured(client: httpx.Client) -> list[dict]:
-    """拉取 HelloGitHub 官网精选（Page 1-2）与最新入库，并发查询 Detail API 获取完整中文解读、截图与 7 日星标曲线。"""
+def fetch_hellogithub_featured(client: httpx.Client, hg_cache: dict | None = None) -> tuple[list[dict], bool]:
+    """拉取 HelloGitHub 官网精选（Page 1-2）与最新入库，并发查询 Detail API（支持 24h 本地缓存）获取完整中文解读、截图与 7 日星标曲线。"""
     stubs: dict[str, dict] = {}
     for sort_by, pages in (("featured", (1, 2)), ("all", (1,))):
         for page in pages:
@@ -393,17 +423,30 @@ def fetch_hellogithub_featured(client: httpx.Client) -> list[dict]:
                 print(f"警告: HelloGitHub {sort_by} p{page} 抓取失败: {e}")
 
     stub_list = list(stubs.values())[:42]
+    now = time.time()
+    detail_cache = hg_cache["detail"] if hg_cache is not None else {}
 
-    def fetch_one(entry: dict) -> dict:
+    def fetch_one(entry: dict) -> tuple[dict, str, dict, bool]:
         it = entry["stub"]
-        detail = fetch_hg_detail_by_rid(it["item_id"], hg_client)
+        rid = str(it["item_id"])
+        cached = detail_cache.get(rid)
         source = "HelloGitHub官网精选" if entry["sort_by"] == "featured" else "HelloGitHub最新收录"
-        return extract_hg_detail_fields(it, detail, "HelloGitHub精选", source)
+        if isinstance(cached, dict) and cached.get("data") and (now - float(cached.get("ts") or 0)) < HG_DETAIL_TTL:
+            return extract_hg_detail_fields(it, cached["data"], "HelloGitHub精选", source), rid, {}, False
+        detail = fetch_hg_detail_by_rid(rid, hg_client)
+        return extract_hg_detail_fields(it, detail, "HelloGitHub精选", source), rid, detail, bool(detail)
 
+    out: list[dict] = []
+    dirty = False
     with httpx.Client(headers={"User-Agent": HEADERS["User-Agent"]}, timeout=12, follow_redirects=True,
-                      limits=httpx.Limits(max_connections=8, max_keepalive_connections=8)) as hg_client:
-        with ThreadPoolExecutor(max_workers=6) as pool:
-            return list(pool.map(fetch_one, stub_list))
+                      limits=httpx.Limits(max_connections=16, max_keepalive_connections=12)) as hg_client:
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            for rec, rid, detail, should_save in pool.map(fetch_one, stub_list):
+                out.append(rec)
+                if hg_cache is not None and should_save:
+                    detail_cache[rid] = {"ts": now, "data": detail}
+                    dirty = True
+    return out, dirty
 
 
 def fetch_hellogithub_periodical(client: httpx.Client) -> list[dict]:
@@ -559,43 +602,79 @@ def fetch_hellogithub_issues(client: httpx.Client, api_headers: dict) -> list[di
     return out
 
 
-def cross_match_hellogithub(items: list[dict], seen: dict[str, dict]) -> int:
-    """对尚未拥有中文解读的热门英文项目，按 repo 名检索 HelloGitHub 4,500+ 馆藏库，精准匹配即补全往期中文解读与截图。"""
+def cross_match_hellogithub(items: list[dict], seen: dict[str, dict], hg_cache: dict | None = None) -> tuple[int, bool]:
+    """对尚未拥有中文解读的热门英文项目，按 repo 名检索 HelloGitHub 4,500+ 馆藏库（含 7 日命中/未命中缓存），精准匹配即补全往期中文解读与截图。"""
     targets = [r for r in items if not r.get("desc_zh_curated") and r["full_name"].count("/") == 1]
     if not targets:
-        return 0
+        return 0, False
 
-    def lookup_one(r: dict) -> dict | None:
+    now = time.time()
+    match_cache = hg_cache["match"] if hg_cache is not None else {}
+    detail_cache = hg_cache["detail"] if hg_cache is not None else {}
+    to_query: list[dict] = []
+    matched = 0
+    dirty = False
+
+    for r in targets:
+        slug_k = r["full_name"].lower()
+        mc = match_cache.get(slug_k)
+        if isinstance(mc, dict) and (now - float(mc.get("ts") or 0)) < HG_MATCH_TTL:
+            rid = str(mc.get("rid") or "")
+            if not rid:
+                continue
+            dc = detail_cache.get(rid)
+            if isinstance(dc, dict) and dc.get("data") and (now - float(dc.get("ts") or 0)) < HG_DETAIL_TTL:
+                merge_repo(seen, extract_hg_detail_fields(dc["data"], dc["data"], "HelloGitHub往期", "HelloGitHub馆藏匹配"))
+                matched += 1
+                continue
+        to_query.append(r)
+
+    if not to_query:
+        return matched, dirty
+
+    def lookup_one(r: dict) -> tuple[str, dict | None, str, dict, bool]:
         slug = r["full_name"]
+        slug_k = slug.lower()
         short_name = slug.split("/", 1)[1]
         for attempt in range(2):
             try:
                 rs = hg_client.get(HG_SEARCH_URL, params={"q": short_name}, timeout=8)
                 if rs.status_code != 200:
-                    return None
+                    return slug_k, None, "", {}, False
                 for cand in rs.json().get("data") or []:
-                    if (cand.get("full_name") or "").strip("/").lower() == slug.lower():
-                        rid = cand.get("rid") or cand.get("item_id")
-                        detail = fetch_hg_detail_by_rid(rid, hg_client) if rid else {}
-                        return extract_hg_detail_fields(cand, detail, "HelloGitHub往期", "HelloGitHub馆藏匹配")
-                return None
+                    if (cand.get("full_name") or "").strip("/").lower() == slug_k:
+                        rid = str(cand.get("rid") or cand.get("item_id") or "")
+                        dc = detail_cache.get(rid) if rid else None
+                        if isinstance(dc, dict) and dc.get("data") and (now - float(dc.get("ts") or 0)) < HG_DETAIL_TTL:
+                            detail = dc["data"]
+                        else:
+                            detail = fetch_hg_detail_by_rid(rid, hg_client) if rid else {}
+                        rec = extract_hg_detail_fields(cand, detail, "HelloGitHub往期", "HelloGitHub馆藏匹配")
+                        return slug_k, rec, rid, detail, bool(rid and detail)
+                return slug_k, None, "", {}, True
             except httpx.TransportError:
                 if attempt == 0:
                     time.sleep(0.8)
                     continue
             except Exception:
-                return None
-        return None
+                return slug_k, None, "", {}, False
+        return slug_k, None, "", {}, False
 
-    matched = 0
     with httpx.Client(headers={"User-Agent": HEADERS["User-Agent"]}, timeout=10, follow_redirects=True,
-                      limits=httpx.Limits(max_connections=10, max_keepalive_connections=10)) as hg_client:
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            for res in pool.map(lookup_one, targets):
+                      limits=httpx.Limits(max_connections=12, max_keepalive_connections=10)) as hg_client:
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            for slug_k, res, rid, detail, should_cache in pool.map(lookup_one, to_query):
                 if res:
                     merge_repo(seen, res)
                     matched += 1
-    return matched
+                if hg_cache is not None and should_cache:
+                    if rid and detail:
+                        detail_cache[rid] = {"ts": now, "data": detail}
+                        match_cache[slug_k] = {"ts": now, "rid": rid}
+                    else:
+                        match_cache[slug_k] = {"ts": now, "rid": ""}
+                    dirty = True
+    return matched, dirty
 
 
 def fetch_hackernews(client: httpx.Client, days: int = 7) -> list[dict]:
@@ -972,8 +1051,9 @@ def main() -> int:
         return run_self_test()
 
     today = date.today()
-    client = httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True)
     seen: dict[str, dict] = {}
+    hg_cache = load_hg_cache()
+    hg_cache_dirty = False
 
     tok = gh_token()
     api_headers = {"Accept": "application/vnd.github+json", "User-Agent": "hot-comments-collector"}
@@ -994,13 +1074,20 @@ def main() -> int:
         with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
             return bucket, fetch_search_bucket(tc, api_headers, bucket, q, per_page, today)
 
-    def _run_hg_feat() -> list[dict]:
+    def _run_hg_feat() -> tuple[list[dict], bool]:
         with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
-            return fetch_hellogithub_featured(tc)
+            return fetch_hellogithub_featured(tc, hg_cache)
 
     def _run_hg_vol() -> list[dict]:
         with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
             return fetch_hellogithub_periodical(tc)
+
+    cached_per = hg_cache.get("periodical") or {}
+    per_fresh = (
+        isinstance(cached_per, dict)
+        and bool(cached_per.get("items"))
+        and (time.time() - float(cached_per.get("ts") or 0)) < HG_PERIODICAL_TTL
+    )
 
     def _run_hg_iss() -> list[dict]:
         with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
@@ -1026,7 +1113,7 @@ def main() -> int:
         wk_fut = pool.submit(_run_trending, "weekly", "") if (not args.language and args.since == "daily") else None
         s_futs = {pool.submit(_run_search, sp): sp[0] for sp in search_specs}
         hg_feat_fut = pool.submit(_run_hg_feat) if not args.language else None
-        hg_vol_fut = pool.submit(_run_hg_vol) if not args.language else None
+        hg_vol_fut = pool.submit(_run_hg_vol) if (not args.language and not per_fresh) else None
         hg_iss_fut = pool.submit(_run_hg_iss) if not args.language else None
         hn_fut = pool.submit(_run_hn) if not args.language else None
 
@@ -1054,31 +1141,61 @@ def main() -> int:
             except Exception as e:
                 print(f"警告: GitHub Search({bucket}) 抓取失败: {e}")
         if hg_feat_fut is not None:
-            hg_feat = hg_feat_fut.result()
-            hg_feat_cnt = len(hg_feat)
-            for r in hg_feat:
-                merge_repo(seen, r)
-        if hg_vol_fut is not None:
-            hg_vol = hg_vol_fut.result()
+            try:
+                hg_feat, feat_dirty = hg_feat_fut.result()
+                hg_cache_dirty = hg_cache_dirty or feat_dirty
+                hg_feat_cnt = len(hg_feat)
+                for r in hg_feat:
+                    merge_repo(seen, r)
+            except Exception as e:
+                print(f"警告: HelloGitHub 精选抓取失败: {e}")
+        if not args.language and per_fresh:
+            hg_vol = [
+                dict(x, topics=list(x.get("topics") or []), buckets=list(x.get("buckets") or []), sources=list(x.get("sources") or []))
+                for x in cached_per["items"]
+            ]
             hg_vol_cnt = len(hg_vol)
             for r in hg_vol:
                 merge_repo(seen, r)
+        elif hg_vol_fut is not None:
+            try:
+                hg_vol = hg_vol_fut.result()
+                hg_vol_cnt = len(hg_vol)
+                if hg_vol:
+                    hg_cache["periodical"] = {
+                        "ts": time.time(),
+                        "items": [
+                            dict(x, topics=list(x.get("topics") or []), buckets=list(x.get("buckets") or []), sources=list(x.get("sources") or []))
+                            for x in hg_vol
+                        ],
+                    }
+                    hg_cache_dirty = True
+                for r in hg_vol:
+                    merge_repo(seen, r)
+            except Exception as e:
+                print(f"警告: HelloGitHub 月刊抓取失败: {e}")
         if hg_iss_fut is not None:
-            hg_iss = hg_iss_fut.result()
-            if tok and hg_iss:
-                enrich_repo_stats(hg_iss, api_headers, today)
-            hg_iss_filtered = [
-                r for r in hg_iss
-                if (not r.get("_archived")) and (any("已收录" in t for t in r["topics"]) or r["total_stars"] >= 30 or not tok)
-            ]
-            hg_iss_cnt = len(hg_iss_filtered)
-            for r in hg_iss_filtered:
-                merge_repo(seen, r)
+            try:
+                hg_iss = hg_iss_fut.result()
+                if tok and hg_iss:
+                    enrich_repo_stats(hg_iss, api_headers, today)
+                hg_iss_filtered = [
+                    r for r in hg_iss
+                    if (not r.get("_archived")) and (any("已收录" in t for t in r["topics"]) or r["total_stars"] >= 30 or not tok)
+                ]
+                hg_iss_cnt = len(hg_iss_filtered)
+                for r in hg_iss_filtered:
+                    merge_repo(seen, r)
+            except Exception as e:
+                print(f"警告: HelloGitHub 投稿抓取失败: {e}")
         if hn_fut is not None:
-            hn_items = hn_fut.result()
-            hn_cnt = len(hn_items)
-            for r in hn_items:
-                merge_repo(seen, r)
+            try:
+                hn_items = hn_fut.result()
+                hn_cnt = len(hn_items)
+                for r in hn_items:
+                    merge_repo(seen, r)
+            except Exception as e:
+                print(f"警告: Hacker News 抓取失败: {e}")
 
     candidates = [r for r in seen.values() if not is_noise_repo(r)]
     if not candidates:
@@ -1105,7 +1222,10 @@ def main() -> int:
     )[:25]
     # 往期馆藏反查：仅为主榜英文入选项目补全 HelloGitHub 往期中文解读、截图与 7 日曲线
     if not args.language:
-        hg_arch_cnt = cross_match_hellogithub(main_repos, seen)
+        hg_arch_cnt, match_dirty = cross_match_hellogithub(main_repos, seen, hg_cache)
+        hg_cache_dirty = hg_cache_dirty or match_dirty
+    if hg_cache_dirty:
+        save_hg_cache(hg_cache)
 
     # 只为刚刚尚未补全过详情的入选项目补一次（避免重复请求）
     if tok:
