@@ -7,6 +7,7 @@ import re
 import sys
 import time
 import unicodedata
+from urllib.parse import quote
 import xml.etree.ElementTree as ET
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -128,6 +129,29 @@ def fetch_hot_videos(client: httpx.Client, limit: int) -> list[dict]:
     return videos
 
 
+def fetch_hot_search(client: httpx.Client, limit: int = 15) -> list[dict]:
+    """免登录抓取 B站实时热搜词（search/square）。"""
+    for attempt in range(2):
+        try:
+            d = client.get("https://api.bilibili.com/x/web-interface/search/square", params={"limit": limit}).json()
+            if d.get("code") != 0:
+                return []
+            rows = (((d.get("data") or {}).get("trending") or {}).get("list")) or []
+            out = []
+            for idx, item in enumerate(rows[:limit], 1):
+                kw = str(item.get("keyword") or item.get("show_name") or "").strip()
+                label = str(item.get("show_name") or kw).strip()
+                if not kw:
+                    continue
+                out.append({"rank": idx, "title": label, "keyword": kw})
+            return out
+        except Exception:
+            if attempt == 0:
+                time.sleep(1.0)
+                continue
+    return []
+
+
 def get_cid(client: httpx.Client, bvid: str) -> int | None:
     # 热门/排行榜响应已带 cid，此函数仅作兜底；view 接口和视频页均有 412 风控，不用
     try:
@@ -179,6 +203,7 @@ def main() -> int:
     args = ap.parse_args()
 
     client = make_client()
+    hot_searches = fetch_hot_search(client, 15)
     videos = fetch_hot_videos(client, args.video_count)
     if not videos:
         print("未获取到热门视频列表")
@@ -229,6 +254,12 @@ def main() -> int:
     for i, (text, n) in enumerate(global_counter.most_common(args.global_top), 1):
         lines.append(f"#{i}  [{n} 次]  {text}")
     lines.append("")
+
+    if hot_searches:
+        lines.append("【B站实时热搜 TOP】")
+        for hs in hot_searches:
+            lines.append(f"#{hs['rank']}  {hs['title']} | https://search.bilibili.com/all?keyword={quote(hs['keyword'])}")
+        lines.append("")
 
     for vr in video_results:
         lines.append("-" * 60)

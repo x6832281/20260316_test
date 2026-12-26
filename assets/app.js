@@ -182,6 +182,7 @@
   var savedMap = loadSaved();
   var state = {
     query: '',
+    biliTab: 'videos',
     voicesExpanded: tweaks.density === 'all',
     dmExpanded: false,
     dmSelected: '',
@@ -461,46 +462,119 @@
     var q = state.query.trim().toLowerCase();
     var defaultLimit = tweaks.density === 'all' ? 999 : (Number(tweaks.density) || 6);
 
-    var src = D.bili || [];
-    var metaTxt = src.length ? (D.bili_videos || 50) + ' 个热门视频，入选 ' + src.length + ' 条' : '本期未收录';
-    var emptyMsg = D.date + ' 本期未收录 B站高赞评论数据。';
+    var hotVideos = D.bili_hot_videos || [];
+    var hotComments = D.bili || [];
+    var hotSearches = D.bili_hot_searches || [];
 
-    document.getElementById('voices-meta').textContent = metaTxt;
-    var list = src.filter(function (e) {
-      if (!q) return true;
-      var title = e.video || '';
-      return (e.content || '').toLowerCase().indexOf(q) !== -1 || title.toLowerCase().indexOf(q) !== -1 || (e.user || '').toLowerCase().indexOf(q) !== -1;
-    });
+    var tVid = document.getElementById('tab-bili-videos');
+    var tCmt = document.getElementById('tab-bili-comments');
+    var tSrc = document.getElementById('tab-bili-search');
+    if (tVid) tVid.hidden = !hotVideos.length;
+    if (tSrc) tSrc.hidden = !hotSearches.length;
+    if (state.biliTab === 'videos' && !hotVideos.length) state.biliTab = 'comments';
+    if (state.biliTab === 'search' && !hotSearches.length) state.biliTab = hotVideos.length ? 'videos' : 'comments';
+    if (tVid) tVid.setAttribute('aria-selected', String(state.biliTab === 'videos'));
+    if (tCmt) tCmt.setAttribute('aria-selected', String(state.biliTab === 'comments'));
+    if (tSrc) tSrc.setAttribute('aria-selected', String(state.biliTab === 'search'));
+
+    var metaParts = [];
+    if (hotVideos.length) metaParts.push('热门视频 ' + hotVideos.length + ' 个');
+    if (hotComments.length) metaParts.push('高赞评论 ' + hotComments.length + ' 条');
+    if (hotSearches.length) metaParts.push('实时热搜 ' + hotSearches.length + ' 条');
+    document.getElementById('voices-meta').textContent = metaParts.length ? metaParts.join(' · ') + '，均附直达链接' : '本期未收录';
 
     var listEl = document.getElementById('voices-list');
     var moreBtn = document.getElementById('voices-more');
-    if (!list.length) {
-      listEl.innerHTML = '<p class="empty-block">' + esc(q ? '当前关键词下无匹配评论。' : emptyMsg) + '</p>';
-      moreBtn.hidden = true;
-    } else {
-      var shown = state.voicesExpanded ? list : list.slice(0, defaultLimit);
-      listEl.innerHTML = shown.map(function (e) {
-        var txt = cleanComment(e.content) || e.content;
-        var title = e.video || '';
-        var dt = fmtDateShort(e.time, D.date);
-        var u = safeUrl(e.url);
-        var srcHtml = u
-          ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">《' + esc(cut(title, 24)) + '》</a>'
-          : '《' + esc(cut(title, 24)) + '》';
-        return '<article class="voice-item">' +
-          '<p class="voice-q">' + esc(txt) + '</p>' +
-          '<div class="voice-meta">' +
-            '<span class="voice-src">' + esc(e.user) + (dt ? ' ' + esc(dt) : '') + ' / ' + srcHtml + '</span>' +
-            '<span class="voice-likes">' + e.likes.toLocaleString() + ' 赞</span>' +
-          '</div>' +
-        '</article>';
-      }).join('');
-      if (list.length > defaultLimit) {
-        moreBtn.hidden = false;
-        moreBtn.textContent = state.voicesExpanded ? '收起列表' : '查看全部 ' + list.length + ' 条热评';
-      } else {
+    var list, noun;
+
+    if (state.biliTab === 'videos') {
+      noun = '个热门视频';
+      list = hotVideos.filter(function (v) {
+        if (!q) return true;
+        var dmTxt = (v.top_dm || []).map(function (d) { return d.text; }).join(' ');
+        return (v.title + ' ' + v.up + ' ' + dmTxt).toLowerCase().indexOf(q) !== -1;
+      });
+      if (!list.length) {
+        listEl.innerHTML = '<p class="empty-block">' + esc(q ? '当前关键词下无匹配热门视频。' : D.date + ' 本期未收录 B站热门视频数据。') + '</p>';
         moreBtn.hidden = true;
+      } else {
+        var shownV = state.voicesExpanded ? list : list.slice(0, defaultLimit);
+        listEl.innerHTML = shownV.map(function (v) {
+          var u = safeUrl(v.url);
+          var titleHtml = u
+            ? '<a class="bv-link" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a>'
+            : '<span class="bv-link">' + esc(v.title) + '</span>';
+          var dmChips = (v.top_dm || []).slice(0, 3).map(function (d) {
+            return '<span class="rr-tag">' + esc(d.text) + ' · ' + d.count + '</span>';
+          }).join('');
+          return '<article class="voice-item">' +
+            titleHtml +
+            (dmChips ? '<div class="bv-dms">' + dmChips + '</div>' : '') +
+            '<div class="voice-meta">' +
+              '<span class="voice-src">#' + v.rank + ' · UP ' + esc(v.up) + (v.source ? ' · ' + esc(v.source) : '') + ' · 弹幕 ' + Number(v.danmaku || 0).toLocaleString() + '</span>' +
+              '<span class="voice-likes">' + fmtWan(v.view || 0) + ' 播放</span>' +
+            '</div>' +
+          '</article>';
+        }).join('');
       }
+    } else if (state.biliTab === 'search') {
+      noun = '条实时热搜';
+      list = hotSearches.filter(function (s) { return !q || s.title.toLowerCase().indexOf(q) !== -1; });
+      if (!list.length) {
+        listEl.innerHTML = '<p class="empty-block">' + esc(q ? '当前关键词下无匹配热搜。' : D.date + ' 本期未收录 B站实时热搜。') + '</p>';
+        moreBtn.hidden = true;
+      } else {
+        var shownS = state.voicesExpanded ? list : list.slice(0, Math.max(defaultLimit, 10));
+        listEl.innerHTML = shownS.map(function (s) {
+          var u = safeUrl(s.url);
+          var linkHtml = u
+            ? '<a class="bv-link" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>'
+            : '<span class="bv-link">' + esc(s.title) + '</span>';
+          return '<article class="voice-item">' +
+            '<div class="voice-meta" style="margin-top:0;align-items:center">' +
+              '<span style="display:flex;align-items:baseline;gap:10px;min-width:0"><span class="dir-count">#' + s.rank + '</span>' + linkHtml + '</span>' +
+              (u ? '<a class="voice-src" href="' + esc(u) + '" target="_blank" rel="noopener">搜索直达 ↗</a>' : '') +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+    } else {
+      noun = '条热评';
+      list = hotComments.filter(function (e) {
+        if (!q) return true;
+        var title = e.video || '';
+        return (e.content || '').toLowerCase().indexOf(q) !== -1 || title.toLowerCase().indexOf(q) !== -1 || (e.user || '').toLowerCase().indexOf(q) !== -1;
+      });
+      if (!list.length) {
+        listEl.innerHTML = '<p class="empty-block">' + esc(q ? '当前关键词下无匹配评论。' : D.date + ' 本期未收录 B站高赞评论数据。') + '</p>';
+        moreBtn.hidden = true;
+      } else {
+        var shownC = state.voicesExpanded ? list : list.slice(0, defaultLimit);
+        listEl.innerHTML = shownC.map(function (e) {
+          var txt = cleanComment(e.content) || e.content;
+          var title = e.video || '';
+          var dt = fmtDateShort(e.time, D.date);
+          var u = safeUrl(e.url);
+          var srcHtml = u
+            ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">《' + esc(cut(title, 24)) + '》</a>'
+            : '《' + esc(cut(title, 24)) + '》';
+          return '<article class="voice-item">' +
+            '<p class="voice-q">' + esc(txt) + '</p>' +
+            '<div class="voice-meta">' +
+              '<span class="voice-src">' + esc(e.user) + (dt ? ' ' + esc(dt) : '') + ' / ' + srcHtml + '</span>' +
+              '<span class="voice-likes">' + e.likes.toLocaleString() + ' 赞</span>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+    }
+
+    var thresh = state.biliTab === 'search' ? Math.max(defaultLimit, 10) : defaultLimit;
+    if (list.length > thresh) {
+      moreBtn.hidden = false;
+      moreBtn.textContent = state.voicesExpanded ? '收起列表' : '查看全部 ' + list.length + ' ' + noun;
+    } else {
+      moreBtn.hidden = true;
     }
   }
 
@@ -526,7 +600,7 @@
     box.innerHTML = shown.map(function (d, idx) {
       var pct = Math.max(3, Math.round((d.count / maxCnt) * 100));
       var active = state.dmSelected === d.text;
-      return '<button type="button" class="bar-row' + (active ? ' is-active' : '') + '" data-dm="' + esc(d.text) + '" data-cnt="' + d.count + '" data-rank="' + d.rank + '">' +
+      return '<button type="button" class="bar-row' + (active ? ' is-active' : '') + '" data-dm="' + esc(d.text) + '" data-cnt="' + d.count + '" data-rank="' + d.rank + '" data-dm-vid="' + esc(d.top_video || '') + '" data-dm-url="' + esc(safeUrl(d.top_url || '')) + '">' +
         '<span class="bar-word">' + esc(d.text) + '</span>' +
         '<span class="bar-track"><span class="bar-fill' + (idx === 0 ? ' is-top' : '') + '" style="width:' + pct + '%"></span></span>' +
         '<span class="bar-cnt">' + d.count.toLocaleString() + '</span>' +
@@ -535,7 +609,10 @@
     box.querySelectorAll('.bar-row').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.dmSelected = btn.getAttribute('data-dm');
-        insp.innerHTML = '第 <strong>' + btn.getAttribute('data-rank') + '</strong> 名「<strong>' + esc(state.dmSelected) + '</strong>」，跨 ' + (D.dm_videos || 50) + ' 个热门视频出现 <strong>' + Number(btn.getAttribute('data-cnt')).toLocaleString() + '</strong> 次';
+        var vUrl = safeUrl(btn.getAttribute('data-dm-url') || '');
+        var vTitle = btn.getAttribute('data-dm-vid') || '';
+        insp.innerHTML = '第 <strong>' + btn.getAttribute('data-rank') + '</strong> 名「<strong>' + esc(state.dmSelected) + '</strong>」，跨 ' + (D.dm_videos || 50) + ' 个热门视频出现 <strong>' + Number(btn.getAttribute('data-cnt')).toLocaleString() + '</strong> 次' +
+          (vUrl && vTitle ? '<br><a class="dm-src-link" href="' + esc(vUrl) + '" target="_blank" rel="noopener">代表出处：《' + esc(cut(vTitle, 22)) + '》 ↗</a>' : '');
         renderDanmakuBars();
       });
     });
@@ -762,6 +839,7 @@
   function applyIssuePayload(dateStr, payload) {
     D = payload;
     window.__DAILY_DATA__ = payload;
+    state.biliTab = (payload.bili_hot_videos || []).length ? 'videos' : 'comments';
     state.voicesExpanded = tweaks.density === 'all';
     state.dmExpanded = false;
     state.dmSelected = '';
@@ -770,7 +848,7 @@
     state.hbPlat = '全部';
     state.hbExpanded = false;
     var insp = document.getElementById('dm-inspect');
-    if (insp) insp.textContent = '点击任意词条查看跨视频累计频次';
+    if (insp) insp.textContent = '点击任意词条查看累计频次与出处视频';
     renderAll();
   }
 
@@ -839,6 +917,12 @@
     }
   });
 
+  var tVidBtn = document.getElementById('tab-bili-videos');
+  if (tVidBtn) tVidBtn.addEventListener('click', function () { state.biliTab = 'videos'; state.voicesExpanded = tweaks.density === 'all'; renderVoices(); });
+  var tCmtBtn = document.getElementById('tab-bili-comments');
+  if (tCmtBtn) tCmtBtn.addEventListener('click', function () { state.biliTab = 'comments'; state.voicesExpanded = tweaks.density === 'all'; renderVoices(); });
+  var tSrcBtn = document.getElementById('tab-bili-search');
+  if (tSrcBtn) tSrcBtn.addEventListener('click', function () { state.biliTab = 'search'; state.voicesExpanded = tweaks.density === 'all'; renderVoices(); });
   document.getElementById('voices-more').addEventListener('click', function () { state.voicesExpanded = !state.voicesExpanded; renderVoices(); });
   document.getElementById('dm-more').addEventListener('click', function () { state.dmExpanded = !state.dmExpanded; renderDanmakuBars(); });
   document.getElementById('gh-more').addEventListener('click', function () { state.ghExpanded = !state.ghExpanded; renderDirectory(); });

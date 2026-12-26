@@ -153,7 +153,59 @@ def parse_danmaku_text(text: str) -> dict | None:
     ]
     if not entries:
         return None
-    return {"videos": int(head.group(1)), "total": to_int(head.group(2)), "entries": entries}
+
+    hot_searches = []
+    hs_sec = re.search(r"【B站实时热搜 TOP】\s*\n(.*?)(?:\n-{10,}|\Z)", text, re.S)
+    if hs_sec:
+        for hm in re.finditer(r"^#(\d+)\s+(.+?)\s*\|\s*(https?://\S+)\s*$", hs_sec.group(1), re.M):
+            hot_searches.append({
+                "rank": int(hm.group(1)),
+                "title": html.unescape(hm.group(2).strip()),
+                "url": hm.group(3).strip(),
+            })
+
+    videos = []
+    dm_source_map: dict[str, tuple[int, str, str]] = {}
+    for blk in re.split(r"(?m)^-{20,}\s*$", text)[1:]:
+        title_m = re.search(r"^《(.+)》\s*$", blk, re.M)
+        meta_m = re.search(r"^UP:\s*(.+?)\s*\|\s*播放\s*([\d,]+)\s*\|\s*弹幕总量\s*([\d,]+)", blk, re.M)
+        link_m = re.search(r"^链接:\s*(\S+)(?:\s+\(来源:\s*([^)]+)\))?", blk, re.M)
+        if not (title_m and meta_m and link_m):
+            continue
+        title = html.unescape(title_m.group(1).strip())
+        url = link_m.group(1).strip()
+        top_dm = []
+        for dm_m in re.finditer(r"^\s+\[(\d+) 次\]\s+(.+)$", blk, re.M):
+            cnt = int(dm_m.group(1))
+            w = html.unescape(dm_m.group(2).strip())
+            top_dm.append({"text": w, "count": cnt})
+            prev = dm_source_map.get(w)
+            if not prev or cnt > prev[0]:
+                dm_source_map[w] = (cnt, title, url)
+        videos.append({
+            "rank": len(videos) + 1,
+            "title": title,
+            "up": html.unescape(meta_m.group(1).strip()),
+            "view": to_int(meta_m.group(2)),
+            "danmaku": to_int(meta_m.group(3)),
+            "url": url,
+            "source": (link_m.group(2) or "热门").strip(),
+            "top_dm": top_dm[:3],
+        })
+
+    for e in entries:
+        src = dm_source_map.get(e["text"])
+        if src:
+            e["top_video"] = src[1]
+            e["top_url"] = src[2]
+
+    return {
+        "videos": int(head.group(1)),
+        "total": to_int(head.group(2)),
+        "entries": entries,
+        "hot_videos": videos,
+        "hot_searches": hot_searches,
+    }
 
 
 def parse_danmaku(path: Path) -> dict | None:
@@ -479,7 +531,13 @@ def build_issue_payload(data: dict, zh: dict, date_str: str, base_obj: dict | No
         out.update({"bili_videos": bc["videos"], "bili_selected": bc["selected"], "bili_min_likes": bc["min_likes"], "bili": bc["entries"]})
     if data.get("danmaku"):
         dm = data["danmaku"]
-        out.update({"dm_videos": dm["videos"], "dm_total": dm["total"], "danmaku": dm["entries"]})
+        out.update({
+            "dm_videos": dm["videos"],
+            "dm_total": dm["total"],
+            "danmaku": dm["entries"],
+            "bili_hot_videos": dm.get("hot_videos") or [],
+            "bili_hot_searches": dm.get("hot_searches") or [],
+        })
     if data.get("github"):
         gh = data["github"]
         gh_items = [dict(e, desc_zh=zh.get(e["repo"], "")) for e in gh["entries"]]
@@ -586,9 +644,23 @@ def run_self_test() -> int:
     bc = parse_bili_comments_text(sample_bili)
     assert bc and bc["videos"] == 40 and bc["entries"][0]["view"] == 12345
 
-    sample_dm = "视频数: 40 | 弹幕总数: 10,000\n\n#1  [320 次]  前方高能 &amp; 帅\n"
+    sample_dm = (
+        "视频数: 40 | 弹幕总数: 10,000\n\n"
+        "【全局热门弹幕 TOP】\n"
+        "#1  [320 次]  前方高能 &amp; 帅\n\n"
+        "【B站实时热搜 TOP】\n"
+        "#1  测试热搜词 | https://search.bilibili.com/all?keyword=test\n\n"
+        "------------------------------------------------------------\n"
+        "《测试热门视频》\n"
+        "UP: 测试UP | 播放 123456 | 弹幕总量 789 | 采集到 500 条\n"
+        "链接: https://www.bilibili.com/video/BV1demo  (来源: 热门)\n"
+        "    [320 次]  前方高能 &amp; 帅\n"
+    )
     dm = parse_danmaku_text(sample_dm)
     assert dm and dm["total"] == 10000 and dm["entries"][0]["text"] == "前方高能 & 帅"
+    assert dm["entries"][0]["top_url"] == "https://www.bilibili.com/video/BV1demo"
+    assert len(dm["hot_videos"]) == 1 and dm["hot_videos"][0]["view"] == 123456
+    assert len(dm["hot_searches"]) == 1 and dm["hot_searches"][0]["title"] == "测试热搜词"
 
     sample_gh = """============================================================
 项目数: 2 | 候选池: 10
