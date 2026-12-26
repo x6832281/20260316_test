@@ -67,5 +67,8 @@
   "fixamans/discord-local-uncensored-ai-deep-live-cam-v2-sadarin": "用本地 AI 实时变换摄像头画面并推流至 Discord 的工作流工具。",
   "sergqwer/strata-nvfp4": "面向单张 RTX 显卡的 Strata 分支，支持运行 Qwen3.8/Qwen4 量化大模型并可选无审查模式。",
   "vipeak/vipeak-ai-intro": "成人向（18+）无审查 AI 视频生成 API 服务，支持文生/图生视频与按积分计费。",
-  "Ray-lea/Argus": "基于 Rust 与 GPUI Kit 构建的现代 Windows 任务管理器。"
+  "Ray-lea/Argus": "基于 Rust 与 GPUI Kit 构建的现代 Windows 任务管理器。",
+  "voyager-so/physika": "面向 AI 智能体的物理引擎，为 Blender 提供刚体、断裂与破坏模拟，速度最高提升 15 倍。",
+  "HyunSeob/droidpod": "将闲置安卓手机变为远程 MCP 服务端，无需电脑或 Root，让 AI 智能体直接操控真机。",
+  "Carm1ne6/jailbreak-every-ai": "一键破甲本机主流 AI 智能体与对话端（Claude Code、Codex 等）的提示词工具。"
 }
