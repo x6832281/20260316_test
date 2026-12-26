@@ -71,7 +71,7 @@ CATEGORY_RULES = [
         "经济", "民营", "股市", "a股", "港股", "美股", "基金", "黄金", "外汇", "汇率", "央行", "利率",
         "房价", "楼市", "买房", "租房", "消费", "补贴", "通胀", "银行", "保险", "裁员", "开除", "辞职",
         "工资", "薪酬", "年终奖", "职场", "加班", "企业", "品牌", "营收", "利润", "市值", "上市", "融资",
-        "收购", "售后", "维修", "机车", "外卖", "电商", "涨价", "司机", "订单", "营收", "京东", "阿里",
+        "收购", "售后", "维修", "机车", "外卖", "电商", "涨价", "司机", "订单", "京东", "阿里",
         "腾讯", "字节", "拼多多", "美团", "有钱人",
     ]),
     ("社会民生", [
@@ -161,26 +161,8 @@ def lcs_len(a: str, b: str) -> int:
 
 
 def is_same_topic(title_a: str, title_b: str) -> bool:
-    na = normalize_for_dedup(title_a)
-    nb = normalize_for_dedup(title_b)
-    if not na or not nb:
-        return False
-    if na == nb:
-        return True
-    shorter = min(len(na), len(nb))
-    if shorter >= 4 and (na in nb or nb in na):
-        return True
-    lc = lcs_len(na, nb)
-    if lc >= 5 or (lc >= 4 and lc / shorter >= 0.45):
-        return True
-    ba = char_bigrams(na)
-    bb = char_bigrams(nb)
-    if not ba or not bb:
-        return False
-    inter = ba & bb
-    if len(inter) >= 2 and len(inter) / len(ba | bb) >= 0.34:
-        return True
-    return False
+    na, nb = normalize_for_dedup(title_a), normalize_for_dedup(title_b)
+    return _is_same_normalized(na, nb, char_bigrams(na), char_bigrams(nb))
 
 
 def format_hot_value(raw_val: str, platform: str) -> str:
@@ -193,7 +175,7 @@ def format_hot_value(raw_val: str, platform: str) -> str:
         num = int(m.group(1))
         unit = m.group(2) or ("播放" if platform == "B站" else "热度")
         return f"{num / 10000:.1f}万{unit}"
-    return s.replace("万热度", "万热度")
+    return s
 
 
 def _kw_match(kw: str, text: str) -> bool:

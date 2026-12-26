@@ -131,10 +131,9 @@ def main() -> int:
         if not cid or cid in seen:
             continue
         seen.add(cid)
-        if cutoff is not None and parse_count(c.get("create_time")) > 10**12:
-            ts = parse_count(c.get("create_time")) // 1000
-        else:
-            ts = parse_count(c.get("create_time"))
+        ts = parse_count(c.get("create_time"))
+        if ts > 10**12:
+            ts //= 1000
         if cutoff is not None and (ts <= 0 or ts < cutoff):
             continue
         likes = parse_count(c.get("like_count"))

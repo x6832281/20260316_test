@@ -81,10 +81,12 @@ def fetch_hot_videos(client: httpx.Client, limit: int) -> list[dict]:
             videos.append({
                 "aid": v.get("aid"),
                 "bvid": bvid,
+                "cid": v.get("cid"),
                 "title": v.get("title", ""),
                 "up": v.get("owner", {}).get("name", ""),
                 "view": stat.get("view", 0),
                 "reply": stat.get("reply", 0),
+                "danmaku": stat.get("danmaku", 0),
                 "source": source,
             })
             if len(videos) >= limit:

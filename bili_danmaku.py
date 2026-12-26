@@ -17,6 +17,8 @@ from pathlib import Path
 
 import httpx
 
+from bili_comments import HEADERS, fetch_hot_videos, make_client
+
 try:
     import truststore
     truststore.inject_into_ssl()
@@ -68,66 +70,6 @@ def is_noise(text: str) -> bool:
     if not alnum_cjk or len(alnum_cjk) / max(1, len(compact)) < 0.5:
         return True
     return False
-
-
-def count_key(text: str) -> str:
-    return normalize_danmaku_key(text)
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-    "Referer": "https://www.bilibili.com/",
-}
-
-
-def make_client() -> httpx.Client:
-    client = httpx.Client(headers=HEADERS, timeout=20, follow_redirects=True)
-    try:
-        r = client.get("https://api.bilibili.com/x/frontend/finger/spi")
-        d = r.json()
-        client.cookies.set("buvid3", d["data"]["b_3"], domain=".bilibili.com")
-        client.cookies.set("buvid4", d["data"]["b_4"], domain=".bilibili.com")
-    except Exception:
-        pass
-    return client
-
-
-def fetch_hot_videos(client: httpx.Client, limit: int) -> list[dict]:
-    videos: list[dict] = []
-    seen: set[str] = set()
-    for url, params, source in (
-        ("https://api.bilibili.com/x/web-interface/popular", {"ps": 20, "pn": 1}, "热门"),
-        ("https://api.bilibili.com/x/web-interface/popular", {"ps": 20, "pn": 2}, "热门"),
-        ("https://api.bilibili.com/x/web-interface/ranking/v2", {"rid": 0, "type": "all"}, "排行榜"),
-    ):
-        for attempt in range(2):
-            try:
-                d = client.get(url, params=params).json()
-                break
-            except Exception:
-                if attempt == 0:
-                    time.sleep(1.5)
-                    continue
-                d = {}
-        if d.get("code") != 0:
-            continue
-        for v in d.get("data", {}).get("list", []):
-            bvid = v.get("bvid", "")
-            if not bvid or bvid in seen:
-                continue
-            seen.add(bvid)
-            stat = v.get("stat", {})
-            videos.append({
-                "bvid": bvid,
-                "cid": v.get("cid"),
-                "title": v.get("title", ""),
-                "up": v.get("owner", {}).get("name", ""),
-                "view": stat.get("view", 0),
-                "danmaku": stat.get("danmaku", 0),
-                "source": source,
-            })
-            if len(videos) >= limit:
-                return videos
-    return videos
 
 
 def fetch_hot_search(client: httpx.Client, limit: int = 15) -> list[dict]:
@@ -254,7 +196,7 @@ def main() -> int:
         if not cid:
             print(f"[{i}/{len(videos)}] {v['title'][:30]} - 取cid失败，跳过")
             continue
-        counter = Counter(count_key(d["text"]) for d in danmakus if not is_noise(d["text"]))
+        counter = Counter(normalize_danmaku_key(d["text"]) for d in danmakus if not is_noise(d["text"]))
         global_counter.update(counter)
         vurl = f"https://www.bilibili.com/video/{v['bvid']}"
         for w, n in counter.items():

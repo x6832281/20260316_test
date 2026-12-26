@@ -321,10 +321,4 @@
     if (chart2) chart2.resize();
     if (chart3) chart3.resize();
   });
-  var observer = new MutationObserver(function (mutations) {
-    mutations.forEach(function (m) {
-      if (m.attributeName === 'data-theme' || m.attributeName === 'data-font-scale') renderCharts();
-    });
-  });
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-font-scale'] });
 })();
