@@ -968,7 +968,82 @@
     renderDanmakuBars();
     renderDirectory();
     renderFooterHealth();
+    updateTocMeta();
     applyTweaks(false);
+  }
+
+  // 左侧建筑边栏目录（方案 C）
+  var tocNav = document.getElementById('toc-rail');
+  var tocLinks = tocNav ? Array.prototype.slice.call(tocNav.querySelectorAll('a[data-toc-id]')) : [];
+  var tocIds = tocLinks.map(function (a) { return a.getAttribute('data-toc-id'); });
+  var tocIndicator = document.getElementById('toc-indicator');
+  var tocDrawerBtn = document.getElementById('toc-drawer-btn');
+  var tocCloseBtn = document.getElementById('toc-close-btn');
+  var tocBackdrop = document.getElementById('toc-backdrop');
+
+  function setTocOpen(open) {
+    document.body.classList.toggle('toc-open', open);
+    if (tocDrawerBtn) tocDrawerBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  function updateTocMeta() {
+    if (!tocNav) return;
+    var dateEl = document.getElementById('toc-date');
+    if (dateEl && D.date) dateEl.textContent = String(D.date).replace(/-/g, '.');
+    var counts = {
+      'sec-hotboard': (D.hotboard || []).length,
+      'sec-voices': (D.bili_hot_videos || []).length,
+      'sec-directory': (D.github || []).length
+    };
+    tocLinks.forEach(function (a) {
+      var sup = a.querySelector('.toc-sup');
+      var n = counts[a.getAttribute('data-toc-id')];
+      if (sup) sup.textContent = n > 0 ? String(n) : '';
+    });
+    updateTocActive();
+  }
+
+  function updateTocActive() {
+    if (!tocNav || !tocLinks.length) return;
+    var cur = tocIds[0];
+    var probe = window.scrollY + Math.min(220, window.innerHeight * 0.28);
+    for (var i = 0; i < tocIds.length; i++) {
+      var el = document.getElementById(tocIds[i]);
+      if (el && el.getBoundingClientRect().top + window.scrollY <= probe) cur = tocIds[i];
+    }
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {
+      cur = tocIds[tocIds.length - 1];
+    }
+    var activeEl = null;
+    tocLinks.forEach(function (a) {
+      var on = a.getAttribute('data-toc-id') === cur;
+      a.classList.toggle('is-active', on);
+      if (on) { a.setAttribute('aria-current', 'location'); activeEl = a; }
+      else a.removeAttribute('aria-current');
+    });
+    if (tocIndicator && activeEl && window.innerWidth > 1140) {
+      var rLink = activeEl.getBoundingClientRect();
+      var rNav = tocNav.getBoundingClientRect();
+      tocIndicator.style.transform = 'translateY(' + Math.round(rLink.top - rNav.top + 8) + 'px)';
+      tocIndicator.style.height = Math.max(18, Math.round(rLink.height - 16)) + 'px';
+    }
+  }
+
+  if (tocNav) {
+    window.addEventListener('scroll', updateTocActive, { passive: true });
+    window.addEventListener('resize', updateTocActive, { passive: true });
+    tocLinks.forEach(function (a) {
+      a.addEventListener('click', function () {
+        setTocOpen(false);
+        setTimeout(updateTocActive, 90);
+      });
+    });
+    if (tocDrawerBtn) tocDrawerBtn.addEventListener('click', function () { setTocOpen(!document.body.classList.contains('toc-open')); });
+    if (tocCloseBtn) tocCloseBtn.addEventListener('click', function () { setTocOpen(false); });
+    if (tocBackdrop) tocBackdrop.addEventListener('click', function () { setTocOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('toc-open')) setTocOpen(false);
+    });
   }
 
   function initIssueSelector() {
