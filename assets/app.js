@@ -182,7 +182,6 @@
   var savedMap = loadSaved();
   var state = {
     query: '',
-    voiceTab: 'bili',
     voicesExpanded: tweaks.density === 'all',
     dmExpanded: false,
     dmSelected: '',
@@ -462,34 +461,14 @@
     var q = state.query.trim().toLowerCase();
     var defaultLimit = tweaks.density === 'all' ? 999 : (Number(tweaks.density) || 6);
 
-    var tabMap = {
-      bili: document.getElementById('tab-bili'),
-      xhs: document.getElementById('tab-xhs-classic'),
-      xhsToday: document.getElementById('tab-xhs-today')
-    };
-    Object.keys(tabMap).forEach(function (k) {
-      if (tabMap[k]) tabMap[k].setAttribute('aria-selected', String(state.voiceTab === k));
-    });
-
-    var src, emptyMsg, metaTxt, isBili = state.voiceTab === 'bili';
-    if (isBili) {
-      src = D.bili || [];
-      metaTxt = src.length ? (D.bili_videos || 50) + ' 个热门视频，入选 ' + src.length + ' 条' : '本期未收录';
-      emptyMsg = D.date + ' 本期未收录 B站高赞评论数据。';
-    } else if (state.voiceTab === 'xhs') {
-      src = D.xhs || [];
-      metaTxt = src.length ? Number(D.xhs_total || 0).toLocaleString() + ' 条入池，入选 ' + src.length + ' 条' : '本期未收录';
-      emptyMsg = D.date + ' 本期未收录小红书高赞评论（待扫码登录后补采）。';
-    } else {
-      src = D.xhs_today || [];
-      metaTxt = '近 24 小时新帖观察，入选 ' + src.length + ' 条';
-      emptyMsg = D.date + ' 近 24 小时符合点赞门槛的新增评论为 0 条，不混入旧缓存。';
-    }
+    var src = D.bili || [];
+    var metaTxt = src.length ? (D.bili_videos || 50) + ' 个热门视频，入选 ' + src.length + ' 条' : '本期未收录';
+    var emptyMsg = D.date + ' 本期未收录 B站高赞评论数据。';
 
     document.getElementById('voices-meta').textContent = metaTxt;
     var list = src.filter(function (e) {
       if (!q) return true;
-      var title = isBili ? (e.video || '') : (e.note || '');
+      var title = e.video || '';
       return (e.content || '').toLowerCase().indexOf(q) !== -1 || title.toLowerCase().indexOf(q) !== -1 || (e.user || '').toLowerCase().indexOf(q) !== -1;
     });
 
@@ -502,10 +481,11 @@
       var shown = state.voicesExpanded ? list : list.slice(0, defaultLimit);
       listEl.innerHTML = shown.map(function (e) {
         var txt = cleanComment(e.content) || e.content;
-        var title = isBili ? (e.video || '') : (e.note || '');
+        var title = e.video || '';
         var dt = fmtDateShort(e.time, D.date);
-        var srcHtml = e.url
-          ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">《' + esc(cut(title, 24)) + '》</a>'
+        var u = safeUrl(e.url);
+        var srcHtml = u
+          ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">《' + esc(cut(title, 24)) + '》</a>'
           : '《' + esc(cut(title, 24)) + '》';
         return '<article class="voice-item">' +
           '<p class="voice-q">' + esc(txt) + '</p>' +
@@ -520,16 +500,6 @@
         moreBtn.textContent = state.voicesExpanded ? '收起列表' : '查看全部 ' + list.length + ' 条热评';
       } else {
         moreBtn.hidden = true;
-      }
-    }
-
-    var noteEl = document.getElementById('xhs-status-note');
-    if (noteEl) {
-      if (isBili && !(D.xhs || []).length) {
-        noteEl.hidden = false;
-        noteEl.textContent = '小红书说明：' + D.date + ' 默认免登录跳过小红书采集，如需人工补采可加 --with-xhs，未混入昨日旧评论。';
-      } else {
-        noteEl.hidden = true;
       }
     }
   }
@@ -792,7 +762,6 @@
   function applyIssuePayload(dateStr, payload) {
     D = payload;
     window.__DAILY_DATA__ = payload;
-    state.voiceTab = (payload.bili || []).length ? 'bili' : 'xhs';
     state.voicesExpanded = tweaks.density === 'all';
     state.dmExpanded = false;
     state.dmSelected = '';
@@ -870,9 +839,6 @@
     }
   });
 
-  document.getElementById('tab-bili').addEventListener('click', function () { state.voiceTab = 'bili'; state.voicesExpanded = tweaks.density === 'all'; renderVoices(); });
-  document.getElementById('tab-xhs-classic').addEventListener('click', function () { state.voiceTab = 'xhs'; state.voicesExpanded = tweaks.density === 'all'; renderVoices(); });
-  document.getElementById('tab-xhs-today').addEventListener('click', function () { state.voiceTab = 'xhsToday'; state.voicesExpanded = tweaks.density === 'all'; renderVoices(); });
   document.getElementById('voices-more').addEventListener('click', function () { state.voicesExpanded = !state.voicesExpanded; renderVoices(); });
   document.getElementById('dm-more').addEventListener('click', function () { state.dmExpanded = !state.dmExpanded; renderDanmakuBars(); });
   document.getElementById('gh-more').addEventListener('click', function () { state.ghExpanded = !state.ghExpanded; renderDirectory(); });
