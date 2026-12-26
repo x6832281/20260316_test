@@ -1,6 +1,6 @@
 ﻿============================================================
 GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN 热议
-项目数: 115 | 候选池: 271 | 生成时间: 2026-12-26 14:55:59
+项目数: 115 | 候选池: 271 | 生成时间: 2026-12-26 14:57:09
 ============================================================
 
 #1  the-shop/mitnc
@@ -14,11 +14,11 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/the-shop/mitnc
 
 #2  anomalyco/blood
-    日均 +870 星 | 总星 12,185 | Fork 447 | C
+    日均 +870 星 | 总星 12,186 | Fork 447 | C
     赛道: 开发 · 底层
     发现: 30天黑马, 效率自托管, Hacker News
     建库: 2026-12-12 | 活跃: 2026-12-26 | 协议: MIT
-    动态: 较前日+1569★ | 连续8天
+    动态: 较前日+1570★ | 连续8天
     标签: blood, cli, compiler, programming-language, refinement-types
     HN: 627|318|https://news.ycombinator.com/item?id=51013015
     简介: A stupidly fast language for building anything.
@@ -48,7 +48,7 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/thom-heinrich/piratecontextprotocol
 
 #5  fursonek/smooth
-    日均 +1796 星 | 总星 3,591 | Fork 309 | Rust
+    日均 +1796 星 | 总星 3,592 | Fork 309 | Rust
     赛道: 开发 · 底层
     发现: 7天新锐, 14天潜质
     建库: 2026-12-24 | 活跃: 2026-12-25 | 协议: GPL-3.0
@@ -471,11 +471,11 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/21ar/open-ui
 
 #37  kalil0321/reverse-api-engineer
-    今日 +1504 星 | 总星 11,872 | Fork 1,095 | Python
+    今日 +1504 星 | 总星 11,874 | Fork 1,096 | Python
     赛道: AI · Agent
     发现: 今日热榜, 本周热榜
     建库: 2025-12-23 | 活跃: 2026-12-25 | 协议: MIT
-    动态: 较前日+981★ | 连续3天
+    动态: 较前日+983★ | 连续3天
     简介: Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.
     主页: https://reverseapi.dev
     链接: https://github.com/kalil0321/reverse-api-engineer
@@ -648,11 +648,11 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/RitOnchain/opentick
 
 #51  ccch1mneyyy/dsh-Go
-    今日 +2375 星 | 总星 78,370 | Fork 3,263 | Dart
+    今日 +2375 星 | 总星 78,376 | Fork 3,263 | Dart
     赛道: AI · Agent
     发现: 今日热榜
     建库: 2026-10-25 | 活跃: 2026-12-24 | 协议: AGPL-3.0
-    动态: 较前日+1641★ | 连续2天 | 跃升↑6
+    动态: 较前日+1647★ | 连续2天 | 跃升↑6
     标签: ai-agent, android, android-app, coding-agent, deepseek
     特征: 中文支持
     简介: dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。
@@ -857,11 +857,11 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/eternity4719/HowToLiveBetter
 
 #67  nextlevelbuilder/ui-ux-pro-max-skill
-    今日 +1962 星 | 总星 172,046 | Fork 17,890 | Python
+    今日 +1962 星 | 总星 172,047 | Fork 17,890 | Python
     赛道: 前端 · 创意
     发现: 今日热榜, HelloGitHub往期
     建库: 2025-11-30 | 活跃: 2026-12-26 | 协议: MIT
-    动态: 较前日+851★ | 连续3天
+    动态: 较前日+852★ | 连续3天
     标签: ai-skills, antigravity, claude, claude-code, codex
     看点: AI 编程助手的设计增强插件
     特征: 中文支持 | 7日+5985星 | HG评分:10.0 | HG赞:34
@@ -967,7 +967,7 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/govijr/terminal-mac
 
 #77  pingdotgg/t3code
-    今日 +1281 星 | 总星 112,551 | Fork 18,533 | TypeScript
+    今日 +1281 星 | 总星 112,551 | Fork 18,534 | TypeScript
     赛道: AI · Agent
     发现: 今日热榜
     建库: 2026-02-08 | 活跃: 2026-12-26 | 协议: MIT
@@ -1083,11 +1083,11 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/google-gemini/demolab
 
 #87  fastrepl/anarlog
-    日均 +596 星 | 总星 14,527 | Fork 1,068 | Rust
+    日均 +596 星 | 总星 14,529 | Fork 1,068 | Rust
     赛道: AI · Agent
     发现: 本周热榜, HelloGitHub往期
     建库: 2024-12-09 | 活跃: 2026-12-26 | 协议: MIT
-    动态: 较前日+132★ | 连续8天
+    动态: 较前日+134★ | 连续8天
     标签: ai-notetaker, byok, gpui, local-first, mcp
     看点: 本地优先的 AI 笔记和会议助手
     特征: 中文支持 | 7日+3391星 | HG赞:8
@@ -1146,11 +1146,11 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/NVIDIA/garak
 
 #92  thesysdev/openui
-    今日 +354 星 | 总星 26,216 | Fork 1,722 | TypeScript
+    今日 +354 星 | 总星 26,217 | Fork 1,722 | TypeScript
     赛道: AI · Agent
     发现: 今日热榜
     建库: 2024-12-02 | 活跃: 2026-12-25 | 协议: MIT
-    动态: 较前日+650★ | 连续2天 | 跃升↑3
+    动态: 较前日+651★ | 连续2天 | 跃升↑3
     标签: ag-ui, agent, agents, ai, generative-ui
     简介: The Open Standard for Generative UI
     主页: https://www.openui.com
@@ -1208,7 +1208,7 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/Gamer92000/echo-dot-assist
 
 #97  BerriAI/litellm
-    今日 +271 星 | 总星 66,111 | Fork 14,429 | Python
+    今日 +271 星 | 总星 66,111 | Fork 14,430 | Python
     赛道: AI · Agent
     发现: 今日热榜, HelloGitHub往期
     建库: 2023-07-27 | 活跃: 2026-12-26
@@ -1294,11 +1294,11 @@ GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN �
     链接: https://github.com/vunokfertoas/codex-jailbreak
 
 #104  kesnsandi/Uncensored-AI-Image-Video-Generator
-    日均 +216 星 | 总星 2,374 | Fork 6
+    日均 +216 星 | 总星 2,375 | Fork 6
     赛道: 前端 · 创意
     发现: 14天潜质, 18+ / 无审查
     建库: 2026-12-15 | 活跃: 2026-12-15
-    动态: 较前日+2★ | 连续2天
+    动态: 较前日+3★ | 连续2天
     标签: ai-animation-generator, ai-chatbot, ai-futa-generator, ai-futanari-generator, ai-generated-futa
     特征: 18+ / 无审查
     简介: Uncensored AI image & video generator for adults (18+). Design a realistic or anime character, then get photos and short videos of them right in the chat. No GPU, no setup. Start free: https://dchai.in/g/github.com/sn

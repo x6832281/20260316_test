@@ -1,492 +1,494 @@
 ﻿============================================================
 B站热门视频弹幕日报
-视频数: 50 | 弹幕总数: 60572 | 生成时间: 2026-12-26 10:23:30
+视频数: 50 | 弹幕总数: 70072 | 生成时间: 2026-12-26 14:56:37
 ============================================================
 
 【全局热门弹幕 TOP】
-#1  [920 次]  你只是怕了
-#2  [770 次]  好
-#3  [764 次]  圣诞快乐
-#4  [577 次]  兔兔生日快乐
-#5  [571 次]  致敬
-#6  [380 次]  无限进步
-#7  [135 次]  北上抗美援朝保家卫国
-#8  [71 次]  吓哭了
-#9  [70 次]  整段垮掉
-#10  [69 次]  打的一拳开免得百拳来
-#11  [58 次]  圣诞节快乐
-#12  [56 次]  牛来
-#13  [55 次]  onemore
-#14  [53 次]  忠诚
-#15  [52 次]  甜甜甜
-#16  [52 次]  是啊看什么
-#17  [49 次]  整段升华
-#18  [48 次]  绷不住了
-#19  [45 次]  没绷住
-#20  [45 次]  气笑了
-#21  [45 次]  打得一拳开免得百拳来
-#22  [41 次]  笑死我了
-#23  [40 次]  再见宗宗
-#24  [40 次]  一路走好
-#25  [38 次]  来都来了
-#26  [38 次]  爷们
-#27  [36 次]  是的
-#28  [36 次]  上岸
-#29  [35 次]  merrychristmas
-#30  [33 次]  炸崩了
-#31  [31 次]  加油
-#32  [29 次]  敬许飞
-#33  [28 次]  南亭的钥匙
-#34  [28 次]  我不吃牛肉
-#35  [27 次]  神了
-#36  [27 次]  是啊看什么呢
-#37  [26 次]  五蚂蚁
-#38  [25 次]  泪目
-#39  [25 次]  泪目了
-#40  [25 次]  纳尼
-#41  [24 次]  许飞独美
-#42  [24 次]  恭喜许飞
-#43  [24 次]  可爱捏
-#44  [23 次]  我去
-#45  [23 次]  这下看懂了
-#46  [23 次]  登顶成功
-#47  [23 次]  明年见
-#48  [23 次]  守护
-#49  [22 次]  我去不早说
-#50  [22 次]  笑死
+#1  [1781 次]  圣诞快乐
+#2  [1500 次]  无限进步
+#3  [1204 次]  秒吃
+#4  [924 次]  明年见
+#5  [824 次]  致敬
+#6  [771 次]  好
+#7  [763 次]  开炮
+#8  [707 次]  你只是怕了
+#9  [575 次]  兔兔生日快乐
+#10  [303 次]  莱拉
+#11  [253 次]  来了来了
+#12  [160 次]  盖亚
+#13  [81 次]  可爱捏
+#14  [69 次]  整段垮掉
+#15  [66 次]  吓哭了
+#16  [66 次]  没绷住
+#17  [66 次]  北上抗美援朝保家卫国
+#18  [64 次]  妈妈
+#19  [63 次]  onemore
+#20  [60 次]  绷不住了
+#21  [60 次]  上岸
+#22  [60 次]  圣诞节快乐
+#23  [60 次]  打的一拳开免得百拳来
+#24  [59 次]  星诞节快乐
+#25  [55 次]  炸崩了
+#26  [55 次]  完结撒花
+#27  [54 次]  气笑了
+#28  [52 次]  来都来了
+#29  [47 次]  笑死我了
+#30  [46 次]  炸绷了
+#31  [46 次]  云只为山顶的人散开
+#32  [45 次]  整段升华
+#33  [41 次]  牛来
+#34  [41 次]  南亭的钥匙
+#35  [41 次]  忠诚
+#36  [39 次]  泪目了
+#37  [37 次]  这下看懂了
+#38  [37 次]  看过
+#39  [36 次]  泪目
+#40  [35 次]  纳尼
+#41  [35 次]  打得一拳开免得百拳来
+#42  [33 次]  全看过
+#43  [32 次]  过年了
+#44  [31 次]  晚安观察者
+#45  [29 次]  我去
+#46  [29 次]  难绷
+#47  [29 次]  考研上岸
+#48  [29 次]  神了
+#49  [25 次]  这回忆的漩涡
+#50  [25 次]  天气之子
 
 【全局弹幕统计】
-#1  vc=5 | top=915 | url=https://www.bilibili.com/video/BV1WiSuzVESu | title=蒲公英不屈
-#2  vc=5 | top=764 | url=https://www.bilibili.com/video/BV1ZfSszkEgj | title=2027春晚小品《心病》- 烂梗篇
-#3  vc=12 | top=546 | url=https://www.bilibili.com/video/BV1WiSuzVESu | title=蒲公英不屈
-#4  vc=1 | top=577 | url=https://www.bilibili.com/video/BV11fUSzdEDQ | title=「玲珑心愿」特别纪念PV
-#5  vc=6 | top=554 | url=https://www.bilibili.com/video/BV1vBSHz8ELD | title=“祖国会记得我们，亲人会感激我们！"
-#6  vc=2 | top=324 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
-#7  vc=1 | top=135 | url=https://www.bilibili.com/video/BV1vBSHz8ELD | title=“祖国会记得我们，亲人会感激我们！"
-#8  vc=16 | top=35 | url=https://www.bilibili.com/video/BV1HQUrzbENj | title=《反向入侵》第一集
-#9  vc=8 | top=44 | url=https://www.bilibili.com/video/BV1EnUXzJEnn | title=复联五观后感
-#10  vc=1 | top=69 | url=https://www.bilibili.com/video/BV1vBSHz8ELD | title=“祖国会记得我们，亲人会感激我们！"
-#11  vc=7 | top=49 | url=https://www.bilibili.com/video/BV1WiSuzVESu | title=蒲公英不屈
-#12  vc=2 | top=47 | url=https://www.bilibili.com/video/BV11PUXzcESH | title=预祝各位干员新年快乐，感恩有大家的2026，新的一年，希望大家好好吃饭，天天开心！
-#13  vc=1 | top=55 | url=https://www.bilibili.com/video/BV1wKSwzDErt | title=【M3 0.9x降调】“请再次震动那颗不服输的心脏！”
-#14  vc=1 | top=53 | url=https://www.bilibili.com/video/BV1cmUUzLEoY | title=搞政变为什么不能砍预算？【奇葩小国54】
-#15  vc=3 | top=35 | url=https://www.bilibili.com/video/BV1ZwU9znENo | title=老 婆
-#16  vc=1 | top=52 | url=https://www.bilibili.com/video/BV1pgUrztETz | title=根本没有这样的复联😭【复联5平行宇宙】
-#17  vc=9 | top=29 | url=https://www.bilibili.com/video/BV1EnUXzJEnn | title=复联五观后感
-#18  vc=14 | top=9 | url=https://www.bilibili.com/video/BV1cmUUzLEoY | title=搞政变为什么不能砍预算？【奇葩小国54】
-#19  vc=20 | top=5 | url=https://www.bilibili.com/video/BV1LmSNzJEdQ | title=微光原创寓言·古埃及系列｜替法老疼的人
-#20  vc=10 | top=22 | url=https://www.bilibili.com/video/BV1JxUozaExV | title=不存在的“公车上书”！营销大师康有为卑鄙的一生
-#21  vc=1 | top=45 | url=https://www.bilibili.com/video/BV1vBSHz8ELD | title=“祖国会记得我们，亲人会感激我们！"
-#22  vc=17 | top=10 | url=https://www.bilibili.com/video/BV1cmUUzLEoY | title=搞政变为什么不能砍预算？【奇葩小国54】
-#23  vc=1 | top=40 | url=https://www.bilibili.com/video/BV1s6S3zEEo2 | title=【Spirit CS】谢谢你，zont1x
-#24  vc=1 | top=40 | url=https://www.bilibili.com/video/BV1iGUWzAEdx | title=2026，你会记得什么？
-#25  vc=2 | top=29 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
-#26  vc=2 | top=37 | url=https://www.bilibili.com/video/BV1KXUfzQEoN | title=历时多日，甘奶奶家旧房改造圆满收官！
-#27  vc=4 | top=16 | url=https://www.bilibili.com/video/BV1SKSgzXEnr | title=【超细拉片3】虚伪？攻击性？大嘴巴？许飞是如何被强贴上这些标签的
-#28  vc=1 | top=36 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
-#29  vc=4 | top=16 | url=https://www.bilibili.com/video/BV1WiSuzVESu | title=蒲公英不屈
-#30  vc=11 | top=14 | url=https://www.bilibili.com/video/BV1LmSNzJEdQ | title=微光原创寓言·古埃及系列｜替法老疼的人
-#31  vc=6 | top=13 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
-#32  vc=1 | top=29 | url=https://www.bilibili.com/video/BV19sS3zbEMu | title=许飞终于独美，厉娜最后还在甩锅！大女主结局我爽了！最感动我的是飞萌！【后会友期01】
-#33  vc=1 | top=28 | url=https://www.bilibili.com/video/BV11PUXzcESH | title=预祝各位干员新年快乐，感恩有大家的2026，新的一年，希望大家好好吃饭，天天开心！
-#34  vc=1 | top=28 | url=https://www.bilibili.com/video/BV1ocUQzVEa3 | title=电影里的菜都是真的吗？国宴大厨点评美食电影
-#35  vc=12 | top=7 | url=https://www.bilibili.com/video/BV1JxUozaExV | title=不存在的“公车上书”！营销大师康有为卑鄙的一生
-#36  vc=1 | top=27 | url=https://www.bilibili.com/video/BV1pgUrztETz | title=根本没有这样的复联😭【复联5平行宇宙】
-#37  vc=1 | top=26 | url=https://www.bilibili.com/video/BV1ocUQzVEa3 | title=电影里的菜都是真的吗？国宴大厨点评美食电影
-#38  vc=11 | top=7 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
-#39  vc=8 | top=13 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
-#40  vc=10 | top=5 | url=https://www.bilibili.com/video/BV1ocUQzVEa3 | title=电影里的菜都是真的吗？国宴大厨点评美食电影
-#41  vc=1 | top=24 | url=https://www.bilibili.com/video/BV19sS3zbEMu | title=许飞终于独美，厉娜最后还在甩锅！大女主结局我爽了！最感动我的是飞萌！【后会友期01】
-#42  vc=1 | top=24 | url=https://www.bilibili.com/video/BV19sS3zbEMu | title=许飞终于独美，厉娜最后还在甩锅！大女主结局我爽了！最感动我的是飞萌！【后会友期01】
-#43  vc=11 | top=8 | url=https://www.bilibili.com/video/BV1cmUUzLEoY | title=搞政变为什么不能砍预算？【奇葩小国54】
-#44  vc=9 | top=8 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
-#45  vc=5 | top=13 | url=https://www.bilibili.com/video/BV1cmUUzLEoY | title=搞政变为什么不能砍预算？【奇葩小国54】
-#46  vc=1 | top=23 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
-#47  vc=3 | top=19 | url=https://www.bilibili.com/video/BV1WiSuzVESu | title=蒲公英不屈
-#48  vc=1 | top=23 | url=https://www.bilibili.com/video/BV1SKSgzXEnr | title=【超细拉片3】虚伪？攻击性？大嘴巴？许飞是如何被强贴上这些标签的
-#49  vc=6 | top=8 | url=https://www.bilibili.com/video/BV1cmUUzLEoY | title=搞政变为什么不能砍预算？【奇葩小国54】
-#50  vc=11 | top=3 | url=https://www.bilibili.com/video/BV19sS3zbEMu | title=许飞终于独美，厉娜最后还在甩锅！大女主结局我爽了！最感动我的是飞萌！【后会友期01】
+#1  vc=13 | top=999 | url=https://www.bilibili.com/video/BV1WiSuzVESu | title=蒲公英不屈
+#2  vc=1 | top=1500 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
+#3  vc=7 | top=1191 | url=https://www.bilibili.com/video/BV1bxSTzGE4n | title=这里是天堂吗
+#4  vc=4 | top=909 | url=https://www.bilibili.com/video/BV1SDSGz8Emo | title=【独家】《凡人修仙传之慕兰之战》第30集【总第206集】
+#5  vc=4 | top=803 | url=https://www.bilibili.com/video/BV1vBSHz8ELD | title=“祖国会记得我们，亲人会感激我们！"
+#6  vc=4 | top=766 | url=https://www.bilibili.com/video/BV1ZfSszkEgj | title=2027春晚小品《心病》- 烂梗篇
+#7  vc=1 | top=763 | url=https://www.bilibili.com/video/BV1SDSGz8Emo | title=【独家】《凡人修仙传之慕兰之战》第30集【总第206集】
+#8  vc=3 | top=705 | url=https://www.bilibili.com/video/BV1WiSuzVESu | title=蒲公英不屈
+#9  vc=1 | top=575 | url=https://www.bilibili.com/video/BV11fUSzdEDQ | title=「玲珑心愿」特别纪念PV
+#10  vc=1 | top=303 | url=https://www.bilibili.com/video/BV1LfS3zKE5W | title=信奉章鱼的邪教组织，竟然227名教徒集体死亡......
+#11  vc=12 | top=236 | url=https://www.bilibili.com/video/BV1SDSGz8Emo | title=【独家】《凡人修仙传之慕兰之战》第30集【总第206集】
+#12  vc=3 | top=154 | url=https://www.bilibili.com/video/BV1SDSGz8Emo | title=【独家】《凡人修仙传之慕兰之战》第30集【总第206集】
+#13  vc=15 | top=19 | url=https://www.bilibili.com/video/BV1LfS3zKE5W | title=信奉章鱼的邪教组织，竟然227名教徒集体死亡......
+#14  vc=14 | top=46 | url=https://www.bilibili.com/video/BV1EnUXzJEnn | title=复联五观后感
+#15  vc=17 | top=7 | url=https://www.bilibili.com/video/BV1T8STz6Ecx | title=假如你的爸爸是观察者，你的妈妈是静听者
+#16  vc=23 | top=12 | url=https://www.bilibili.com/video/BV1EAStzUEA2 | title=在这个小镇，每个人出生自带稀有度
+#17  vc=1 | top=66 | url=https://www.bilibili.com/video/BV1vBSHz8ELD | title=“祖国会记得我们，亲人会感激我们！"
+#18  vc=6 | top=47 | url=https://www.bilibili.com/video/BV1QNSgzWE5p | title=《丽都导览·Vlog版》
+#19  vc=1 | top=63 | url=https://www.bilibili.com/video/BV1wKSwzDErt | title=【M3 0.9x降调】“请再次震动那颗不服输的心脏！”
+#20  vc=22 | top=11 | url=https://www.bilibili.com/video/BV1EAStzUEA2 | title=在这个小镇，每个人出生自带稀有度
+#21  vc=1 | top=60 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
+#22  vc=8 | top=39 | url=https://www.bilibili.com/video/BV1WiSuzVESu | title=蒲公英不屈
+#23  vc=1 | top=60 | url=https://www.bilibili.com/video/BV1vBSHz8ELD | title=“祖国会记得我们，亲人会感激我们！"
+#24  vc=1 | top=59 | url=https://www.bilibili.com/video/BV1Y6SYzZEZH | title=《蓝色星原：旅谣》剧情动画   予你星光
+#25  vc=16 | top=15 | url=https://www.bilibili.com/video/BV1LmSNzJEdQ | title=微光原创寓言·古埃及系列｜替法老疼的人
+#26  vc=6 | top=31 | url=https://www.bilibili.com/video/BV1Y6SYzZEZH | title=《蓝色星原：旅谣》剧情动画   予你星光
+#27  vc=12 | top=28 | url=https://www.bilibili.com/video/BV1EAStzUEA2 | title=在这个小镇，每个人出生自带稀有度
+#28  vc=3 | top=42 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
+#29  vc=19 | top=11 | url=https://www.bilibili.com/video/BV1cmUUzLEoY | title=搞政变为什么不能砍预算？【奇葩小国54】
+#30  vc=17 | top=19 | url=https://www.bilibili.com/video/BV1EAStzUEA2 | title=在这个小镇，每个人出生自带稀有度
+#31  vc=1 | top=46 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
+#32  vc=11 | top=29 | url=https://www.bilibili.com/video/BV1EnUXzJEnn | title=复联五观后感
+#33  vc=4 | top=34 | url=https://www.bilibili.com/video/BV11PUXzcESH | title=预祝各位干员新年快乐，感恩有大家的2026，新的一年，希望大家好好吃饭，天天开心！
+#34  vc=2 | top=31 | url=https://www.bilibili.com/video/BV11PUXzcESH | title=预祝各位干员新年快乐，感恩有大家的2026，新的一年，希望大家好好吃饭，天天开心！
+#35  vc=1 | top=41 | url=https://www.bilibili.com/video/BV1cmUUzLEoY | title=搞政变为什么不能砍预算？【奇葩小国54】
+#36  vc=9 | top=20 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
+#37  vc=10 | top=14 | url=https://www.bilibili.com/video/BV1cmUUzLEoY | title=搞政变为什么不能砍预算？【奇葩小国54】
+#38  vc=3 | top=35 | url=https://www.bilibili.com/video/BV1crSTzAEu1 | title=2026年度最强枪击案TOP5！终极对决群星闪耀！
+#39  vc=9 | top=11 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
+#40  vc=13 | top=10 | url=https://www.bilibili.com/video/BV1LfS3zKE5W | title=信奉章鱼的邪教组织，竟然227名教徒集体死亡......
+#41  vc=1 | top=35 | url=https://www.bilibili.com/video/BV1vBSHz8ELD | title=“祖国会记得我们，亲人会感激我们！"
+#42  vc=1 | top=33 | url=https://www.bilibili.com/video/BV1crSTzAEu1 | title=2026年度最强枪击案TOP5！终极对决群星闪耀！
+#43  vc=3 | top=30 | url=https://www.bilibili.com/video/BV1crSTzAEu1 | title=2026年度最强枪击案TOP5！终极对决群星闪耀！
+#44  vc=1 | top=31 | url=https://www.bilibili.com/video/BV12XSMzkEyV | title=假如每过一天你家附近就会出现一只怪物超级无敌大合集
+#45  vc=16 | top=8 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
+#46  vc=17 | top=6 | url=https://www.bilibili.com/video/BV1EAStzUEA2 | title=在这个小镇，每个人出生自带稀有度
+#47  vc=1 | top=29 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
+#48  vc=16 | top=5 | url=https://www.bilibili.com/video/BV1EAStzUEA2 | title=在这个小镇，每个人出生自带稀有度
+#49  vc=1 | top=25 | url=https://www.bilibili.com/video/BV1eiSMzsEG8 | title=《旋转の餐厅》
+#50  vc=1 | top=25 | url=https://www.bilibili.com/video/BV1knSMzvEic | title=和Links徒步三天，拍出了影视飓风最长的一期
 
 【B站实时热搜 TOP】
-#1  NBA历史首次父子对决 | https://search.bilibili.com/all?keyword=NBA%E5%8E%86%E5%8F%B2%E9%A6%96%E6%AC%A1%E7%88%B6%E5%AD%90%E5%AF%B9%E5%86%B3
-#2  雷神回应被毁灭博士反杀 | https://search.bilibili.com/all?keyword=%E9%9B%B7%E7%A5%9E%E5%9B%9E%E5%BA%94%E8%A2%AB%E6%AF%81%E7%81%AD%E5%8D%9A%E5%A3%AB%E5%8F%8D%E6%9D%80
-#3  是谁还没生成B站年度报告 | https://search.bilibili.com/all?keyword=%E6%98%AF%E8%B0%81%E8%BF%98%E6%B2%A1%E7%94%9F%E6%88%90B%E7%AB%99%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A
-#4  SBS歌谣大战A2O舞台锐评 | https://search.bilibili.com/all?keyword=SBS%E6%AD%8C%E8%B0%A3%E5%A4%A7%E6%88%98A2O%E8%88%9E%E5%8F%B0%E9%94%90%E8%AF%84
-#5  当豌豆射手模仿寒冰 | https://search.bilibili.com/all?keyword=%E5%BD%93%E8%B1%8C%E8%B1%86%E5%B0%84%E6%89%8B%E6%A8%A1%E4%BB%BF%E5%AF%92%E5%86%B0
-#6  papi酱演绎职场李鬼 | https://search.bilibili.com/all?keyword=papi%E9%85%B1%E6%BC%94%E7%BB%8E%E8%81%8C%E5%9C%BA%E6%9D%8E%E9%AC%BC
-#7  剧版哈利波特有多贴原著 | https://search.bilibili.com/all?keyword=%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E6%9C%89%E5%A4%9A%E8%B4%B4%E5%8E%9F%E8%91%97
-#8  还原复联5终极真相 | https://search.bilibili.com/all?keyword=%E8%BF%98%E5%8E%9F%E5%A4%8D%E8%81%945%E7%BB%88%E6%9E%81%E7%9C%9F%E7%9B%B8
-#9  绿龙会召回小将syph0吗 | https://search.bilibili.com/all?keyword=%E7%BB%BF%E9%BE%99%E4%BC%9A%E5%8F%AC%E5%9B%9E%E5%B0%8F%E5%B0%86syph0%E5%90%97
-#10  UP主专访足协副主席 | https://search.bilibili.com/all?keyword=UP%E4%B8%BB%E4%B8%93%E8%AE%BF%E8%B6%B3%E5%8D%8F%E5%89%AF%E4%B8%BB%E5%B8%AD
-#11  剧版哈利波特首播好看吗 | https://search.bilibili.com/all?keyword=%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E9%A6%96%E6%92%AD%E5%A5%BD%E7%9C%8B%E5%90%97
-#12  晓艳魔咒学开课 | https://search.bilibili.com/all?keyword=%E6%99%93%E8%89%B3%E9%AD%94%E5%92%92%E5%AD%A6%E5%BC%80%E8%AF%BE
-#13  三角洲百人合唱预祝新年 | https://search.bilibili.com/all?keyword=%E4%B8%89%E8%A7%92%E6%B4%B2%E7%99%BE%E4%BA%BA%E5%90%88%E5%94%B1%E9%A2%84%E7%A5%9D%E6%96%B0%E5%B9%B4
-#14  TLC闪存累计下跌60% | https://search.bilibili.com/all?keyword=TLC%E9%97%AA%E5%AD%98%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%B7%8C60%25
-#15  绿龙官宣下放zont1x | https://search.bilibili.com/all?keyword=%E7%BB%BF%E9%BE%99%E5%AE%98%E5%AE%A3%E4%B8%8B%E6%94%BEzont1x
+#1  凡人边界之战全面爆发 | https://search.bilibili.com/all?keyword=%E5%87%A1%E4%BA%BA%E8%BE%B9%E7%95%8C%E4%B9%8B%E6%88%98%E5%85%A8%E9%9D%A2%E7%88%86%E5%8F%91
+#2  影视飓风最长的一期 | https://search.bilibili.com/all?keyword=%E5%BD%B1%E8%A7%86%E9%A3%93%E9%A3%8E%E6%9C%80%E9%95%BF%E7%9A%84%E4%B8%80%E6%9C%9F
+#3  TES官宣369离队 | https://search.bilibili.com/all?keyword=TES%E5%AE%98%E5%AE%A3369%E7%A6%BB%E9%98%9F
+#4  AI公司满世界抢购二手书 | https://search.bilibili.com/all?keyword=AI%E5%85%AC%E5%8F%B8%E6%BB%A1%E4%B8%96%E7%95%8C%E6%8A%A2%E8%B4%AD%E4%BA%8C%E6%89%8B%E4%B9%A6
+#5  父子对决76人大胜湖人 | https://search.bilibili.com/all?keyword=%E7%88%B6%E5%AD%90%E5%AF%B9%E5%86%B376%E4%BA%BA%E5%A4%A7%E8%83%9C%E6%B9%96%E4%BA%BA
+#6  文班亚马爆砍41分13篮板 | https://search.bilibili.com/all?keyword=%E6%96%87%E7%8F%AD%E4%BA%9A%E9%A9%AC%E7%88%86%E7%A0%8D41%E5%88%8613%E7%AF%AE%E6%9D%BF
+#7  是谁还没生成B站年度报告 | https://search.bilibili.com/all?keyword=%E6%98%AF%E8%B0%81%E8%BF%98%E6%B2%A1%E7%94%9F%E6%88%90B%E7%AB%99%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A
+#8  TES回顾与369的两段旅程 | https://search.bilibili.com/all?keyword=TES%E5%9B%9E%E9%A1%BE%E4%B8%8E369%E7%9A%84%E4%B8%A4%E6%AE%B5%E6%97%85%E7%A8%8B
+#9  UP主调查邵东观音岩污水 | https://search.bilibili.com/all?keyword=UP%E4%B8%BB%E8%B0%83%E6%9F%A5%E9%82%B5%E4%B8%9C%E8%A7%82%E9%9F%B3%E5%B2%A9%E6%B1%A1%E6%B0%B4
+#10  美国芯片法案有何影响 | https://search.bilibili.com/all?keyword=%E7%BE%8E%E5%9B%BD%E8%8A%AF%E7%89%87%E6%B3%95%E6%A1%88%E6%9C%89%E4%BD%95%E5%BD%B1%E5%93%8D
+#11  王者王昭君梦江南皮肤爆料 | https://search.bilibili.com/all?keyword=%E7%8E%8B%E8%80%85%E7%8E%8B%E6%98%AD%E5%90%9B%E6%A2%A6%E6%B1%9F%E5%8D%97%E7%9A%AE%E8%82%A4%E7%88%86%E6%96%99
+#12  用AI制作咒术回战真结局 | https://search.bilibili.com/all?keyword=%E7%94%A8AI%E5%88%B6%E4%BD%9C%E5%92%92%E6%9C%AF%E5%9B%9E%E6%88%98%E7%9C%9F%E7%BB%93%E5%B1%80
+#13  宇宙毁灭怎么不找找自己问题 | https://search.bilibili.com/all?keyword=%E5%AE%87%E5%AE%99%E6%AF%81%E7%81%AD%E6%80%8E%E4%B9%88%E4%B8%8D%E6%89%BE%E6%89%BE%E8%87%AA%E5%B7%B1%E9%97%AE%E9%A2%98
+#14  晓艳魔咒学开课 | https://search.bilibili.com/all?keyword=%E6%99%93%E8%89%B3%E9%AD%94%E5%92%92%E5%AD%A6%E5%BC%80%E8%AF%BE
+#15  自制动画替法老疼的人 | https://search.bilibili.com/all?keyword=%E8%87%AA%E5%88%B6%E5%8A%A8%E7%94%BB%E6%9B%BF%E6%B3%95%E8%80%81%E7%96%BC%E7%9A%84%E4%BA%BA
 
 ------------------------------------------------------------
-《2027春晚小品《心病》- 烂梗篇》
-UP: 正橘级 | 播放 2230032 | 弹幕总量 5550 | 采集到 1200 条
-链接: https://www.bilibili.com/video/BV1ZfSszkEgj  (来源: 热门)
-    [764 次]  好
-
-------------------------------------------------------------
-《沈腾·斯内普与魁地奇比赛》
-UP: 岩罗Crv | 播放 3612180 | 弹幕总量 4881 | 采集到 1200 条
-链接: https://www.bilibili.com/video/BV1UnSxztE3B  (来源: 热门)
-    [161 次]  圣诞快乐
-    [14 次]  merrychristmas
-
-------------------------------------------------------------
-《许飞终于独美，厉娜最后还在甩锅！大女主结局我爽了！最感动我的是飞萌！【后会友期01】》
-UP: T酱哟 | 播放 143380 | 弹幕总量 2669 | 采集到 2412 条
-链接: https://www.bilibili.com/video/BV19sS3zbEMu  (来源: 热门)
-    [29 次]  敬许飞
-    [24 次]  许飞独美
-    [24 次]  恭喜许飞
-    [13 次]  张飞99
-    [12 次]  是的
-    [10 次]  爽
-
-------------------------------------------------------------
-《哇哦~你跳的真扎啤》
-UP: 暂离二度 | 播放 452295 | 弹幕总量 192 | 采集到 193 条
-链接: https://www.bilibili.com/video/BV1RZSaz4EJH  (来源: 热门)
-    [11 次]  文艺复兴
-
-------------------------------------------------------------
-《和Links徒步三天，拍出了影视飓风最长的一期》
-UP: 影视飓风 | 播放 950493 | 弹幕总量 13093 | 采集到 4507 条
-链接: https://www.bilibili.com/video/BV1knSMzvEic  (来源: 热门)
-    [324 次]  无限进步
-    [36 次]  上岸
-    [33 次]  圣诞快乐
-    [29 次]  来都来了
-    [23 次]  登顶成功
-    [22 次]  考研上岸
-    [21 次]  世界名画
-    [18 次]  天气之子
-    [17 次]  云只为山顶的人散开
-    [15 次]  甜甜甜
-
-------------------------------------------------------------
-《【Spirit CS】谢谢你，zont1x》
-UP: Team_Spirit | 播放 482806 | 弹幕总量 1104 | 采集到 1035 条
-链接: https://www.bilibili.com/video/BV1s6S3zEEo2  (来源: 热门)
-    [40 次]  再见宗宗
-    [18 次]  可是宗宗
-    [16 次]  正义必胜
-    [14 次]  再见
-    [12 次]  再见宗主
-    [11 次]  再见了宗宗
-
-------------------------------------------------------------
-《什么叫你拉着法国大使拍了个《大东北》？》
-UP: 法兰西小欣欣 | 播放 248880 | 弹幕总量 808 | 采集到 718 条
-链接: https://www.bilibili.com/video/BV15eSMzdEfh  (来源: 热门)
-    [21 次]  太带π了
-    [11 次]  带派
+《【独家】《凡人修仙传之慕兰之战》第30集【总第206集】》
+UP: 哔哩哔哩国创 | 播放 2443978 | 弹幕总量 45450 | 采集到 3600 条
+链接: https://www.bilibili.com/video/BV1SDSGz8Emo  (来源: 热门)
+    [909 次]  明年见
+    [763 次]  开炮
+    [236 次]  来了来了
+    [154 次]  盖亚
+    [16 次]  二刷
+    [14 次]  各位道友明年见
+    [11 次]  道友们明年见
 
 ------------------------------------------------------------
 《3小时，搞定12分钟，让AI独立完成，这部中式志怪短片《红线》，GPT6.3加可灵4.5preview，许愿式生成。【AI全民制作人】》
-UP: 爱神北海 | 播放 311947 | 弹幕总量 678 | 采集到 599 条
+UP: 爱神北海 | 播放 793824 | 弹幕总量 1148 | 采集到 1069 条
 链接: https://www.bilibili.com/video/BV1RiSMzWE3a  (来源: 热门)
     [16 次]  鬼怕人
 
 ------------------------------------------------------------
-《给美国人也骗的团团转！在埃及永远还有下一关…》
-UP: 超Carry的柴西 | 播放 286624 | 弹幕总量 3548 | 采集到 3258 条
-链接: https://www.bilibili.com/video/BV1k7SMzqEnV  (来源: 热门)
-    [16 次]  亏了
-
-------------------------------------------------------------
-《你的新衣服真好看，桑多涅~》
-UP: 叶玲秋雨 | 播放 196369 | 弹幕总量 216 | 采集到 216 条
-链接: https://www.bilibili.com/video/BV1RiSMzWETV  (来源: 热门)
+《《旋转の餐厅》》
+UP: 伤心欲茄222 | 播放 1673238 | 弹幕总量 651 | 采集到 661 条
+链接: https://www.bilibili.com/video/BV1eiSMzsEG8  (来源: 热门)
+    [25 次]  这回忆的漩涡
+    [19 次]  shong鼠
+    [10 次]  die鼠
 
 ------------------------------------------------------------
 《侠客行》
-UP: Xshan-AIGC | 播放 72781 | 弹幕总量 67 | 采集到 67 条
+UP: Xshan-AIGC | 播放 383395 | 弹幕总量 285 | 采集到 285 条
 链接: https://www.bilibili.com/video/BV1TZSYzjENX  (来源: 热门)
 
 ------------------------------------------------------------
-《这节体育课，咱们上体育！！！》
-UP: 麻子蹲 | 播放 98318 | 弹幕总量 141 | 采集到 141 条
-链接: https://www.bilibili.com/video/BV1vfSazdEsD  (来源: 热门)
+《假如你和十万人一起剪头发【AI全民制作人】》
+UP: 阿丸焖居 | 播放 1108271 | 弹幕总量 697 | 采集到 697 条
+链接: https://www.bilibili.com/video/BV1o6SxzyECU  (来源: 热门)
 
 ------------------------------------------------------------
-《《钢铁侠4：白罐战甲》复联5片尾托尼到底是谁？假如我是漫威编剧 |  本作品由Seko生成》
-UP: 作弊者无夕 | 播放 1034377 | 弹幕总量 614 | 采集到 615 条
-链接: https://www.bilibili.com/video/BV1MzSsz4EbM  (来源: 热门)
+《和Links徒步三天，拍出了影视飓风最长的一期》
+UP: 影视飓风 | 播放 1453314 | 弹幕总量 16792 | 采集到 8699 条
+链接: https://www.bilibili.com/video/BV1knSMzvEic  (来源: 热门)
+    [1500 次]  无限进步
+    [248 次]  圣诞快乐
+    [60 次]  上岸
+    [46 次]  云只为山顶的人散开
+    [42 次]  来都来了
+    [29 次]  考研上岸
+    [25 次]  天气之子
+    [25 次]  登顶成功
+    [21 次]  世界名画
+    [20 次]  泪目了
 
 ------------------------------------------------------------
-《『做题×滚木』“这是最后一道题了，做题王”》
-UP: 小饼没有大问题 | 播放 171254 | 弹幕总量 270 | 采集到 271 条
-链接: https://www.bilibili.com/video/BV1kqS8zAEtn  (来源: 热门)
+《假如你的爸爸是观察者，你的妈妈是静听者》
+UP: 烟墨JIMOJI | 播放 2313851 | 弹幕总量 3310 | 采集到 1200 条
+链接: https://www.bilibili.com/video/BV1T8STz6Ecx  (来源: 热门)
 
 ------------------------------------------------------------
-《鸣人，师傅回来晚了……【可灵AI动画百万挑战赛】》
-UP: Lucky鱼乐 | 播放 1235417 | 弹幕总量 3120 | 采集到 1200 条
-链接: https://www.bilibili.com/video/BV1PmS4zfESM  (来源: 热门)
+《史诗级农村大片！化形大妖大战农民！》
+UP: 神奇的老皮 | 播放 2244820 | 弹幕总量 1364 | 采集到 1200 条
+链接: https://www.bilibili.com/video/BV1w7SMzqELw  (来源: 热门)
+    [11 次]  吴家村
 
 ------------------------------------------------------------
-《历时多日，甘奶奶家旧房改造圆满收官！》
-UP: 小梁哥正能量 | 播放 336683 | 弹幕总量 523 | 采集到 523 条
-链接: https://www.bilibili.com/video/BV1KXUfzQEoN  (来源: 热门)
-    [37 次]  爷们
-    [20 次]  爷们儿
-    [13 次]  加油
-    [11 次]  帅
+《蒲公英不屈》
+UP: 鲤鱼Ace | 播放 1647990 | 弹幕总量 18516 | 采集到 3600 条
+链接: https://www.bilibili.com/video/BV1WiSuzVESu  (来源: 热门)
+    [999 次]  圣诞快乐
+    [705 次]  你只是怕了
+    [39 次]  圣诞节快乐
+    [17 次]  看完了
+    [11 次]  明年见
+    [10 次]  merrychristmas
+
+------------------------------------------------------------
+《《丽都导览·Vlog版》》
+UP: 绝区零 | 播放 314781 | 弹幕总量 685 | 采集到 600 条
+链接: https://www.bilibili.com/video/BV1QNSgzWE5p  (来源: 热门)
+    [47 次]  妈妈
+
+------------------------------------------------------------
+《《洛克王国：世界》S6赛季异色精灵展示》
+UP: 洛克王国世界 | 播放 229234 | 弹幕总量 924 | 采集到 924 条
+链接: https://www.bilibili.com/video/BV1o3Suz8E8a  (来源: 热门)
+    [15 次]  洛克王国互助群1103063964
+
+------------------------------------------------------------
+《“祖国会记得我们，亲人会感激我们！"》
+UP: 向明燃剪 | 播放 1286867 | 弹幕总量 2044 | 采集到 1200 条
+链接: https://www.bilibili.com/video/BV1vBSHz8ELD  (来源: 热门)
+    [803 次]  致敬
+    [66 次]  北上抗美援朝保家卫国
+    [60 次]  打的一拳开免得百拳来
+    [35 次]  打得一拳开免得百拳来
+    [12 次]  雄赳赳气昂昂跨过鸭绿江
+
+------------------------------------------------------------
+《【亚某爆料时间】【王昭君-梦江南】无双皮肤爆料来袭！霜雪风沙尽，一梦到江南》
+UP: 王者荣耀 | 播放 510568 | 弹幕总量 4460 | 采集到 1200 条
+链接: https://www.bilibili.com/video/BV1p6Suz6Eud  (来源: 热门)
+    [13 次]  一般
+
+------------------------------------------------------------
+《当搜打撤遇上无畏契约手游，会发生什么？》
+UP: 土豆味小哲 | 播放 248673 | 弹幕总量 263 | 采集到 265 条
+链接: https://www.bilibili.com/video/BV1BBSAzmEQA  (来源: 热门)
+
+------------------------------------------------------------
+《在这个小镇，每个人出生自带稀有度》
+UP: Altal | 播放 605830 | 弹幕总量 1264 | 采集到 1200 条
+链接: https://www.bilibili.com/video/BV1EAStzUEA2  (来源: 热门)
+    [28 次]  气笑了
+    [25 次]  挑战失败
+    [19 次]  炸绷了
+    [17 次]  哈哈大笑
+    [13 次]  炸崩了
+    [12 次]  这下看懂了
+    [12 次]  没绷住
+    [11 次]  绷不住了
+
+------------------------------------------------------------
+《哇哦~你跳的真扎啤》
+UP: 暂离二度 | 播放 725854 | 弹幕总量 277 | 采集到 278 条
+链接: https://www.bilibili.com/video/BV1RZSaz4EJH  (来源: 热门)
+    [16 次]  文艺复兴
+
+------------------------------------------------------------
+《最新的1m高大雷霆龙卷风》
+UP: 不知道写什么应该 | 播放 505094 | 弹幕总量 390 | 采集到 390 条
+链接: https://www.bilibili.com/video/BV1fAUHz8E4r  (来源: 热门)
+
+------------------------------------------------------------
+《库洛竟想让二游玩家把战斗力用在游戏里！？｜《不完全燃烧》体验》
+UP: 智能路障 | 播放 556662 | 弹幕总量 1979 | 采集到 1979 条
+链接: https://www.bilibili.com/video/BV1UVSYzjEbf  (来源: 热门)
+    [10 次]  反复强调
+
+------------------------------------------------------------
+《什么叫你拉着法国大使拍了个《大东北》？》
+UP: 法兰西小欣欣 | 播放 466732 | 弹幕总量 1174 | 采集到 990 条
+链接: https://www.bilibili.com/video/BV15eSMzdEfh  (来源: 热门)
+    [21 次]  太带π了
+    [16 次]  带派
+
+------------------------------------------------------------
+《《蓝色星原：旅谣》剧情动画 | 予你星光》
+UP: 蓝色星原旅谣 | 播放 988563 | 弹幕总量 907 | 采集到 813 条
+链接: https://www.bilibili.com/video/BV1Y6SYzZEZH  (来源: 热门)
+    [59 次]  星诞节快乐
+    [31 次]  完结撒花
+    [13 次]  又看一集
+    [12 次]  妈妈
+    [10 次]  圣诞快乐
+
+------------------------------------------------------------
+《TES.369断开链接》
+UP: 滔搏电子竞技俱乐部 | 播放 162308 | 弹幕总量 281 | 采集到 281 条
+链接: https://www.bilibili.com/video/BV1oCSjzDEV5  (来源: 热门)
+    [10 次]  永别了牢笼
+
+------------------------------------------------------------
+《树 ？！》
+UP: 这是烟树嘞 | 播放 1882840 | 弹幕总量 1481 | 采集到 1200 条
+链接: https://www.bilibili.com/video/BV1ayUSzKE1b  (来源: 热门)
+    [16 次]  叶子保护伞
+
+------------------------------------------------------------
+《【鸣潮4.0二创电影】度假？危机！新联邦！》
+UP: ccwuli三角叶 | 播放 46145 | 弹幕总量 353 | 采集到 353 条
+链接: https://www.bilibili.com/video/BV1HBSTzPEes  (来源: 热门)
+
+------------------------------------------------------------
+《【HP】剧版《哈利波特》纯主观剧透点评！真的不错！》
+UP: 唱唱反调呗 | 播放 566165 | 弹幕总量 2163 | 采集到 1800 条
+链接: https://www.bilibili.com/video/BV1CrS3zmE94  (来源: 热门)
 
 ------------------------------------------------------------
 《预祝各位干员新年快乐，感恩有大家的2026，新的一年，希望大家好好吃饭，天天开心！》
-UP: 老飞宇66 | 播放 574158 | 弹幕总量 1654 | 采集到 1200 条
+UP: 老飞宇66 | 播放 785188 | 弹幕总量 1861 | 采集到 1200 条
 链接: https://www.bilibili.com/video/BV11PUXzcESH  (来源: 热门)
-    [47 次]  牛来
-    [28 次]  南亭的钥匙
+    [34 次]  牛来
+    [31 次]  南亭的钥匙
     [19 次]  我杨哥呢
-    [17 次]  杨哥呢
-
-------------------------------------------------------------
-《【原神】女皇变成两个了？！》
-UP: 嘻嘻nja | 播放 1000820 | 弹幕总量 86 | 采集到 86 条
-链接: https://www.bilibili.com/video/BV1o1Sxz3EwF  (来源: 热门)
-
-------------------------------------------------------------
-《【超细拉片3】虚伪？攻击性？大嘴巴？许飞是如何被强贴上这些标签的》
-UP: 咸鱼小汉堡 | 播放 195671 | 弹幕总量 4274 | 采集到 3600 条
-链接: https://www.bilibili.com/video/BV1SKSgzXEnr  (来源: 热门)
-    [23 次]  守护
-    [16 次]  是的
-    [11 次]  支持
-
-------------------------------------------------------------
-《老子的世界5》
-UP: -陨风- | 播放 246890 | 弹幕总量 742 | 采集到 635 条
-链接: https://www.bilibili.com/video/BV1BQSFz3EoQ  (来源: 热门)
-    [12 次]  末地
-
-------------------------------------------------------------
-《圣诞姐妹，二选一！爱你❤️》
-UP: 伢伢gagako | 播放 430924 | 弹幕总量 470 | 采集到 266 条
-链接: https://www.bilibili.com/video/BV1j3U2zwESz  (来源: 热门)
-    [13 次]  红色
+    [16 次]  杨哥呢
 
 ------------------------------------------------------------
 《美国队长：宇宙毁灭怎么不找找自己问题》
-UP: 快乐阿托 | 播放 1710632 | 弹幕总量 822 | 采集到 600 条
+UP: 快乐阿托 | 播放 2070343 | 弹幕总量 937 | 采集到 600 条
 链接: https://www.bilibili.com/video/BV1Q7StzMEbS  (来源: 热门)
     [20 次]  language
 
 ------------------------------------------------------------
-《蒲公英不屈》
-UP: 鲤鱼Ace | 播放 800339 | 弹幕总量 14459 | 采集到 3600 条
-链接: https://www.bilibili.com/video/BV1WiSuzVESu  (来源: 热门)
-    [915 次]  你只是怕了
-    [546 次]  圣诞快乐
-    [49 次]  圣诞节快乐
-    [19 次]  明年见
-    [16 次]  merrychristmas
-    [12 次]  这谁不怕
-    [10 次]  看完了
+《【断网补全计划157】67，给xx添麻烦了，唐尼语录，毁灭大专，奶龙奶娃，春晚吉祥物，你那是没媳妇，抓大臭脚，ai动画打戏进步》
+UP: 瞎问虾猜丶 | 播放 528663 | 弹幕总量 2572 | 采集到 1800 条
+链接: https://www.bilibili.com/video/BV1HzSTzYEft  (来源: 热门)
 
 ------------------------------------------------------------
-《【HP】剧版《哈利波特》纯主观剧透点评！真的不错！》
-UP: 唱唱反调呗 | 播放 300155 | 弹幕总量 1378 | 采集到 1300 条
-链接: https://www.bilibili.com/video/BV1CrS3zmE94  (来源: 热门)
+《信奉章鱼的邪教组织，竟然227名教徒集体死亡......》
+UP: 某幻君 | 播放 161561 | 弹幕总量 1548 | 采集到 1552 条
+链接: https://www.bilibili.com/video/BV1LfS3zKE5W  (来源: 热门)
+    [303 次]  莱拉
+    [19 次]  可爱捏
+    [13 次]  606
+    [12 次]  依旧bilibili
+    [10 次]  纳尼
+    [10 次]  来啦
 
 ------------------------------------------------------------
-《邵东观音岩，污水从哪来？到哪去？恳请当地立即查明源头，阻止污染》
-UP: 渔猎齐哥 | 播放 266765 | 弹幕总量 572 | 采集到 572 条
-链接: https://www.bilibili.com/video/BV1afSTzSEF8  (来源: 热门)
-    [15 次]  注意安全
+《这节体育课，咱们上体育！！！》
+UP: 麻子蹲 | 播放 301082 | 弹幕总量 325 | 采集到 326 条
+链接: https://www.bilibili.com/video/BV1vfSazdEsD  (来源: 热门)
 
 ------------------------------------------------------------
-《两位见面来一段这个，真是通透啊～》
-UP: 河野华 | 播放 1468410 | 弹幕总量 165 | 采集到 120 条
-链接: https://www.bilibili.com/video/BV14kSszsEFX  (来源: 热门)
+《一个东北人为什么这么愿意来潮汕？》
+UP: 我叫四羊 | 播放 984158 | 弹幕总量 523 | 采集到 523 条
+链接: https://www.bilibili.com/video/BV12sSxzdEEe  (来源: 热门)
 
 ------------------------------------------------------------
-《《严苛的躲避几乎要了我的命》》
-UP: SuperMing小洺 | 播放 4306875 | 弹幕总量 3637 | 采集到 360 条
-链接: https://www.bilibili.com/video/BV19wSczeEmK  (来源: 热门)
+《这里是天堂吗》
+UP: 杨齐家_ | 播放 1020749 | 弹幕总量 4969 | 采集到 3600 条
+链接: https://www.bilibili.com/video/BV1bxSTzGE4n  (来源: 热门)
+    [1191 次]  秒吃
+    [39 次]  圣诞快乐
+    [23 次]  侯爷
+    [12 次]  疯狂水世界启动
+    [12 次]  杨哥市区
+    [10 次]  南亭的钥匙
+    [10 次]  检测到胜利果实
+    [10 次]  我们削弱了ai
 
 ------------------------------------------------------------
-《战锤40k：亚空间TV金曲《朝你原体捏一把》》
-UP: 欧码吉利大肥鱼 | 播放 103727 | 弹幕总量 179 | 采集到 179 条
-链接: https://www.bilibili.com/video/BV1g6SbzGEFo  (来源: 热门)
+《做题王，怎么听到时间的声音》
+UP: 泽央zeyang | 播放 607964 | 弹幕总量 100 | 采集到 100 条
+链接: https://www.bilibili.com/video/BV1gJSTz7Ez4  (来源: 热门)
 
 ------------------------------------------------------------
-《【JOJO】历代五大BOSS混战！》
-UP: 太子提亲 | 播放 646591 | 弹幕总量 718 | 采集到 720 条
-链接: https://www.bilibili.com/video/BV1pgSszjEVZ  (来源: 热门)
+《假如每过一天你家附近就会出现一只怪物超级无敌大合集》
+UP: 烟墨JIMOJI | 播放 327235 | 弹幕总量 3340 | 采集到 3339 条
+链接: https://www.bilibili.com/video/BV12XSMzkEyV  (来源: 热门)
+    [31 次]  晚安观察者
+    [19 次]  梦开始的地方
+    [16 次]  可爱捏
 
 ------------------------------------------------------------
-《不存在的“公车上书”！营销大师康有为卑鄙的一生》
-UP: 啊粥粥啊粥 | 播放 2328721 | 弹幕总量 8768 | 采集到 3600 条
-链接: https://www.bilibili.com/video/BV1JxUozaExV  (来源: 热门)
-    [22 次]  气笑了
-    [19 次]  雷军
-    [13 次]  竟然不许
-    [13 次]  康神开播了
-    [11 次]  嘉豪
-    [11 次]  难绷
-    [11 次]  听懂掌声
-    [11 次]  遥遥领先
-    [10 次]  豪情在天
-    [10 次]  阴间生
-
-------------------------------------------------------------
-《老 婆》
-UP: 小缘 | 播放 271102 | 弹幕总量 500 | 采集到 501 条
-链接: https://www.bilibili.com/video/BV1ZwU9znENo  (来源: 热门)
-    [35 次]  甜甜甜
-    [22 次]  毛憨99
+《第一集：全民进入大回忆时代》
+UP: 七颗猩猩QKXX | 播放 656316 | 弹幕总量 525 | 采集到 526 条
+链接: https://www.bilibili.com/video/BV18nSTz1ELP  (来源: 热门)
+    [11 次]  太真实了
 
 ------------------------------------------------------------
 《【M3|0.9x降调】“请再次震动那颗不服输的心脏！”》
-UP: 呼吸有困难 | 播放 2483507 | 弹幕总量 466 | 采集到 466 条
+UP: 呼吸有困难 | 播放 2947178 | 弹幕总量 509 | 采集到 509 条
 链接: https://www.bilibili.com/video/BV1wKSwzDErt  (来源: 热门)
-    [55 次]  onemore
+    [63 次]  onemore
+    [10 次]  再来一次
+    [10 次]  nomore
 
 ------------------------------------------------------------
-《“祖国会记得我们，亲人会感激我们！"》
-UP: 向明燃剪 | 播放 1013187 | 弹幕总量 1304 | 采集到 1158 条
-链接: https://www.bilibili.com/video/BV1vBSHz8ELD  (来源: 热门)
-    [554 次]  致敬
-    [135 次]  北上抗美援朝保家卫国
-    [69 次]  打的一拳开免得百拳来
-    [45 次]  打得一拳开免得百拳来
-    [12 次]  抗美援朝保家卫国
-    [10 次]  雄赳赳气昂昂跨过鸭绿江
-    [10 次]  致敬英雄
+《2026年度最强枪击案TOP5！终极对决群星闪耀！》
+UP: 爱看热闹的大鹏 | 播放 325062 | 弹幕总量 3721 | 采集到 3309 条
+链接: https://www.bilibili.com/video/BV1crSTzAEu1  (来源: 热门)
+    [35 次]  看过
+    [33 次]  全看过
+    [30 次]  过年了
+    [19 次]  致敬
+    [15 次]  全速怕什么怕
+    [14 次]  实至名归
+    [10 次]  闪身步
+    [10 次]  给我闹
 
 ------------------------------------------------------------
-《向日葵为什么会唱歌?【动画】》
-UP: 青默ya | 播放 839246 | 弹幕总量 523 | 采集到 523 条
-链接: https://www.bilibili.com/video/BV1HKSpz3E8F  (来源: 热门)
-    [10 次]  完结撒花
+《微光原创寓言·古埃及系列｜学舌》
+UP: 微光丨Glimmer | 播放 1124993 | 弹幕总量 972 | 采集到 973 条
+链接: https://www.bilibili.com/video/BV1xkSszsEmF  (来源: 热门)
+    [14 次]  这个扎啤古埃及又怎么了
+    [13 次]  这扎啤古埃及又怎么了
 
 ------------------------------------------------------------
-《2026，你会记得什么？》
-UP: 百万剪辑狮 | 播放 753668 | 弹幕总量 830 | 采集到 830 条
-链接: https://www.bilibili.com/video/BV1iGUWzAEdx  (来源: 热门)
-    [40 次]  一路走好
-    [14 次]  doudou
-    [12 次]  2027见
+《【原神】女皇变成两个了？！》
+UP: 嘻嘻nja | 播放 1380563 | 弹幕总量 105 | 采集到 105 条
+链接: https://www.bilibili.com/video/BV1o1Sxz3EwF  (来源: 热门)
 
 ------------------------------------------------------------
-《《圣诞快乐 劳伦斯先生》魔法钢琴版》
-UP: 老师好我叫何同学 | 播放 519174 | 弹幕总量 337 | 采集到 254 条
-链接: https://www.bilibili.com/video/BV1rLS4zDE3t  (来源: 热门)
-    [16 次]  想出去走走
+《邵东观音岩，污水从哪来？到哪去？恳请当地立即查明源头，阻止污染》
+UP: 渔猎齐哥 | 播放 396307 | 弹幕总量 689 | 采集到 688 条
+链接: https://www.bilibili.com/video/BV1afSTzSEF8  (来源: 热门)
+    [19 次]  注意安全
+
+------------------------------------------------------------
+《关掉！一定要关掉这已停服的游戏！它会蒙蔽你的眼睛！》
+UP: 与山0v0 | 播放 846092 | 弹幕总量 1340 | 采集到 1342 条
+链接: https://www.bilibili.com/video/BV15dSTzQENU  (来源: 热门)
+    [16 次]  圣诞快乐
+    [14 次]  动物之友
+
+------------------------------------------------------------
+《2027春晚小品《心病》- 烂梗篇》
+UP: 正橘级 | 播放 2452035 | 弹幕总量 6319 | 采集到 1200 条
+链接: https://www.bilibili.com/video/BV1ZfSszkEgj  (来源: 排行榜)
+    [766 次]  好
 
 ------------------------------------------------------------
 《《猫咪代码开源》》
-UP: 龙馍馍 | 播放 5331188 | 弹幕总量 748 | 采集到 600 条
-链接: https://www.bilibili.com/video/BV1ZfUDzyEtU  (来源: 热门)
+UP: 龙馍馍 | 播放 5636992 | 弹幕总量 788 | 采集到 600 条
+链接: https://www.bilibili.com/video/BV1ZfUDzyEtU  (来源: 排行榜)
     [11 次]  这时髦啊
 
 ------------------------------------------------------------
-《一口气看完貔柴解说的《雍正王朝》（这一口气有点长）》
-UP: 貔柴 | 播放 603338 | 弹幕总量 1173 | 采集到 410 条
-链接: https://www.bilibili.com/video/BV1r8SWzCELK  (来源: 热门)
-
-------------------------------------------------------------
-《复联五观后感》
-UP: 抽象生活先生 | 播放 2581123 | 弹幕总量 584 | 采集到 549 条
-链接: https://www.bilibili.com/video/BV1EnUXzJEnn  (来源: 热门)
-    [44 次]  整段垮掉
-    [29 次]  整段升华
-    [13 次]  神里绫华
-
-------------------------------------------------------------
-《10元到1000元！在中国到底能吃什么样自助餐？》
-UP: HOLA小测佬 | 播放 125702 | 弹幕总量 4204 | 采集到 1582 条
-链接: https://www.bilibili.com/video/BV12jSYz5Eis  (来源: 热门)
-    [21 次]  200元自助
+《沈腾·斯内普与魁地奇比赛》
+UP: 岩罗Crv | 播放 4070172 | 弹幕总量 5605 | 采集到 1200 条
+链接: https://www.bilibili.com/video/BV1UnSxztE3B  (来源: 排行榜)
+    [453 次]  圣诞快乐
 
 ------------------------------------------------------------
 《宿傩！我从地狱回来了！咒术回战真结局漏出【年度动画巡礼】》
-UP: 特效小哥studio | 播放 3705639 | 弹幕总量 5187 | 采集到 1200 条
+UP: 特效小哥studio | 播放 4257731 | 弹幕总量 5761 | 采集到 1200 条
 链接: https://www.bilibili.com/video/BV1cSUDzQEVo  (来源: 排行榜)
-    [18 次]  意气风发啊老师
-    [10 次]  这才是正版
+    [15 次]  意气风发啊老师
 
 ------------------------------------------------------------
 《群像的背后是更伟大的群像。》
-UP: Coser小烨清 | 播放 3661939 | 弹幕总量 808 | 采集到 360 条
+UP: Coser小烨清 | 播放 3795459 | 弹幕总量 832 | 采集到 360 条
 链接: https://www.bilibili.com/video/BV1u7UQzYEuc  (来源: 排行榜)
-    [18 次]  我们终将重逢
-    [12 次]  期待正片
+    [21 次]  我们终将重逢
+    [11 次]  期待正片
 
 ------------------------------------------------------------
 《「玲珑心愿」特别纪念PV》
-UP: 明日方舟 | 播放 2510363 | 弹幕总量 28212 | 采集到 600 条
+UP: 明日方舟 | 播放 2517611 | 弹幕总量 28365 | 采集到 600 条
 链接: https://www.bilibili.com/video/BV11fUSzdEDQ  (来源: 排行榜)
-    [577 次]  兔兔生日快乐
+    [575 次]  兔兔生日快乐
 
 ------------------------------------------------------------
 《现发团一致好评的冰版冷面！吃过一碗想两碗，根本停不下来~》
-UP: 贾冰开饭啦 | 播放 2168390 | 弹幕总量 946 | 采集到 946 条
+UP: 贾冰开饭啦 | 播放 2246597 | 弹幕总量 971 | 采集到 971 条
 链接: https://www.bilibili.com/video/BV12PUCzuE8C  (来源: 排行榜)
     [10 次]  辣白菜呢
 
 ------------------------------------------------------------
 《微光原创寓言·古埃及系列｜替法老疼的人》
-UP: 微光丨Glimmer | 播放 13429553 | 弹幕总量 2837 | 采集到 1200 条
+UP: 微光丨Glimmer | 播放 14593787 | 弹幕总量 3122 | 采集到 1200 条
 链接: https://www.bilibili.com/video/BV1LmSNzJEdQ  (来源: 排行榜)
-    [22 次]  这下法老可惨了
-    [15 次]  弓箭手:何意味
-    [14 次]  炸崩了
-    [13 次]  攻防转换
-    [11 次]  弓箭手:
-    [11 次]  妙趣横生
+    [21 次]  这下法老可惨了
+    [15 次]  攻防转换
+    [15 次]  炸崩了
+    [12 次]  妙趣横生
+    [11 次]  弓箭手:何意味
+    [10 次]  弓箭手:
 
 ------------------------------------------------------------
 《搞政变为什么不能砍预算？【奇葩小国54】》
-UP: 小约翰可汗 | 播放 2349035 | 弹幕总量 16673 | 采集到 7200 条
+UP: 小约翰可汗 | 播放 2495510 | 弹幕总量 17243 | 采集到 7200 条
 链接: https://www.bilibili.com/video/BV1cmUUzLEoY  (来源: 排行榜)
-    [53 次]  忠诚
-    [19 次]  开饭
-    [16 次]  可汗勤政
-    [13 次]  这下看懂了
-    [12 次]  文明
-    [11 次]  你们真是害苦了朕啊
-    [10 次]  笑死我了
+    [41 次]  忠诚
+    [14 次]  这下看懂了
+    [14 次]  可汗勤政
+    [13 次]  你们真是害苦了朕啊
+    [12 次]  开饭
+    [11 次]  笑死我了
+    [11 次]  文明
+    [10 次]  非洲大区优秀的匹配机制
 
 ------------------------------------------------------------
-《根本没有这样的复联😭【复联5平行宇宙】》
-UP: 茶咩cc | 播放 6020210 | 弹幕总量 1636 | 采集到 1200 条
-链接: https://www.bilibili.com/video/BV1pgUrztETz  (来源: 排行榜)
-    [52 次]  是啊看什么
-    [27 次]  是啊看什么呢
-
-------------------------------------------------------------
-《电影里的菜都是真的吗？国宴大厨点评美食电影》
-UP: 影视飓风 | 播放 4661776 | 弹幕总量 5439 | 采集到 3600 条
-链接: https://www.bilibili.com/video/BV1ocUQzVEa3  (来源: 排行榜)
-    [56 次]  无限进步
-    [28 次]  我不吃牛肉
-    [26 次]  五蚂蚁
-    [22 次]  林大厨
-    [19 次]  是洋葱我加了洋葱
-    [15 次]  饮食飓风
-    [15 次]  双厨狂喜
-    [13 次]  胡闹厨房
-    [12 次]  黯然销魂饭
-    [11 次]  梦幻联动
-
-------------------------------------------------------------
-《《反向入侵》第一集》
-UP: hush别吵我睡觉 | 播放 2188755 | 弹幕总量 1720 | 采集到 1200 条
-链接: https://www.bilibili.com/video/BV1HQUrzbENj  (来源: 排行榜)
-    [35 次]  吓哭了
-    [13 次]  老霸道了
-    [13 次]  认不认识我
-    [10 次]  更了踢我
-
-------------------------------------------------------------
-《消失这么久我去复活仓鼠店了》
-UP: 百花街萌鼠屋 | 播放 2125548 | 弹幕总量 3285 | 采集到 1200 条
-链接: https://www.bilibili.com/video/BV13YUXz3EQh  (来源: 排行榜)
+《复联五观后感》
+UP: 抽象生活先生 | 播放 2704871 | 弹幕总量 604 | 采集到 565 条
+链接: https://www.bilibili.com/video/BV1EnUXzJEnn  (来源: 排行榜)
+    [46 次]  整段垮掉
+    [29 次]  整段升华
+    [14 次]  神里绫华

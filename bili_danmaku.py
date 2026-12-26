@@ -203,10 +203,13 @@ def main() -> int:
     ap.add_argument("-o", "--output", default=None, help="输出 TXT 路径")
     args = ap.parse_args()
 
-    with make_client() as client:
+    client = make_client()
+    try:
         hot_searches = fetch_hot_search(client, 15)
         videos = fetch_hot_videos(client, args.video_count)
         init_cookies = dict(client.cookies)
+    finally:
+        client.close()
     if not videos:
         print("未获取到热门视频列表")
         return 1

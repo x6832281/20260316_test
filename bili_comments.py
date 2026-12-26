@@ -157,7 +157,8 @@ def main() -> int:
     video_results = []
     delay = 0.35
     throttled_hits = 0
-    with make_client() as client:
+    client = make_client()
+    try:
         videos = fetch_hot_videos(client, args.video_count)
         if not videos:
             print("未获取到热门视频列表")
@@ -182,6 +183,8 @@ def main() -> int:
             video_results.append({**v, "fetched": len(comments), "hot": len(hot), "top": hot[:5]})
             print(f"[{i}/{len(videos)}] {v['title'][:36]} | 评论{len(comments)}条 | 高赞{len(hot)}条")
             time.sleep(delay)
+    finally:
+        client.close()
 
     all_comments.sort(key=lambda c: c["likes"], reverse=True)
     seen: set[int] = set()
