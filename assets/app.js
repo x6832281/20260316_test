@@ -353,7 +353,122 @@
     band.innerHTML = sumItems.map(function (it) {
       return '<div><span class="sum-val">' + esc(it.v) + '</span><span class="sum-lbl">' + esc(it.l) + '</span></div>';
     }).join('');
+    renderBriefStrip(repos, picks);
     if (sec) sec.hidden = false;
+  }
+
+  function renderBriefStrip(mainRepos, picks) {
+    var box = document.getElementById('brief-strip');
+    if (!box) return;
+    var cards = [];
+    var usedRepos = {};
+    if (picks.cover) usedRepos[picks.cover.repo.toLowerCase()] = true;
+
+    // 01 跨平台焦点 + 平台温差
+    var hb = D.hotboard || [];
+    if (hb.length) {
+      var crossList = hb.filter(function (x) { return x.cross_platform; });
+      var h0 = crossList[0] || hb[0];
+      var plats = (h0.sources || []).map(function (s) { return s.platform; }).join(' + ');
+      var divNote = crossList.length <= 3
+        ? ' · 仅 ' + crossList.length + ' 组共热，平台分化明显'
+        : ' · 今日 ' + crossList.length + ' 组跨平台共热';
+      cards.push({
+        k: '01 跨平台焦点',
+        title: h0.title,
+        url: safeUrl(h0.primary_url || ''),
+        note: plats + (h0.streak_days > 1 ? ' · 连热 ' + h0.streak_days + ' 天' : '') + divNote
+      });
+    }
+
+    // 02 开源风向（非 18+、非可疑仓、优先 HN 或高增速）
+    var trendCand = mainRepos.filter(function (r) {
+      return !usedRepos[r.repo.toLowerCase()] && !getSuspectFlag(r);
+    }).sort(function (a, b) {
+      return (b.hn_points || 0) * 1.5 + (b.stars_today || b.stars_avg || 0) * 0.25 - ((a.hn_points || 0) * 1.5 + (a.stars_today || a.stars_avg || 0) * 0.25);
+    })[0];
+    if (trendCand) {
+      usedRepos[trendCand.repo.toLowerCase()] = true;
+      var tNote = trendCand.desc_zh || trendCand.title_zh || trendCand.desc || '';
+      cards.push({
+        k: '02 开源风向',
+        title: trendCand.repo,
+        url: safeUrl(trendCand.url),
+        note: cut(tNote, 36) + (trendCand.streak_days > 1 ? ' · 连榜 ' + trendCand.streak_days + ' 天' : '')
+      });
+    }
+
+    // 03 值得动手（精选 HelloGitHub 实用工具）
+    var toolCand = mainRepos.filter(function (r) {
+      return !usedRepos[r.repo.toLowerCase()] && !getSuspectFlag(r) && matchBucket(r, 'HelloGitHub') && (r.title_zh || r.desc_zh || r.desc);
+    }).sort(function (a, b) {
+      return (b.hg_votes || 0) * 10 + (b.hg_7d || 0) * 0.3 - ((a.hg_votes || 0) * 10 + (a.hg_7d || 0) * 0.3);
+    })[0];
+    if (toolCand) {
+      cards.push({
+        k: '03 值得动手',
+        title: toolCand.title_zh || toolCand.repo,
+        url: safeUrl(toolCand.url),
+        note: toolCand.repo + (toolCand.total_stars > 0 ? ' · ' + toolCand.total_stars.toLocaleString() + ' 星标' : '')
+      });
+    }
+
+    // 04 社区情绪切片（优先多视频共现弹幕，避免把单视频刷屏当成全站共识）
+    var dm = D.danmaku || [];
+    if (dm.length) {
+      var multi = dm.filter(function (d) { return (d.video_count || 0) >= 2 && (d.top_share || 100) < 75; });
+      var d0 = multi[0] || dm[0];
+      var dNote = multi.length
+        ? '跨 ' + d0.video_count + ' 个热门视频共现 · 共 ' + Number(d0.count || 0).toLocaleString() + ' 次'
+        : (d0.top_share ? '单视频占比 ' + d0.top_share + '% · 共 ' + Number(d0.count || 0).toLocaleString() + ' 次' : '共出现 ' + Number(d0.count || 0).toLocaleString() + ' 次');
+      cards.push({
+        k: '04 弹幕情绪切片',
+        title: '「' + d0.text + '」',
+        url: safeUrl(d0.top_url || ''),
+        note: dNote
+      });
+    }
+
+    if (!cards.length) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = cards.map(function (c) {
+      var tHtml = c.url
+        ? '<a class="brief-title" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(cut(c.title, 34)) + '</a>'
+        : '<span class="brief-title">' + esc(cut(c.title, 34)) + '</span>';
+      return '<article class="brief-card"><span class="brief-kicker">' + esc(c.k) + '</span>' + tHtml + '<span class="brief-note">' + esc(c.note) + '</span></article>';
+    }).join('');
+  }
+
+  function getSuspectFlag(g) {
+    if (g.suspect_flag) return g.suspect_flag;
+    var st = g.total_stars || 0, fk = g.forks || 0;
+    if (st >= 500 && fk <= 10) return '低 Fork 慎辨';
+    var noLang = !g.lang || g.lang === '—';
+    var promo = /(?:\b(?:start free|try it|choose the best generator)\b|dchai\.in|aicompaniondesk\.com|bit\.ly\/|tinyurl\.com\/)/i.test((g.desc || '') + ' ' + (g.homepage || ''));
+    if (st >= 300 && fk * 100 < st && (noLang || promo)) return '疑似导流';
+    return '';
+  }
+
+  function renderFooterHealth() {
+    var el = document.getElementById('footer-health');
+    if (!el) return;
+    var hbP = (D.hb_platforms || []).length;
+    var bv = (D.bili_hot_videos || []).length;
+    var bc = (D.bili || []).length;
+    var gh = (D.github || []).length;
+    var items = [
+      { txt: '全网热榜 ' + hbP + '/4', warn: D.date >= '2026-12-25' && hbP < 4 },
+      { txt: 'B站视频 ' + bv, warn: bv === 0 },
+      { txt: 'B站热评 ' + bc, warn: bc === 0 },
+      { txt: 'GitHub ' + gh, warn: gh === 0 },
+      { txt: '归档 ' + ARCHIVE_INDEX.length + ' 期', warn: false }
+    ];
+    el.innerHTML = '源健康：' + items.map(function (it) {
+      return it.warn ? '<span class="health-warn">' + esc(it.txt) + '</span>' : esc(it.txt);
+    }).join(' · ');
   }
 
   function renderHotboard() {
@@ -437,6 +552,10 @@
         return u ? '<a class="' + cls + '" href="' + esc(u) + '" target="_blank" rel="noopener" title="' + esc(s.hot_text || '') + '">' + esc(s.platform) + ' #' + s.rank + '</a>' : '<span class="' + cls + '">' + esc(s.platform) + ' #' + s.rank + '</span>';
       }).join('');
       var pUrl = safeUrl(it.primary_url || ((it.sources || [])[0] || {}).url || '');
+      var sigHtml = '';
+      if (it.signal_tag === '公共议题') sigHtml = '<span class="rr-tag is-pub">公共议题</span>';
+      else if (it.signal_tag === '平台活动' || it.signal_tag === '娱乐营销') sigHtml = '<span class="rr-tag is-promo">' + esc(it.signal_tag) + '</span>';
+      var streakHtml = it.streak_days > 1 ? '<span class="rr-tag is-streak">连热 ' + it.streak_days + ' 天</span>' : '';
       return '<article class="hb-row">' +
         '<div class="hb-top">' +
           (pUrl ? '<a class="hb-title" href="' + esc(pUrl) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' : '<span class="hb-title">' + esc(it.title) + '</span>') +
@@ -445,6 +564,7 @@
         (it.summary ? '<p class="hb-sum">' + esc(it.summary) + '</p>' : '') +
         '<div class="hb-foot">' +
           '<span class="rr-tag is-cat">' + esc(it.category) + '</span>' +
+          sigHtml + streakHtml +
           srcsHtml +
         '</div>' +
       '</article>';
@@ -600,7 +720,7 @@
     box.innerHTML = shown.map(function (d, idx) {
       var pct = Math.max(3, Math.round((d.count / maxCnt) * 100));
       var active = state.dmSelected === d.text;
-      return '<button type="button" class="bar-row' + (active ? ' is-active' : '') + '" data-dm="' + esc(d.text) + '" data-cnt="' + d.count + '" data-rank="' + d.rank + '" data-dm-vid="' + esc(d.top_video || '') + '" data-dm-url="' + esc(safeUrl(d.top_url || '')) + '">' +
+      return '<button type="button" class="bar-row' + (active ? ' is-active' : '') + '" data-dm="' + esc(d.text) + '" data-cnt="' + d.count + '" data-rank="' + d.rank + '" data-dm-vid="' + esc(d.top_video || '') + '" data-dm-url="' + esc(safeUrl(d.top_url || '')) + '" data-dm-vc="' + (d.video_count || 0) + '" data-dm-share="' + (d.top_share || 0) + '">' +
         '<span class="bar-word">' + esc(d.text) + '</span>' +
         '<span class="bar-track"><span class="bar-fill' + (idx === 0 ? ' is-top' : '') + '" style="width:' + pct + '%"></span></span>' +
         '<span class="bar-cnt">' + d.count.toLocaleString() + '</span>' +
@@ -611,7 +731,14 @@
         state.dmSelected = btn.getAttribute('data-dm');
         var vUrl = safeUrl(btn.getAttribute('data-dm-url') || '');
         var vTitle = btn.getAttribute('data-dm-vid') || '';
-        insp.innerHTML = '第 <strong>' + btn.getAttribute('data-rank') + '</strong> 名「<strong>' + esc(state.dmSelected) + '</strong>」，跨 ' + (D.dm_videos || 50) + ' 个热门视频出现 <strong>' + Number(btn.getAttribute('data-cnt')).toLocaleString() + '</strong> 次' +
+        var vc = Number(btn.getAttribute('data-dm-vc') || 0);
+        var share = Number(btn.getAttribute('data-dm-share') || 0);
+        var cnt = Number(btn.getAttribute('data-cnt') || 0);
+        var badge = '';
+        if (share >= 75 && cnt >= 50) badge = '<span class="dm-echo">单视频占比 ' + share + '%</span>';
+        else if (vc >= 2) badge = '<span class="dm-cross">跨 ' + vc + ' 视频共梗</span>';
+        else if (share > 0) badge = '<span class="dm-echo">单视频占比 ' + share + '%</span>';
+        insp.innerHTML = '第 <strong>' + btn.getAttribute('data-rank') + '</strong> 名「<strong>' + esc(state.dmSelected) + '</strong>」，出现 <strong>' + cnt.toLocaleString() + '</strong> 次' + badge +
           (vUrl && vTitle ? '<br><a class="dm-src-link" href="' + esc(vUrl) + '" target="_blank" rel="noopener">代表出处：《' + esc(cut(vTitle, 22)) + '》 ↗</a>' : '');
         renderDanmakuBars();
       });
@@ -633,9 +760,11 @@
     var showImg = !hideMedia && !g.is_adult && Boolean(g.image_url);
     var canExpand = desc.length > 86 || Boolean(g.highlights) || showImg;
     var tagHtml = '';
+    var sus = getSuspectFlag(g);
     if (g.is_adult) tagHtml += '<span class="rr-tag is-adult">18+ / 无审查</span>';
-    if (g.is_adult && g.total_stars >= 500 && (g.forks || 0) <= 10) tagHtml += '<span class="rr-tag is-warn">低 Fork 慎辨</span>';
+    if (sus) tagHtml += '<span class="rr-tag is-warn">' + esc(sus) + '</span>';
     if (g.is_new_entry) tagHtml += '<span class="rr-tag is-new">新入榜</span>';
+    else if (g.streak_days > 1) tagHtml += '<span class="rr-tag is-streak">连榜 ' + g.streak_days + ' 天</span>';
     if (!g.is_adult && matchBucket(g, 'HelloGitHub')) tagHtml += '<span class="rr-tag is-hg">HelloGitHub</span>';
     else if (!g.is_adult && g.hn_points > 0) tagHtml += '<span class="rr-tag">HN ' + g.hn_points + '</span>';
 
@@ -658,7 +787,8 @@
         tagHtml +
         '<span>' + esc(g.lang || '—') + '</span>' +
         '<span>' + (g.total_stars > 0 ? g.total_stars.toLocaleString() + ' 星标' : '人工精选') + '</span>' +
-        (g.is_adult && g.total_stars > 0 ? '<span>' + (g.forks || 0).toLocaleString() + ' Fork</span>' : '') +
+        (g.star_delta > 0 ? '<span>较前日 +' + g.star_delta.toLocaleString() + '</span>' : '') +
+        ((g.is_adult || sus) && g.total_stars > 0 ? '<span>' + (g.forks || 0).toLocaleString() + ' Fork</span>' : '') +
         (g.created ? '<span>' + esc(g.created) + '</span>' : '') +
         (!g.is_adult && homeUrl ? '<a href="' + esc(homeUrl) + '" target="_blank" rel="noopener">官网</a>' : '') +
         (!g.is_adult && hnUrl ? '<a href="' + esc(hnUrl) + '" target="_blank" rel="noopener">HN 讨论</a>' : '') +
@@ -821,6 +951,7 @@
     renderVoices();
     renderDanmakuBars();
     renderDirectory();
+    renderFooterHealth();
     applyTweaks(false);
   }
 

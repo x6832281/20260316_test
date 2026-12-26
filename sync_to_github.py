@@ -19,6 +19,7 @@ from datetime import datetime
 from pathlib import Path
 
 from github_trending import ADULT_UNCENSORED_RE
+from hotboard import is_same_topic
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT / "20260316_test"
@@ -43,6 +44,32 @@ ASSET_FILES = ["app.css", "app.js", "charts.js"]
 ARCHIVE_MAX_DAYS = 30
 DATE_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
+PROMO_LINK_RE = re.compile(r"(?:\b(?:start free|try it|choose the best generator)\b|dchai\.in|aicompaniondesk\.com|bit\.ly/|tinyurl\.com/|t\.co/)", re.I)
+HB_PLATFORM_EVENT_RE = re.compile(r"(年度回忆|生成.*年度报告|我是家乡代言人|e起来|Coke杯|看我的\d{4}|用一篇长文回顾)", re.I)
+HB_PROMO_ENT_RE = re.compile(r"(花式安利|官宣|定档|新皮肤|皮肤PV|特别纪念PV|邀请.*创作|联动|应援|打call|直播间|节目组)", re.I)
+HB_PUBLIC_ISSUE_RE = re.compile(r"(法院|判决|无罪|羁押|拆迁|举报|投诉|泄露|轻生|自杀|身亡|事故|车祸|救火|火灾|污染|污水|医保|医院|疾病|癌症|央行|资本市场|稳市|政策|举措|法案|出口管制|关税|俄乌|停火|战备|制裁|灾害|极端天气|暴雪|白灾|地震|台风|通航|就业|裁员|加班|员工.*小时)")
+
+
+def compute_suspect_flag(total_stars: int, forks: int, lang: str, desc: str, homepage: str) -> str:
+    """通用刷星/空壳导流识别（仅提示，不拦截或删除项目）。"""
+    if total_stars >= 500 and forks <= 10:
+        return "低 Fork 慎辨"
+    blob = f"{desc or ''} {homepage or ''}"
+    no_lang = not lang or lang == "—"
+    if total_stars >= 300 and forks * 100 < total_stars and (no_lang or PROMO_LINK_RE.search(blob)):
+        return "疑似导流"
+    return ""
+
+
+def compute_hb_signal_tag(title: str) -> str:
+    t = title or ""
+    if HB_PLATFORM_EVENT_RE.search(t):
+        return "平台活动"
+    if HB_PUBLIC_ISSUE_RE.search(t):
+        return "公共议题"
+    if HB_PROMO_ENT_RE.search(t):
+        return "娱乐营销"
+    return ""
 
 
 def esc(s) -> str:
@@ -166,6 +193,7 @@ def parse_danmaku_text(text: str) -> dict | None:
 
     videos = []
     dm_source_map: dict[str, tuple[int, str, str]] = {}
+    dm_video_hits: dict[str, int] = {}
     for blk in re.split(r"(?m)^-{20,}\s*$", text)[1:]:
         title_m = re.search(r"^《(.+)》\s*$", blk, re.M)
         meta_m = re.search(r"^UP:\s*(.+?)\s*\|\s*播放\s*([\d,]+)\s*\|\s*弹幕总量\s*([\d,]+)", blk, re.M)
@@ -175,10 +203,14 @@ def parse_danmaku_text(text: str) -> dict | None:
         title = html.unescape(title_m.group(1).strip())
         url = link_m.group(1).strip()
         top_dm = []
+        seen_words_in_vid: set[str] = set()
         for dm_m in re.finditer(r"^\s+\[(\d+) 次\]\s+(.+)$", blk, re.M):
             cnt = int(dm_m.group(1))
             w = html.unescape(dm_m.group(2).strip())
             top_dm.append({"text": w, "count": cnt})
+            if w not in seen_words_in_vid:
+                seen_words_in_vid.add(w)
+                dm_video_hits[w] = dm_video_hits.get(w, 0) + 1
             prev = dm_source_map.get(w)
             if not prev or cnt > prev[0]:
                 dm_source_map[w] = (cnt, title, url)
@@ -196,8 +228,11 @@ def parse_danmaku_text(text: str) -> dict | None:
     for e in entries:
         src = dm_source_map.get(e["text"])
         if src:
+            e["top_count"] = src[0]
             e["top_video"] = src[1]
             e["top_url"] = src[2]
+            e["video_count"] = dm_video_hits.get(e["text"], 1)
+            e["top_share"] = min(100, round(src[0] * 100 / max(1, e["count"])))
 
     return {
         "videos": int(head.group(1)),
@@ -261,6 +296,12 @@ def parse_github_text(text: str) -> dict | None:
         is_adult = ("18+ / 无审查" in feat_str) or bool(ADULT_UNCENSORED_RE.search(blob))
         spark = [int(x) for x in spark_m.group(1).split(",") if x.isdigit()] if spark_m else []
 
+        lang_val = html.unescape((stat.group(5) or "").strip()) or "—"
+        hp_val = hp_m.group(1) if hp_m else ""
+        t_stars = to_int(stat.group(3))
+        t_forks = to_int(stat.group(4))
+        suspect_flag = compute_suspect_flag(t_stars, t_forks, lang_val, desc_val, hp_val)
+
         entries.append({
             "rank": int(top.group(1)),
             "repo": top.group(2),
@@ -268,9 +309,9 @@ def parse_github_text(text: str) -> dict | None:
             "stars_today": rate_val if rate_kind == "今日" else 0,
             "stars_avg": rate_val,
             "rate_kind": rate_kind,
-            "total_stars": to_int(stat.group(3)),
-            "forks": to_int(stat.group(4)),
-            "lang": html.unescape((stat.group(5) or "").strip()) or "—",
+            "total_stars": t_stars,
+            "forks": t_forks,
+            "lang": lang_val,
             "category": html.unescape(cat_m.group(1).strip()) if cat_m else "",
             "buckets": buckets,
             "created": created_m.group(1) if created_m else "",
@@ -278,6 +319,7 @@ def parse_github_text(text: str) -> dict | None:
             "license": lic_m.group(1).strip() if lic_m else "",
             "is_new_entry": "新入榜" in dyn_str,
             "is_adult": is_adult,
+            "suspect_flag": suspect_flag,
             "star_delta": int(sdelta_m.group(1)) if sdelta_m else 0,
             "streak_days": int(streak_m.group(1)) if streak_m else 1,
             "rank_delta": int(rdelta_m.group(1)) if rdelta_m else 0,
@@ -463,12 +505,14 @@ def parse_hotboard_text(text: str) -> dict | None:
             })
         if not sources:
             continue
+        title_val = html.unescape(top.group(5).strip())
         entries.append({
             "rank": int(top.group(1)),
             "score": float(top.group(2)),
             "category": html.unescape(top.group(3).strip()),
             "cross_platform": bool(top.group(4)) or len(sources) > 1,
-            "title": html.unescape(top.group(5).strip()),
+            "title": title_val,
+            "signal_tag": compute_hb_signal_tag(title_val),
             "summary": html.unescape(summary_m.group(1).strip()) if summary_m else "",
             "sources": sources,
             "primary_url": sources[0]["url"],
@@ -563,10 +607,9 @@ def export_archive_issues(
             if p.is_dir() and DATE_DIR_RE.match(p.name) and p.name != current_date:
                 candidates.append(p.name)
 
-    index: list[dict] = []
-    kept: set[str] = set()
+    collected: list[tuple[str, dict]] = []
     for d in candidates:
-        if len(index) >= max_days:
+        if len(collected) >= max_days:
             break
         if d == current_date:
             payload = {k: v for k, v in current_payload.items() if k != "archive"}
@@ -575,6 +618,29 @@ def export_archive_issues(
             if not any(v is not None for v in parsed.values()):
                 continue
             payload = build_issue_payload(parsed, zh, d)
+        collected.append((d, payload))
+
+    # 基于近期连续归档计算热榜话题寿命（streak_days）
+    for i, (_, payload) in enumerate(collected):
+        hb_list = payload.get("hotboard") or []
+        if not hb_list:
+            continue
+        for item in hb_list:
+            streak = 1
+            for j in range(i + 1, min(len(collected), i + 7)):
+                prev_hb = collected[j][1].get("hotboard") or []
+                if not prev_hb:
+                    break
+                if any(is_same_topic(item["title"], p["title"]) for p in prev_hb):
+                    streak += 1
+                else:
+                    break
+            if streak > 1:
+                item["streak_days"] = streak
+
+    index: list[dict] = []
+    kept: set[str] = set()
+    for d, payload in collected:
         js_body = f'window.__receiveIssue && window.__receiveIssue("{d}", {js_safe_json(payload)});\n'
         (out_dir / f"{d}.js").write_text(js_body, encoding="utf-8", newline="")
         kept.add(f"{d}.js")
@@ -659,8 +725,16 @@ def run_self_test() -> int:
     dm = parse_danmaku_text(sample_dm)
     assert dm and dm["total"] == 10000 and dm["entries"][0]["text"] == "前方高能 & 帅"
     assert dm["entries"][0]["top_url"] == "https://www.bilibili.com/video/BV1demo"
+    assert dm["entries"][0]["top_share"] == 100 and dm["entries"][0]["video_count"] == 1
     assert len(dm["hot_videos"]) == 1 and dm["hot_videos"][0]["view"] == 123456
     assert len(dm["hot_searches"]) == 1 and dm["hot_searches"][0]["title"] == "测试热搜词"
+    assert compute_suspect_flag(2500, 6, "—", "Start free: https://dchai.in/x", "") == "低 Fork 慎辨"
+    assert compute_suspect_flag(400, 2, "—", "Try it: https://dchai.in/x", "") == "疑似导流"
+    assert compute_suspect_flag(8600, 970, "Python", "Local Ollama tool", "") == ""
+    assert compute_hb_signal_tag("SpaceX一员工病痛中轻生") == "公共议题"
+    assert compute_hb_signal_tag("查看你的抖音2026年度回忆") == "平台活动"
+    assert compute_hb_signal_tag("紫色大丽花小分队花式安利") == "娱乐营销"
+    assert compute_hb_signal_tag("普通生活分享") == ""
 
     sample_gh = """============================================================
 项目数: 2 | 候选池: 10
@@ -798,12 +872,18 @@ def main() -> int:
     repo_data = REPO / "data" / args.date
     issues_dir = REPO / "assets" / "issues"
     archive_index: list[dict] | None = None
+    cur_payload: dict | None = None
     if not args.dry_run and "<!-- SYNC:DATA -->" in text:
         cur_payload = build_issue_payload(data, zh, args.date)
         archive_index = export_archive_issues(REPO / "data", issues_dir, zh, args.date, cur_payload, ARCHIVE_MAX_DAYS)
 
     if "<!-- SYNC:DATA -->" in text:
-        data_js = '<script id="daily-data">\n' + build_daily_data_js(data, zh, args.date, text, archive_index) + "\n</script>"
+        if cur_payload is not None and archive_index is not None:
+            merged = dict(cur_payload, archive=archive_index)
+            js_line = "window.__DAILY_DATA__ = " + js_safe_json(merged) + ";"
+        else:
+            js_line = build_daily_data_js(data, zh, args.date, text, archive_index)
+        data_js = '<script id="daily-data">\n' + js_line + "\n</script>"
         text = replace_anchor(text, "DATA", data_js)
 
     if "<!-- SYNC:HERO -->" in text and (data["github"] or data["xhs_classic"] or data["bili_comments"] or data["hotboard"]):
@@ -894,12 +974,7 @@ def main() -> int:
         if not ok:
             print(f"git push 失败: {out}")
             return 1
-    print(f"已推送: {msg}")
-
-    if Path(GH).exists():
-        r = subprocess.run([GH, "api", f"repos/{REPO_SLUG}/pages/builds", "-X", "POST"],
-                           capture_output=True, encoding="utf-8", errors="replace")
-        print("已触发 Pages 构建" if r.returncode == 0 else f"触发 Pages 构建失败（推送已成功，构建会自动排队）: {(r.stderr or '').strip()[:120]}")
+    print(f"已推送: {msg}（GitHub Actions 将自动部署 Pages）")
     return 0
 
 
