@@ -18,6 +18,8 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
+from github_trending import ADULT_UNCENSORED_RE
+
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT / "20260316_test"
 SITE_MIRROR = ROOT / "hot-comments-site"
@@ -41,12 +43,6 @@ ASSET_FILES = ["app.css", "app.js", "charts.js"]
 ARCHIVE_MAX_DAYS = 30
 DATE_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
-ADULT_UNCENSORED_RE = re.compile(
-    r"(?:\b(?:hentai|porn|nsfw|onlyfans|nude|xxx|erotic|jav|uncensored|r18|abliterated|ai[- ]girlfriend|ai[- ]waifu)\b"
-    r"|(?<!\w)18\+(?!\w)|\(18\+\)|\badult[\s\-]+(?:content|only|ai|image|video|game|18|site)\b|\bfor\s+adults\b"
-    r"|成人向|无审查|未审查|18禁|里番|涩图|色情)",
-    re.I,
-)
 
 
 def esc(s) -> str:
@@ -487,7 +483,7 @@ def build_issue_payload(data: dict, zh: dict, date_str: str, base_obj: dict | No
     if data.get("github"):
         gh = data["github"]
         gh_items = [dict(e, desc_zh=zh.get(e["repo"], "")) for e in gh["entries"]]
-        out["gh_count"] = sum(1 for e in gh_items if not e.get("is_adult"))
+        out["gh_count"] = len(gh_items)
         out["gh_adult_count"] = sum(1 for e in gh_items if e.get("is_adult"))
         out["github"] = gh_items
     return out
@@ -531,7 +527,7 @@ def export_archive_issues(
             "xhs": len(payload.get("xhs") or []),
             "bili": len(payload.get("bili") or []),
             "dm": int(payload.get("dm_total") or 0),
-            "gh": sum(1 for e in (payload.get("github") or []) if not e.get("is_adult")),
+            "gh": len(payload.get("github") or []),
             "gh_adult": sum(1 for e in (payload.get("github") or []) if e.get("is_adult")),
         })
 
@@ -797,7 +793,11 @@ def main() -> int:
         print("no-push 模式：已写入本地文件，跳过 git commit/push")
         return 0
 
-    ok, out = run_git("add", "-A")
+    stage_targets = [
+        "index.html", "README.md", ".nojekyll", "assets", "data", *SCRIPTS,
+    ]
+    existing_targets = [t for t in stage_targets if (REPO / t).exists()]
+    ok, out = run_git("add", "-A", "--", *existing_targets)
     if not ok:
         print(f"git add 失败: {out}")
         return 1

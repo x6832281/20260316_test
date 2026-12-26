@@ -9,6 +9,7 @@ import time
 import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -187,20 +188,29 @@ def main() -> int:
     cutoff = time.time() - args.recent_hours * 3600 if args.recent_hours > 0 else None
     global_counter: Counter[str] = Counter()
     video_results = []
-    for i, v in enumerate(videos, 1):
+
+    def fetch_one(v: dict) -> tuple[dict, int | None, list[dict]]:
         cid = v.get("cid") or get_cid(client, v["bvid"])
         if not cid:
-            print(f"[{i}/{len(videos)}] {v['title'][:30]} - 取cid失败，跳过")
-            continue
+            return v, None, []
+        time.sleep(0.15)
         danmakus = fetch_danmaku(client, cid)
         if cutoff is not None:
             danmakus = [d for d in danmakus if d["ctime"] >= cutoff]
+        return v, cid, danmakus
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        fetched_list = list(pool.map(fetch_one, videos))
+
+    for i, (v, cid, danmakus) in enumerate(fetched_list, 1):
+        if not cid:
+            print(f"[{i}/{len(videos)}] {v['title'][:30]} - 取cid失败，跳过")
+            continue
         counter = Counter(count_key(d["text"]) for d in danmakus if not is_noise(d["text"]))
         global_counter.update(counter)
         top = [(t, n) for t, n in counter.most_common() if n >= args.min_count][: args.per_video_top]
         video_results.append({**v, "cid": cid, "fetched": len(danmakus), "top": top})
         print(f"[{i}/{len(videos)}] {v['title'][:36]} | 弹幕{len(danmakus)}条 | 热门弹幕{len(top)}条")
-        time.sleep(1)
 
     # 全局热榜已由 global_counter.update 汇总完成
 

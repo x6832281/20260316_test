@@ -17,9 +17,12 @@ GitHub 一轮：Trending 今日热门项目（含简介/星数）。
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import os
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -81,6 +84,20 @@ def set_xhs_sort(sort_type: str) -> None:
     XHS_CONFIG.write_text(new, encoding="utf-8")
 
 
+def acquire_run_lock() -> Path | None:
+    lock_path = ROOT / ".daily_run.lock"
+    if lock_path.exists():
+        try:
+            pid = int(lock_path.read_text(encoding="utf-8").strip())
+            if psutil.pid_exists(pid):
+                print(f"已有 daily_run.py 实例运行中 (PID {pid})，跳过重复执行", flush=True)
+                return None
+        except Exception:
+            pass
+    lock_path.write_text(str(os.getpid()), encoding="utf-8")
+    return lock_path
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--keywords", default="手机", help="小红书搜索关键词，逗号分隔（仅 --with-xhs 时生效）")
@@ -91,6 +108,18 @@ def main() -> int:
     ap.add_argument("--skip-github", action="store_true", help="跳过GitHub Trending采集")
     ap.add_argument("--no-sync", action="store_true", help="采集后不同步GitHub/Pages")
     args = ap.parse_args()
+
+    lock_path = acquire_run_lock()
+    if lock_path is None:
+        return 0
+    try:
+        return _run_pipeline(args)
+    finally:
+        lock_path.unlink(missing_ok=True)
+
+
+def _run_pipeline(args: argparse.Namespace) -> int:
+    t_start = time.monotonic()
 
     today = datetime.now().strftime("%Y-%m-%d")
     out_dir = ROOT / "daily" / today
@@ -142,16 +171,16 @@ def main() -> int:
     if not args.with_xhs or args.skip_xhs:
         print("[小红书] 默认免登录跳过（如需人工扫码补采，请加 --with-xhs）", flush=True)
 
-    if not args.skip_bili:
-        ok = run(
+    def run_bili_chain() -> dict[str, bool]:
+        out: dict[str, bool] = {}
+        out["B站弹幕"] = run(
             [PY, str(ROOT / "bili_danmaku.py"),
              "--video-count", str(BILI_VIDEO_COUNT),
              "--min-count", str(BILI_MIN_COUNT),
              "-o", str(out_dir / "B站_热门弹幕.txt")],
             ROOT, "B站弹幕",
         )
-        results["B站弹幕"] = ok
-        ok = run(
+        out["B站高赞评论"] = run(
             [PY, str(ROOT / "bili_comments.py"),
              "--video-count", str(BILI_VIDEO_COUNT),
              "--min-likes", str(BILI_COMMENTS_MIN_LIKES),
@@ -159,19 +188,34 @@ def main() -> int:
              "-o", str(out_dir / "B站_高赞评论.txt")],
             ROOT, "B站高赞评论",
         )
-        results["B站高赞评论"] = ok
+        return out
 
+    def run_github_chain() -> dict[str, bool]:
+        return {
+            "GitHub Trending": run(
+                [PY, str(ROOT / "github_trending.py"),
+                 "--count", str(GH_COUNT),
+                 "-o", str(out_dir / "GitHub_热门项目.txt")],
+                ROOT, "GitHub Trending",
+            )
+        }
+
+    # B站 与 GitHub/HelloGitHub 属不同目标站点，并行执行可大幅缩短总耗时且不增加单站压力
+    tasks = []
+    if not args.skip_bili:
+        tasks.append(run_bili_chain)
     if not args.skip_github:
-        ok = run(
-            [PY, str(ROOT / "github_trending.py"),
-             "--count", str(GH_COUNT),
-             "-o", str(out_dir / "GitHub_热门项目.txt")],
-            ROOT, "GitHub Trending",
-        )
-        results["GitHub Trending"] = ok
+        tasks.append(run_github_chain)
+    if len(tasks) > 1:
+        with ThreadPoolExecutor(max_workers=len(tasks)) as pool:
+            futs = [pool.submit(fn) for fn in tasks]
+            for fut in futs:
+                results.update(fut.result())
+    elif tasks:
+        results.update(tasks[0]())
 
     print("\n" + "=" * 50)
-    print("当日采集汇总")
+    print(f"当日采集汇总（总耗时 {time.monotonic() - t_start:.1f}s）")
     for k, v in results.items():
         print(f"  {k}: {'成功' if v else '失败'}")
     print(f"结果目录: {out_dir}")

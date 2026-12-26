@@ -51,8 +51,10 @@ LANG_DISPLAY = {"": "总榜", "python": "Python", "typescript": "TypeScript", "r
 
 ADULT_UNCENSORED_RE = re.compile(
     r"(?:\b(?:hentai|porn|nsfw|onlyfans|nude|xxx|erotic|jav|uncensored|r18|abliterated|ai[- ]girlfriend|ai[- ]waifu)\b"
+    r"|\b(?:ai|llm|gpt|claude|codex|deepseek|prompt)[-_ ]*jailbreak\b|\bjailbreak[-_ ]*(?:prompt|guide|skill|llm)\b"
+    r"|\brefusal[-_ ]?(?:removal|preamble)\b|\bremove\s+refusals\b"
     r"|(?<!\w)18\+(?!\w)|\(18\+\)|\badult[\s\-]+(?:content|only|ai|image|video|game|18|site)\b|\bfor\s+adults\b"
-    r"|成人向|无审查|未审查|18禁|里番|涩图|色情)",
+    r"|成人向|无审查|未审查|18禁|里番|涩图|色情|破甲|破限)",
     re.I,
 )
 LOW_SIGNAL_RE = re.compile(r"(unlock\s+101%|100%\s+of\s+gpt|free\s+nitro|crack\s+key)", re.I)
@@ -271,10 +273,11 @@ def extract_hg_detail_fields(it: dict, detail: dict, bucket: str, source: str) -
     )
 
 
-def fetch_hg_detail_by_rid(rid: str) -> dict:
+def fetch_hg_detail_by_rid(rid: str, client: httpx.Client | None = None) -> dict:
     for attempt in range(2):
         try:
-            rd = httpx.get(HG_DETAIL_URL.format(rid=rid), headers={"User-Agent": HEADERS["User-Agent"]}, timeout=10)
+            getter = client.get if client is not None else httpx.get
+            rd = getter(HG_DETAIL_URL.format(rid=rid), headers={"User-Agent": HEADERS["User-Agent"]}, timeout=10)
             if rd.status_code == 200:
                 return rd.json().get("data") or {}
             return {}
@@ -393,12 +396,14 @@ def fetch_hellogithub_featured(client: httpx.Client) -> list[dict]:
 
     def fetch_one(entry: dict) -> dict:
         it = entry["stub"]
-        detail = fetch_hg_detail_by_rid(it["item_id"])
+        detail = fetch_hg_detail_by_rid(it["item_id"], hg_client)
         source = "HelloGitHub官网精选" if entry["sort_by"] == "featured" else "HelloGitHub最新收录"
         return extract_hg_detail_fields(it, detail, "HelloGitHub精选", source)
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        return list(pool.map(fetch_one, stub_list))
+    with httpx.Client(headers={"User-Agent": HEADERS["User-Agent"]}, timeout=12, follow_redirects=True,
+                      limits=httpx.Limits(max_connections=8, max_keepalive_connections=8)) as hg_client:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            return list(pool.map(fetch_one, stub_list))
 
 
 def fetch_hellogithub_periodical(client: httpx.Client) -> list[dict]:
@@ -497,8 +502,7 @@ def fetch_hellogithub_issues(client: httpx.Client, api_headers: dict) -> list[di
     """拉取 521xueweihan/HelloGitHub 最新每日推荐/自荐 Issue。"""
     out: list[dict] = []
     try:
-        r = client.get(HG_ISSUES_URL, params={"state": "open", "per_page": 35, "sort": "created", "direction": "desc"}, headers=api_headers)
-        r.raise_for_status()
+        r = http_get_retry(client, HG_ISSUES_URL, params={"state": "open", "per_page": 35, "sort": "created", "direction": "desc"}, headers=api_headers)
         for iss in r.json():
             if iss.get("pull_request"):
                 continue
@@ -564,25 +568,33 @@ def cross_match_hellogithub(items: list[dict], seen: dict[str, dict]) -> int:
     def lookup_one(r: dict) -> dict | None:
         slug = r["full_name"]
         short_name = slug.split("/", 1)[1]
-        try:
-            rs = httpx.get(HG_SEARCH_URL, params={"q": short_name}, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=8)
-            if rs.status_code != 200:
+        for attempt in range(2):
+            try:
+                rs = hg_client.get(HG_SEARCH_URL, params={"q": short_name}, timeout=8)
+                if rs.status_code != 200:
+                    return None
+                for cand in rs.json().get("data") or []:
+                    if (cand.get("full_name") or "").strip("/").lower() == slug.lower():
+                        rid = cand.get("rid") or cand.get("item_id")
+                        detail = fetch_hg_detail_by_rid(rid, hg_client) if rid else {}
+                        return extract_hg_detail_fields(cand, detail, "HelloGitHub往期", "HelloGitHub馆藏匹配")
                 return None
-            for cand in rs.json().get("data") or []:
-                if (cand.get("full_name") or "").strip("/").lower() == slug.lower():
-                    rid = cand.get("rid") or cand.get("item_id")
-                    detail = fetch_hg_detail_by_rid(rid) if rid else {}
-                    return extract_hg_detail_fields(cand, detail, "HelloGitHub往期", "HelloGitHub馆藏匹配")
-        except Exception:
-            pass
+            except httpx.TransportError:
+                if attempt == 0:
+                    time.sleep(0.8)
+                    continue
+            except Exception:
+                return None
         return None
 
     matched = 0
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        for res in pool.map(lookup_one, targets):
-            if res:
-                merge_repo(seen, res)
-                matched += 1
+    with httpx.Client(headers={"User-Agent": HEADERS["User-Agent"]}, timeout=10, follow_redirects=True,
+                      limits=httpx.Limits(max_connections=10, max_keepalive_connections=10)) as hg_client:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for res in pool.map(lookup_one, targets):
+                if res:
+                    merge_repo(seen, res)
+                    matched += 1
     return matched
 
 
@@ -591,14 +603,13 @@ def fetch_hackernews(client: httpx.Client, days: int = 7) -> list[dict]:
     out: list[dict] = []
     min_ts = int((datetime.now() - timedelta(days=days)).timestamp())
     try:
-        r = client.get(HN_SEARCH_URL, params={
+        r = http_get_retry(client, HN_SEARCH_URL, params={
             "tags": "story",
             "restrictSearchableAttributes": "url",
             "query": "github.com",
             "numericFilters": f"points>=60,created_at_i>{min_ts}",
             "hitsPerPage": 40,
         })
-        r.raise_for_status()
         seen_slugs: set[str] = set()
         for h in r.json().get("hits", []):
             u = (h.get("url") or "").strip()
@@ -637,9 +648,15 @@ def enrich_repo_stats(items: list[dict], api_headers: dict, today: date) -> None
     if not targets:
         return
 
+    rate_limited = 0
+
     def fetch_one(item: dict) -> None:
+        nonlocal rate_limited
         try:
-            r = httpx.get(f"https://api.github.com/repos/{item['full_name']}", headers=api_headers, timeout=10)
+            r = api_client.get(f"https://api.github.com/repos/{item['full_name']}", timeout=10)
+            if r.status_code in (403, 429):
+                rate_limited += 1
+                return
             if r.status_code != 200:
                 return
             d = r.json()
@@ -680,8 +697,12 @@ def enrich_repo_stats(items: list[dict], api_headers: dict, today: date) -> None
         except Exception:
             pass
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        list(pool.map(fetch_one, targets))
+    with httpx.Client(headers=api_headers, timeout=10, follow_redirects=True,
+                      limits=httpx.Limits(max_connections=12, max_keepalive_connections=12)) as api_client:
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            list(pool.map(fetch_one, targets))
+    if rate_limited:
+        print(f"警告: GitHub 详情补全触发限流 {rate_limited} 次（已保留原有字段）")
 
 
 def merge_repo(seen: dict[str, dict], item: dict) -> None:
@@ -904,6 +925,9 @@ def run_self_test() -> int:
     assert not is_noise_repo({"full_name": "cvhris144/uncensored-ai", "desc": "Uncensored AI (18+)", "buckets": ["7天新锐"]})
     assert is_adult_repo({"full_name": "cvhris144/uncensored-ai", "desc": "Uncensored AI (18+)", "topics": []})
     assert is_adult_repo({"full_name": "51bodila/all-uncensored-ai", "desc": "local Ollama model", "topics": ["abliterated"]})
+    assert is_adult_repo({"full_name": "vunokfertoas/codex-jailbreak", "desc": "Codex 破甲提示词", "topics": []})
+    assert is_adult_repo({"full_name": "binkljinokef/dsh-purge", "desc": "purges refusal_preamble", "topics": []})
+    assert not is_adult_repo({"full_name": "utmapp/UTM", "desc": "在无需越狱的情况下运行 Windows", "topics": ["virtualization"]})
     assert not is_adult_repo({"full_name": "patch-gg/pixelfx", "desc": "JavaScript pixel library", "topics": []})
     assert clean_md("**独立**运行 `libkrun`") == "独立运行 libkrun"
 
@@ -1044,14 +1068,37 @@ def main() -> int:
         adult_candidates,
         key=lambda r: -(r["stars_today"] or r["stars_avg"] or r["total_stars"]),
     )[:25]
-    repos = main_repos + adult_repos
-
     # 往期馆藏反查：仅为主榜英文入选项目补全 HelloGitHub 往期中文解读、截图与 7 日曲线
     if not args.language:
         hg_arch_cnt = cross_match_hellogithub(main_repos, seen)
 
+    # 只为刚刚尚未补全过详情的入选项目补一次（避免重复请求）
     if tok:
-        enrich_repo_stats(repos, api_headers, today)
+        enrich_repo_stats(main_repos + adult_repos, api_headers, today)
+
+    # 若补全后新增命中的 18+ / 无审查项目，立即迁移并从主榜候补中补位，保证主榜数量准确
+    final_main: list[dict] = []
+    extra_adult: list[dict] = []
+    for r in main_repos:
+        if is_adult_repo(r):
+            r["is_adult"] = True
+            if "18+ / 无审查" not in r["buckets"]:
+                r["buckets"].append("18+ / 无审查")
+            extra_adult.append(r)
+        else:
+            final_main.append(r)
+    if extra_adult:
+        used_keys = {r["full_name"].lower() for r in final_main} | {r["full_name"].lower() for r in adult_repos} | {r["full_name"].lower() for r in extra_adult}
+        for cand in main_candidates:
+            if len(final_main) >= args.count:
+                break
+            ck = cand["full_name"].lower()
+            if ck not in used_keys and not is_adult_repo(cand):
+                final_main.append(cand)
+                used_keys.add(ck)
+        adult_repos = sorted(adult_repos + extra_adult, key=lambda r: -(r["stars_today"] or r["stars_avg"] or r["total_stars"]))[:25]
+    main_repos = final_main
+    repos = main_repos + adult_repos
 
     for r in repos:
         r["is_adult"] = bool(r.get("is_adult")) or is_adult_repo(r)

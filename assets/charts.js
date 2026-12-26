@@ -31,15 +31,10 @@
     });
     merged.sort(function (a, b) { return b.value - a.value; });
 
-    var ADULT_RE = /(?:\b(?:hentai|porn|nsfw|onlyfans|nude|xxx|erotic|jav|uncensored|r18|abliterated|ai[- ]girlfriend|ai[- ]waifu)\b|(?<!\w)18\+(?!\w)|\(18\+\)|\badult[\s\-]+(?:content|only|ai|image|video|game|18|site)\b|\bfor\s+adults\b|成人向|无审查|未审查|18禁|里番|涩图|色情)/i;
     return {
       top10: merged.slice(0, 10).reverse(),
       dm12: (dd.danmaku || []).slice(0, 12).map(function (d) { return { name: d.text, value: d.count }; }),
-      ghList: (dd.github || []).filter(function (g) {
-        if (g.is_adult) return false;
-        var hay = [g.repo || '', g.title_zh || '', g.desc || ''].concat(g.topics || []).join(' ');
-        return !ADULT_RE.test(hay);
-      })
+      ghList: (dd.github || []).slice()
     };
   }
 
@@ -106,7 +101,8 @@
       if (!chart1) {
         chart1 = echarts.init(el1, null, { renderer: 'svg' });
         chart1.on('click', function (p) {
-          if (p.data && p.data.url) window.open(p.data.url, '_blank', 'noopener');
+          var u = p.data && p.data.url;
+          if (u && (!window.safeUrl || window.safeUrl(u))) window.open(u, '_blank', 'noopener');
         });
       }
       chart1.setOption({
@@ -199,7 +195,8 @@
       if (!chart3) {
         chart3 = echarts.init(el3, null, { renderer: 'svg' });
         chart3.on('click', function (p) {
-          if (p.data && p.data.url) window.open(p.data.url, '_blank', 'noopener');
+          var u = p.data && p.data.url;
+          if (u && (!window.safeUrl || window.safeUrl(u))) window.open(u, '_blank', 'noopener');
         });
       }
       var hgRegex = /^HelloGitHub/;
@@ -315,9 +312,9 @@
 
   window.renderDailyCharts = renderCharts;
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderCharts);
-  } else {
-    renderCharts();
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.__DAILY_APP_BOOTED__) renderCharts();
+    });
   }
   window.addEventListener('resize', function () {
     if (chart1) chart1.resize();

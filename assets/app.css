@@ -196,16 +196,10 @@ button, input, select { font-family: inherit; color: inherit; }
 .typo-cover.is-sm .tc-stats strong { font-size: 15px; }
 
 /* 通用区块标题 */
-.gallery-section, .hotboard-section, .voices-section, .charts-section, .directory-section, .adult-section {
+.gallery-section, .hotboard-section, .voices-section, .charts-section, .directory-section {
   padding: 58px 0; border-bottom: 1px solid var(--line);
 }
-.adult-section { border-bottom: none; background: color-mix(in srgb, var(--subtle) 42%, var(--bg)); }
-.adult-notice {
-  font-size: 13px; color: var(--muted); line-height: 1.6;
-  padding: 10px 14px; border-radius: var(--radius-sm);
-  border: 1px solid var(--line); background: var(--elevated);
-  margin-bottom: 8px;
-}
+.directory-section { border-bottom: none; }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
 .sec-head.compact { align-items: center; margin-bottom: 20px; }
 .sec-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.3; }
@@ -449,7 +443,7 @@ button, input, select { font-family: inherit; color: inherit; }
   .brand-date { display: none; }
   .mobile-hide { display: none; }
   .lead-section { padding: 32px 0 40px; }
-  .gallery-section, .hotboard-section, .voices-section, .charts-section, .directory-section, .adult-section { padding: 40px 0; }
+  .gallery-section, .hotboard-section, .voices-section, .charts-section, .directory-section { padding: 40px 0; }
   .summary-band { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 20px; gap: 16px; }
   .bar-row { grid-template-columns: 80px 1fr 42px; }
   .tweaks-panel { position: fixed; top: 64px; right: 16px; left: 16px; width: auto; }
