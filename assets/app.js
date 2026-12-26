@@ -101,6 +101,9 @@
     });
   }
 
+  var _splitCacheKey = null;
+  var _splitCacheVal = null;
+
   function normalizeRepos() {
     return (D.github || []).map(function (g) {
       var item = Object.assign({
@@ -112,17 +115,21 @@
         hn_points: 0, hn_comments: 0, hn_url: ''
       }, g);
       item.is_adult = isAdultRepo(item);
+      item._hay = [item.repo, item.title_zh || '', item.highlights || '', item.desc_zh || '', item.desc || '', item.lang || '', item.category || ''].concat(item.topics || [], item.buckets || []).join(' ').toLowerCase();
       return item;
     });
   }
 
   function splitRepos() {
+    if (_splitCacheKey === D && _splitCacheVal) return _splitCacheVal;
     var all = normalizeRepos();
-    return {
+    _splitCacheKey = D;
+    _splitCacheVal = {
       main: all.filter(function (g) { return !g.is_adult; }),
       adult: all.filter(function (g) { return g.is_adult; }),
       all: all
     };
+    return _splitCacheVal;
   }
 
   function pickCoverAndGallery(repos) {
@@ -363,6 +370,7 @@
     var cards = [];
     var usedRepos = {};
     if (picks.cover) usedRepos[picks.cover.repo.toLowerCase()] = true;
+    (picks.gallery || []).forEach(function (g) { usedRepos[g.repo.toLowerCase()] = true; });
 
     // 01 跨平台焦点 + 平台温差
     var hb = D.hotboard || [];
@@ -434,11 +442,13 @@
       return;
     }
     box.hidden = false;
-    box.innerHTML = cards.map(function (c) {
+    box.innerHTML = cards.map(function (c, idx) {
+      var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+      var lbl = num + ' ' + c.k.replace(/^\d+\s*/, '');
       var tHtml = c.url
         ? '<a class="brief-title" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(cut(c.title, 34)) + '</a>'
         : '<span class="brief-title">' + esc(cut(c.title, 34)) + '</span>';
-      return '<article class="brief-card"><span class="brief-kicker">' + esc(c.k) + '</span>' + tHtml + '<span class="brief-note">' + esc(c.note) + '</span></article>';
+      return '<article class="brief-card"><span class="brief-kicker">' + esc(lbl) + '</span>' + tHtml + '<span class="brief-note">' + esc(c.note) + '</span></article>';
     }).join('');
   }
 
@@ -447,7 +457,7 @@
     var st = g.total_stars || 0, fk = g.forks || 0;
     if (st >= 500 && fk <= 10) return '低 Fork 慎辨';
     var noLang = !g.lang || g.lang === '—';
-    var promo = /(?:\b(?:start free|try it|choose the best generator)\b|dchai\.in|aicompaniondesk\.com|bit\.ly\/|tinyurl\.com\/)/i.test((g.desc || '') + ' ' + (g.homepage || ''));
+    var promo = /(?:\b(?:start free|try it|choose the best generator)\b|dchai\.in|aicompaniondesk\.com|bit\.ly\/|tinyurl\.com\/|t\.co\/)/i.test((g.desc || '') + ' ' + (g.homepage || ''));
     if (st >= 300 && fk * 100 < st && (noLang || promo)) return '疑似导流';
     return '';
   }
@@ -872,8 +882,7 @@
       if (state.onlyImg && !g.image_url) return false;
       if (state.onlyFav && !savedMap[g.repo.toLowerCase()]) return false;
       if (!q) return true;
-      var hay = [g.repo, g.title_zh || '', g.highlights || '', g.desc_zh || '', g.desc || '', g.lang || '', g.category || ''].concat(g.topics || [], g.buckets || []).join(' ').toLowerCase();
-      return hay.indexOf(q) !== -1;
+      return g._hay.indexOf(q) !== -1;
     });
 
     if (state.ghSort === 'mix') {

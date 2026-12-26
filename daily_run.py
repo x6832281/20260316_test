@@ -90,8 +90,10 @@ def acquire_run_lock() -> Path | None:
         try:
             pid = int(lock_path.read_text(encoding="utf-8").strip())
             if psutil.pid_exists(pid):
-                print(f"已有 daily_run.py 实例运行中 (PID {pid})，跳过重复执行", flush=True)
-                return None
+                cl = " ".join(psutil.Process(pid).cmdline() or [])
+                if "daily_run" in cl:
+                    print(f"已有 daily_run.py 实例运行中 (PID {pid})，跳过重复执行", flush=True)
+                    return None
         except Exception:
             pass
     lock_path.write_text(str(os.getpid()), encoding="utf-8")
@@ -128,15 +130,6 @@ def _run_pipeline(args: argparse.Namespace) -> int:
 
     results = {}
 
-    if not args.skip_hotboard:
-        ok = run(
-            [PY, str(ROOT / "hotboard.py"),
-             "--per-platform", "25",
-             "-o", str(out_dir / "全网_热点汇总.txt")],
-            ROOT, "全网热点汇总",
-        )
-        results["全网热点汇总"] = ok
-
     if args.with_xhs and not args.skip_xhs:
         cleanup_zombie_edge()
         today_jsonl = MC_DIR / "data" / "xhs" / "jsonl" / f"search_comments_{today}.jsonl"
@@ -171,6 +164,16 @@ def _run_pipeline(args: argparse.Namespace) -> int:
     if not args.with_xhs or args.skip_xhs:
         print("[小红书] 默认免登录跳过（如需人工扫码补采，请加 --with-xhs）", flush=True)
 
+    def run_hotboard_chain() -> dict[str, bool]:
+        return {
+            "全网热点汇总": run(
+                [PY, str(ROOT / "hotboard.py"),
+                 "--per-platform", "25",
+                 "-o", str(out_dir / "全网_热点汇总.txt")],
+                ROOT, "全网热点汇总",
+            )
+        }
+
     def run_bili_chain() -> dict[str, bool]:
         out: dict[str, bool] = {}
         out["B站弹幕"] = run(
@@ -200,8 +203,10 @@ def _run_pipeline(args: argparse.Namespace) -> int:
             )
         }
 
-    # B站 与 GitHub/HelloGitHub 属不同目标站点，并行执行可大幅缩短总耗时且不增加单站压力
+    # 全网热榜 / B站 / GitHub 三路彼此独立，同时启动以压低总耗时
     tasks = []
+    if not args.skip_hotboard:
+        tasks.append(run_hotboard_chain)
     if not args.skip_bili:
         tasks.append(run_bili_chain)
     if not args.skip_github:

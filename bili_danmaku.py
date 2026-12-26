@@ -5,6 +5,7 @@ import argparse
 import gzip
 import re
 import sys
+import threading
 import time
 import unicodedata
 from urllib.parse import quote
@@ -212,20 +213,39 @@ def main() -> int:
 
     cutoff = time.time() - args.recent_hours * 3600 if args.recent_hours > 0 else None
     global_counter: Counter[str] = Counter()
+    word_vid_hits: Counter[str] = Counter()
+    word_best: dict[str, tuple[int, str, str]] = {}
     video_results = []
+    init_cookies = dict(client.cookies)
+    tls = threading.local()
+    thread_clients: list[httpx.Client] = []
+    clients_lock = threading.Lock()
+
+    def get_thread_client() -> httpx.Client:
+        c = getattr(tls, "client", None)
+        if c is None:
+            c = httpx.Client(headers=HEADERS, timeout=20, follow_redirects=True, cookies=init_cookies)
+            tls.client = c
+            with clients_lock:
+                thread_clients.append(c)
+        return c
 
     def fetch_one(v: dict) -> tuple[dict, int | None, list[dict]]:
-        cid = v.get("cid") or get_cid(client, v["bvid"])
+        tc = get_thread_client()
+        cid = v.get("cid") or get_cid(tc, v["bvid"])
         if not cid:
             return v, None, []
-        time.sleep(0.15)
-        danmakus = fetch_danmaku(client, cid)
+        danmakus = fetch_danmaku(tc, cid)
         if cutoff is not None:
             danmakus = [d for d in danmakus if d["ctime"] >= cutoff]
         return v, cid, danmakus
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        fetched_list = list(pool.map(fetch_one, videos))
+    try:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            fetched_list = list(pool.map(fetch_one, videos))
+    finally:
+        for tc in thread_clients:
+            tc.close()
 
     for i, (v, cid, danmakus) in enumerate(fetched_list, 1):
         if not cid:
@@ -233,6 +253,12 @@ def main() -> int:
             continue
         counter = Counter(count_key(d["text"]) for d in danmakus if not is_noise(d["text"]))
         global_counter.update(counter)
+        vurl = f"https://www.bilibili.com/video/{v['bvid']}"
+        for w, n in counter.items():
+            word_vid_hits[w] += 1
+            prev = word_best.get(w)
+            if not prev or n > prev[0]:
+                word_best[w] = (n, v["title"], vurl)
         top = [(t, n) for t, n in counter.most_common() if n >= args.min_count][: args.per_video_top]
         video_results.append({**v, "cid": cid, "fetched": len(danmakus), "top": top})
         print(f"[{i}/{len(videos)}] {v['title'][:36]} | 弹幕{len(danmakus)}条 | 热门弹幕{len(top)}条")
@@ -250,9 +276,19 @@ def main() -> int:
     lines.append("=" * 60)
     lines.append("")
 
+    top_global = global_counter.most_common(args.global_top)
     lines.append("【全局热门弹幕 TOP】")
-    for i, (text, n) in enumerate(global_counter.most_common(args.global_top), 1):
+    for i, (text, n) in enumerate(top_global, 1):
         lines.append(f"#{i}  [{n} 次]  {text}")
+    lines.append("")
+
+    lines.append("【全局弹幕统计】")
+    for i, (text, _) in enumerate(top_global, 1):
+        best = word_best.get(text)
+        if best:
+            b_cnt, b_title, b_url = best
+            clean_title = re.sub(r"[\r\n|]+", " ", b_title).strip()
+            lines.append(f"#{i}  vc={word_vid_hits.get(text, 1)} | top={b_cnt} | url={b_url} | title={clean_title}")
     lines.append("")
 
     if hot_searches:

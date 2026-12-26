@@ -8,6 +8,7 @@
 """
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -24,8 +25,7 @@ from hotboard import is_same_topic
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT / "20260316_test"
 SITE_MIRROR = ROOT / "hot-comments-site"
-GH = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
-REPO_SLUG = "x6832281/20260316_test"
+ARCHIVE_CACHE_PATH = ROOT / ".archive_cache.json"
 
 REPORTS = {
     "hotboard": "全网_热点汇总.txt",
@@ -46,8 +46,35 @@ DATE_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 PROMO_LINK_RE = re.compile(r"(?:\b(?:start free|try it|choose the best generator)\b|dchai\.in|aicompaniondesk\.com|bit\.ly/|tinyurl\.com/|t\.co/)", re.I)
 HB_PLATFORM_EVENT_RE = re.compile(r"(年度回忆|生成.*年度报告|我是家乡代言人|e起来|Coke杯|看我的\d{4}|用一篇长文回顾)", re.I)
-HB_PROMO_ENT_RE = re.compile(r"(花式安利|官宣|定档|新皮肤|皮肤PV|特别纪念PV|邀请.*创作|联动|应援|打call|直播间|节目组)", re.I)
+HB_PROMO_ENT_RE = re.compile(r"(花式安利|官宣|定档|新皮肤|皮肤PV|特别纪念PV|联动PV|应援|打call|直播带货)", re.I)
 HB_PUBLIC_ISSUE_RE = re.compile(r"(法院|判决|无罪|羁押|拆迁|举报|投诉|泄露|轻生|自杀|身亡|事故|车祸|救火|火灾|污染|污水|医保|医院|疾病|癌症|央行|资本市场|稳市|政策|举措|法案|出口管制|关税|俄乌|停火|战备|制裁|灾害|极端天气|暴雪|白灾|地震|台风|通航|就业|裁员|加班|员工.*小时)")
+BILI_BV_RE = re.compile(r"BV[0-9A-Za-z]+")
+ZHIHU_Q_RE = re.compile(r"/question/(\d+)")
+
+
+def _hb_item_keys(item: dict) -> set[str]:
+    keys: set[str] = set()
+    for s in item.get("sources") or []:
+        u = s.get("url") or ""
+        m = BILI_BV_RE.search(u)
+        if m:
+            keys.add("bv:" + m.group(0))
+        m2 = ZHIHU_Q_RE.search(u)
+        if m2:
+            keys.add("zh:" + m2.group(1))
+    return keys
+
+
+def _hb_strip_series_prefix(title: str) -> str:
+    parts = re.split(r"[｜|]", title or "", maxsplit=1)
+    return parts[1].strip() if len(parts) == 2 and len(parts[1].strip()) >= 3 else (title or "")
+
+
+def hb_is_same_day_topic(a: dict, b: dict) -> bool:
+    ka, kb = _hb_item_keys(a), _hb_item_keys(b)
+    if ka and kb:
+        return bool(ka & kb)
+    return is_same_topic(_hb_strip_series_prefix(a.get("title", "")), _hb_strip_series_prefix(b.get("title", "")))
 
 
 def compute_suspect_flag(total_stars: int, forks: int, lang: str, desc: str, homepage: str) -> str:
@@ -225,7 +252,27 @@ def parse_danmaku_text(text: str) -> dict | None:
             "top_dm": top_dm[:3],
         })
 
+    dm_stats: dict[int, tuple[int, int, str, str]] = {}
+    st_sec = re.search(r"【全局弹幕统计】\s*\n(.*?)(?:\n【|\n-{10,}|\Z)", text, re.S)
+    if st_sec:
+        for sm in re.finditer(r"^#(\d+)\s+vc=(\d+)\s*\|\s*top=(\d+)\s*\|\s*url=(\S+)\s*\|\s*title=(.+)$", st_sec.group(1), re.M):
+            dm_stats[int(sm.group(1))] = (
+                int(sm.group(2)),
+                int(sm.group(3)),
+                sm.group(4).strip(),
+                html.unescape(sm.group(5).strip()),
+            )
+
     for e in entries:
+        exact = dm_stats.get(e["rank"])
+        if exact:
+            vc, top_c, top_u, top_t = exact
+            e["video_count"] = vc
+            e["top_count"] = top_c
+            e["top_url"] = top_u
+            e["top_video"] = top_t
+            e["top_share"] = min(100, round(top_c * 100 / max(1, e["count"])))
+            continue
         src = dm_source_map.get(e["text"])
         if src:
             e["top_count"] = src[0]
@@ -591,6 +638,17 @@ def build_issue_payload(data: dict, zh: dict, date_str: str, base_obj: dict | No
     return out
 
 
+def _day_sig(day_dir: Path, zh_hash: str) -> str:
+    parts = [zh_hash]
+    if day_dir.exists():
+        for fname in REPORTS.values():
+            p = day_dir / fname
+            if p.exists():
+                st = p.stat()
+                parts.append(f"{fname}:{st.st_mtime_ns}:{st.st_size}")
+    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:16]
+
+
 def export_archive_issues(
     repo_data_dir: Path,
     out_dir: Path,
@@ -598,30 +656,50 @@ def export_archive_issues(
     current_date: str,
     current_payload: dict,
     max_days: int = ARCHIVE_MAX_DAYS,
+    cache_path: Path | None = None,
 ) -> list[dict]:
-    """将近 max_days 期日报导出为 assets/issues/YYYY-MM-DD.js（JSONP 回调式，兼容 file:/// 零 CORS 加载）。"""
+    """将近 max_days 期日报增量导出为 assets/issues/YYYY-MM-DD.js（JSONP 回调式，兼容 file:/// 零 CORS 加载）。"""
     out_dir.mkdir(parents=True, exist_ok=True)
+    zh_hash = hashlib.sha1(json.dumps(zh, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+    cache: dict = {}
+    if cache_path and cache_path.exists():
+        try:
+            loaded = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict) and loaded.get("_v") == 2 and loaded.get("_zh") == zh_hash:
+                cache = loaded.get("days") or {}
+        except Exception:
+            cache = {}
+
     candidates = [current_date]
     if repo_data_dir.exists():
         for p in sorted(repo_data_dir.iterdir(), reverse=True):
             if p.is_dir() and DATE_DIR_RE.match(p.name) and p.name != current_date:
                 candidates.append(p.name)
 
-    collected: list[tuple[str, dict]] = []
+    collected: list[tuple[str, dict, str, bool]] = []
     for d in candidates:
         if len(collected) >= max_days:
             break
         if d == current_date:
             payload = {k: v for k, v in current_payload.items() if k != "archive"}
-        else:
-            parsed = parse_day_reports(repo_data_dir / d)
-            if not any(v is not None for v in parsed.values()):
-                continue
-            payload = build_issue_payload(parsed, zh, d)
-        collected.append((d, payload))
+            collected.append((d, payload, "", True))
+            continue
+        day_dir = repo_data_dir / d
+        sig = _day_sig(day_dir, zh_hash)
+        hit = cache.get(d)
+        if hit and hit.get("sig") == sig and (out_dir / f"{d}.js").exists():
+            collected.append((d, hit["payload"], sig, False))
+            continue
+        parsed = parse_day_reports(day_dir)
+        if not any(v is not None for v in parsed.values()):
+            continue
+        payload = build_issue_payload(parsed, zh, d)
+        collected.append((d, payload, sig, True))
 
-    # 基于近期连续归档计算热榜话题寿命（streak_days）
-    for i, (_, payload) in enumerate(collected):
+    # 基于近期连续归档计算热榜话题寿命（仅对变动期或热榜日期重算）
+    for i, (_, payload, _, dirty) in enumerate(collected):
+        if not dirty:
+            continue
         hb_list = payload.get("hotboard") or []
         if not hb_list:
             continue
@@ -631,7 +709,7 @@ def export_archive_issues(
                 prev_hb = collected[j][1].get("hotboard") or []
                 if not prev_hb:
                     break
-                if any(is_same_topic(item["title"], p["title"]) for p in prev_hb):
+                if any(hb_is_same_day_topic(item, p) for p in prev_hb):
                     streak += 1
                 else:
                     break
@@ -640,10 +718,15 @@ def export_archive_issues(
 
     index: list[dict] = []
     kept: set[str] = set()
-    for d, payload in collected:
-        js_body = f'window.__receiveIssue && window.__receiveIssue("{d}", {js_safe_json(payload)});\n'
-        (out_dir / f"{d}.js").write_text(js_body, encoding="utf-8", newline="")
+    new_cache_days: dict = {}
+    for d, payload, sig, dirty in collected:
+        target = out_dir / f"{d}.js"
+        if dirty or not target.exists():
+            js_body = f'window.__receiveIssue && window.__receiveIssue("{d}", {js_safe_json(payload)});\n'
+            target.write_text(js_body, encoding="utf-8", newline="")
         kept.add(f"{d}.js")
+        if d != current_date and sig:
+            new_cache_days[d] = {"sig": sig, "payload": payload}
         index.append({
             "date": d,
             "weekday": weekday_cn(d),
@@ -654,6 +737,15 @@ def export_archive_issues(
             "gh": len(payload.get("github") or []),
             "gh_adult": sum(1 for e in (payload.get("github") or []) if e.get("is_adult")),
         })
+
+    if cache_path:
+        try:
+            cache_path.write_text(
+                json.dumps({"_v": 2, "_zh": zh_hash, "days": new_cache_days}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+        except Exception:
+            pass
 
     for stale in out_dir.glob("*.js"):
         if stale.name not in kept:
@@ -734,7 +826,12 @@ def run_self_test() -> int:
     assert compute_hb_signal_tag("SpaceX一员工病痛中轻生") == "公共议题"
     assert compute_hb_signal_tag("查看你的抖音2026年度回忆") == "平台活动"
     assert compute_hb_signal_tag("紫色大丽花小分队花式安利") == "娱乐营销"
+    assert compute_hb_signal_tag("在编教师直播间大肆宣扬教师身份") == ""
     assert compute_hb_signal_tag("普通生活分享") == ""
+    assert not hb_is_same_day_topic(
+        {"title": "微光原创寓言·古埃及系列｜替法老疼的人", "sources": [{"url": "https://www.bilibili.com/video/BV1LmSNzJEdQ"}]},
+        {"title": "微光原创寓言·古埃及系列｜学舌", "sources": [{"url": "https://www.bilibili.com/video/BV1other123"}]},
+    )
 
     sample_gh = """============================================================
 项目数: 2 | 候选池: 10
@@ -875,7 +972,7 @@ def main() -> int:
     cur_payload: dict | None = None
     if not args.dry_run and "<!-- SYNC:DATA -->" in text:
         cur_payload = build_issue_payload(data, zh, args.date)
-        archive_index = export_archive_issues(REPO / "data", issues_dir, zh, args.date, cur_payload, ARCHIVE_MAX_DAYS)
+        archive_index = export_archive_issues(REPO / "data", issues_dir, zh, args.date, cur_payload, ARCHIVE_MAX_DAYS, ARCHIVE_CACHE_PATH)
 
     if "<!-- SYNC:DATA -->" in text:
         if cur_payload is not None and archive_index is not None:

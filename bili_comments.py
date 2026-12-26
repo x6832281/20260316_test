@@ -162,10 +162,16 @@ def main() -> int:
     cutoff = time.time() - args.recent_hours * 3600 if args.recent_hours > 0 else None
     all_comments: list[dict] = []
     video_results = []
+    delay = 0.35
+    throttled_hits = 0
     for i, v in enumerate(videos, 1):
         if not v.get("aid"):
             continue
         comments = fetch_comments(client, v["aid"], args.pages)
+        if not comments and i > 3:
+            throttled_hits += 1
+            if throttled_hits >= 2:
+                delay = 1.5
         if cutoff is not None:
             comments = [c for c in comments if c["ctime"] >= cutoff]
         hot = [c for c in comments if c["likes"] >= args.min_likes]
@@ -175,7 +181,7 @@ def main() -> int:
         all_comments.extend(hot)
         video_results.append({**v, "fetched": len(comments), "hot": len(hot), "top": hot[:5]})
         print(f"[{i}/{len(videos)}] {v['title'][:36]} | 评论{len(comments)}条 | 高赞{len(hot)}条")
-        time.sleep(1.5)
+        time.sleep(delay)
 
     all_comments.sort(key=lambda c: c["likes"], reverse=True)
     seen: set[int] = set()

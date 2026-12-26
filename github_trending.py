@@ -982,68 +982,103 @@ def main() -> int:
 
     langs = [args.language] if args.language else DEFAULT_TRENDING_LANGS
     trending_ok = 0
-    for lang in langs:
-        try:
-            for r in fetch_trending(client, args.since, lang):
-                merge_repo(seen, r)
-            trending_ok += 1
-        except Exception as e:
-            print(f"警告: Trending({lang or 'all'}) 抓取失败: {e}")
-
-    if not args.language and args.since == "daily":
-        try:
-            for r in fetch_trending(client, "weekly", ""):
-                merge_repo(seen, r)
-        except Exception as e:
-            print(f"警告: Trending(weekly) 抓取失败: {e}")
-
     api_ok = 0
     hg_feat_cnt = hg_vol_cnt = hg_iss_cnt = hg_arch_cnt = hn_cnt = 0
 
-    if not args.language:
-        search_specs = [
-            ("7天新锐", f"created:>{(today - timedelta(days=7)).isoformat()} stars:>40 archived:false", 15),
-            ("14天潜质", f"created:>{(today - timedelta(days=14)).isoformat()} stars:60..4000 archived:false", 12),
-            ("30天黑马", f"created:>{(today - timedelta(days=30)).isoformat()} stars:>300 archived:false", 15),
-            ("效率自托管", f"created:>{(today - timedelta(days=35)).isoformat()} topic:self-hosted stars:>80 archived:false", 10),
-            ("效率自托管", f"created:>{(today - timedelta(days=35)).isoformat()} topic:cli stars:>120 archived:false", 10),
-            ("极客硬件", f"created:>{(today - timedelta(days=35)).isoformat()} topic:gamedev stars:>50 archived:false", 10),
-            ("近期飙升", f"pushed:>{(today - timedelta(days=3)).isoformat()} created:>{(today - timedelta(days=90)).isoformat()} stars:350..8000 archived:false", 12),
-            ("18+ / 无审查", f"created:>{(today - timedelta(days=90)).isoformat()} uncensored stars:>80 archived:false", 15),
-        ]
-        for bucket, q, per_page in search_specs:
+    def _run_trending(since: str, lang: str) -> tuple[str, list[dict]]:
+        with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
+            return f"{since}:{lang or 'all'}", fetch_trending(tc, since, lang)
+
+    def _run_search(spec: tuple[str, str, int]) -> tuple[str, list[dict]]:
+        bucket, q, per_page = spec
+        with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
+            return bucket, fetch_search_bucket(tc, api_headers, bucket, q, per_page, today)
+
+    def _run_hg_feat() -> list[dict]:
+        with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
+            return fetch_hellogithub_featured(tc)
+
+    def _run_hg_vol() -> list[dict]:
+        with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
+            return fetch_hellogithub_periodical(tc)
+
+    def _run_hg_iss() -> list[dict]:
+        with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
+            return fetch_hellogithub_issues(tc, api_headers)
+
+    def _run_hn() -> list[dict]:
+        with httpx.Client(headers=HEADERS, timeout=25, follow_redirects=True) as tc:
+            return fetch_hackernews(tc, days=7)
+
+    search_specs = [] if args.language else [
+        ("7天新锐", f"created:>{(today - timedelta(days=7)).isoformat()} stars:>40 archived:false", 15),
+        ("14天潜质", f"created:>{(today - timedelta(days=14)).isoformat()} stars:60..4000 archived:false", 12),
+        ("30天黑马", f"created:>{(today - timedelta(days=30)).isoformat()} stars:>300 archived:false", 15),
+        ("效率自托管", f"created:>{(today - timedelta(days=35)).isoformat()} topic:self-hosted stars:>80 archived:false", 10),
+        ("效率自托管", f"created:>{(today - timedelta(days=35)).isoformat()} topic:cli stars:>120 archived:false", 10),
+        ("极客硬件", f"created:>{(today - timedelta(days=35)).isoformat()} topic:gamedev stars:>50 archived:false", 10),
+        ("近期飙升", f"pushed:>{(today - timedelta(days=3)).isoformat()} created:>{(today - timedelta(days=90)).isoformat()} stars:350..8000 archived:false", 12),
+        ("18+ / 无审查", f"created:>{(today - timedelta(days=90)).isoformat()} uncensored stars:>80 archived:false", 15),
+    ]
+
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        t_futs = {pool.submit(_run_trending, args.since, lg): lg for lg in langs}
+        wk_fut = pool.submit(_run_trending, "weekly", "") if (not args.language and args.since == "daily") else None
+        s_futs = {pool.submit(_run_search, sp): sp[0] for sp in search_specs}
+        hg_feat_fut = pool.submit(_run_hg_feat) if not args.language else None
+        hg_vol_fut = pool.submit(_run_hg_vol) if not args.language else None
+        hg_iss_fut = pool.submit(_run_hg_iss) if not args.language else None
+        hn_fut = pool.submit(_run_hn) if not args.language else None
+
+        for fut, lg in t_futs.items():
             try:
-                for r in fetch_search_bucket(client, api_headers, bucket, q, per_page, today):
+                _, items = fut.result()
+                for r in items:
+                    merge_repo(seen, r)
+                trending_ok += 1
+            except Exception as e:
+                print(f"警告: Trending({lg or 'all'}) 抓取失败: {e}")
+        if wk_fut is not None:
+            try:
+                _, items = wk_fut.result()
+                for r in items:
+                    merge_repo(seen, r)
+            except Exception as e:
+                print(f"警告: Trending(weekly) 抓取失败: {e}")
+        for fut, bucket in s_futs.items():
+            try:
+                _, items = fut.result()
+                for r in items:
                     merge_repo(seen, r)
                 api_ok += 1
             except Exception as e:
                 print(f"警告: GitHub Search({bucket}) 抓取失败: {e}")
-
-        hg_feat = fetch_hellogithub_featured(client)
-        hg_feat_cnt = len(hg_feat)
-        for r in hg_feat:
-            merge_repo(seen, r)
-
-        hg_vol = fetch_hellogithub_periodical(client)
-        hg_vol_cnt = len(hg_vol)
-        for r in hg_vol:
-            merge_repo(seen, r)
-
-        hg_iss = fetch_hellogithub_issues(client, api_headers)
-        if tok and hg_iss:
-            enrich_repo_stats(hg_iss, api_headers, today)
-        hg_iss_filtered = [
-            r for r in hg_iss
-            if (not r.get("_archived")) and (any("已收录" in t for t in r["topics"]) or r["total_stars"] >= 30 or not tok)
-        ]
-        hg_iss_cnt = len(hg_iss_filtered)
-        for r in hg_iss_filtered:
-            merge_repo(seen, r)
-
-        hn_items = fetch_hackernews(client, days=7)
-        hn_cnt = len(hn_items)
-        for r in hn_items:
-            merge_repo(seen, r)
+        if hg_feat_fut is not None:
+            hg_feat = hg_feat_fut.result()
+            hg_feat_cnt = len(hg_feat)
+            for r in hg_feat:
+                merge_repo(seen, r)
+        if hg_vol_fut is not None:
+            hg_vol = hg_vol_fut.result()
+            hg_vol_cnt = len(hg_vol)
+            for r in hg_vol:
+                merge_repo(seen, r)
+        if hg_iss_fut is not None:
+            hg_iss = hg_iss_fut.result()
+            if tok and hg_iss:
+                enrich_repo_stats(hg_iss, api_headers, today)
+            hg_iss_filtered = [
+                r for r in hg_iss
+                if (not r.get("_archived")) and (any("已收录" in t for t in r["topics"]) or r["total_stars"] >= 30 or not tok)
+            ]
+            hg_iss_cnt = len(hg_iss_filtered)
+            for r in hg_iss_filtered:
+                merge_repo(seen, r)
+        if hn_fut is not None:
+            hn_items = hn_fut.result()
+            hn_cnt = len(hn_items)
+            for r in hn_items:
+                merge_repo(seen, r)
 
     candidates = [r for r in seen.values() if not is_noise_repo(r)]
     if not candidates:

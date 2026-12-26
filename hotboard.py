@@ -12,7 +12,8 @@ import re
 import sys
 import time
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -418,23 +419,68 @@ def fetch_bili_direct(client: httpx.Client, limit: int = 25) -> list[dict]:
     return items
 
 
+def _is_same_normalized(na: str, nb: str, ba: set[str], bb: set[str]) -> bool:
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    shorter = min(len(na), len(nb))
+    if shorter >= 4 and (na in nb or nb in na):
+        return True
+    if not (ba & bb):
+        return False
+    lc = lcs_len(na, nb)
+    if lc >= 5 or (lc >= 4 and lc / shorter >= 0.45):
+        return True
+    inter = ba & bb
+    return len(inter) >= 2 and len(inter) / len(ba | bb) >= 0.34
+
+
 def merge_and_rank(raw_items: list[dict]) -> tuple[list[dict], int]:
-    """跨平台聚类去重、合并全部平台直达链接、自动主题分类与综合热度排序。"""
+    """跨平台聚类去重（bigram 倒排索引加速）、合并全部平台直达链接、自动主题分类与综合热度排序。"""
     clusters: list[dict] = []
+    exact_idx: dict[str, int] = {}
+    bg_idx: dict[str, list[int]] = defaultdict(list)
     merged_dups = 0
+
     for item in raw_items:
-        matched = None
-        for cl in clusters:
-            if any(is_same_topic(item["title"], src["title"]) for src in cl["sources_raw"]):
-                matched = cl
-                break
-        if matched is None:
+        na = normalize_for_dedup(item["title"])
+        ba = char_bigrams(na)
+        matched_i: int | None = exact_idx.get(na) if na else None
+
+        if matched_i is None and ba:
+            cand_ids: set[int] = set()
+            for bg in ba:
+                lst = bg_idx.get(bg)
+                if lst:
+                    cand_ids.update(lst)
+            for ci in sorted(cand_ids):
+                cl = clusters[ci]
+                if any(_is_same_normalized(na, pna, ba, pba) for pna, pba in cl["_sigs"]):
+                    matched_i = ci
+                    break
+
+        if matched_i is None:
+            ci = len(clusters)
             clusters.append({
                 "sources_raw": [item],
+                "_sigs": [(na, ba)],
             })
+            if na:
+                exact_idx[na] = ci
+            for bg in ba:
+                bg_idx[bg].append(ci)
         else:
             merged_dups += 1
-            matched["sources_raw"].append(item)
+            cl = clusters[matched_i]
+            cl["sources_raw"].append(item)
+            cl["_sigs"].append((na, ba))
+            if na and na not in exact_idx:
+                exact_idx[na] = matched_i
+            for bg in ba:
+                lst = bg_idx[bg]
+                if not lst or lst[-1] != matched_i:
+                    lst.append(matched_i)
 
     results: list[dict] = []
     for cl in clusters:
@@ -556,9 +602,11 @@ def main() -> int:
         "微博": fetch_weibo_direct,
         "知乎": fetch_zhihu_direct,
     }
-    with httpx.Client(headers=UA_HEADERS, follow_redirects=True) as client:
-        for api_type, label in PLATFORMS:
-            got: list[dict] = []
+
+    def fetch_plat(spec: tuple[str, str]) -> tuple[str, list[dict]]:
+        api_type, label = spec
+        got: list[dict] = []
+        with httpx.Client(headers=UA_HEADERS, follow_redirects=True) as client:
             try:
                 got = direct_fetchers[label](client, args.per_platform)
                 if not got:
@@ -572,6 +620,10 @@ def main() -> int:
                         print(f"[{label}] 备源成功获取 {len(got)} 条（uapis）", flush=True)
                 except Exception as exc2:
                     print(f"[{label}] 备源失败: {exc2}", flush=True)
+        return label, got
+
+    with ThreadPoolExecutor(max_workers=len(PLATFORMS)) as pool:
+        for label, got in pool.map(fetch_plat, PLATFORMS):
             if got:
                 active_platforms.append(label)
                 raw_items.extend(got)
