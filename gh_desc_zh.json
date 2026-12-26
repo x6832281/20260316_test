@@ -65,5 +65,7 @@
   "chang416/Qwen4-Max-Astra": "面向 8 GB 显存显卡的繁体中文无审查 Qwen4-35B-A3B 加速优化版本。",
   "RitOnchain/awesome-uncensored-ai-apis": "汇总免费无审查 AI 接口与本地部署方案，收录 1,600+ 款消融及无审查模型。",
   "fixamans/discord-local-uncensored-ai-deep-live-cam-v2-sadarin": "用本地 AI 实时变换摄像头画面并推流至 Discord 的工作流工具。",
-  "sergqwer/strata-nvfp4": "面向单张 RTX 显卡的 Strata 分支，支持运行 Qwen3.8/Qwen4 量化大模型并可选无审查模式。"
+  "sergqwer/strata-nvfp4": "面向单张 RTX 显卡的 Strata 分支，支持运行 Qwen3.8/Qwen4 量化大模型并可选无审查模式。",
+  "vipeak/vipeak-ai-intro": "成人向（18+）无审查 AI 视频生成 API 服务，支持文生/图生视频与按积分计费。",
+  "Ray-lea/Argus": "基于 Rust 与 GPUI Kit 构建的现代 Windows 任务管理器。"
 }
