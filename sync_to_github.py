@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -782,6 +783,43 @@ def run_git(*args) -> tuple[bool, str]:
     return r.returncode == 0, ((r.stdout or "") + (r.stderr or "")).strip()
 
 
+def _is_transient_push_error(msg: str) -> bool:
+    low = (msg or "").lower()
+    return any(k in low for k in (
+        "unable to access", "could not connect", "timed out", "connection reset",
+        "connection closed", "ssl", "tls", "empty reply", "failed to connect",
+        "http 502", "http 503", "http 504", "couldn't resolve host",
+    ))
+
+
+def push_with_retry(delays: tuple[int, ...] = (5, 15, 30)) -> tuple[bool, str]:
+    rebased = False
+    for attempt in range(len(delays) + 1):
+        ok, out = run_git("push", "origin", "main")
+        if ok:
+            return True, out
+        low = out.lower()
+        if not rebased and any(k in low for k in ("non-fast-forward", "fetch first", "rejected")):
+            print("远端有新提交，尝试 pull --rebase 后重试推送…", flush=True)
+            rebased = True
+            rok, rout = run_git("pull", "--rebase", "origin", "main")
+            if not rok:
+                return False, f"rebase 失败: {rout}"
+            continue
+        if _is_transient_push_error(out) and attempt < len(delays):
+            wait_s = delays[attempt]
+            print(f"git push 网络抖动，{wait_s}s 后第 {attempt + 2} 次重试: {out}", flush=True)
+            time.sleep(wait_s)
+            continue
+        return False, out
+    return False, "push retry exhausted"
+
+
+def unpushed_count() -> int:
+    ok, out = run_git("rev-list", "--count", "origin/main..HEAD")
+    return int(out.strip()) if ok and out.strip().isdigit() else 0
+
+
 def run_self_test() -> int:
     sample_xhs = (
         "评论总数: 100 (去重后入选 1 条, 最低 50 赞)\n\n"
@@ -915,6 +953,8 @@ def run_self_test() -> int:
     assert "uncensored-demo" not in hero_adult_skip and "后会友期大结局" in hero_adult_skip
     assert not ADULT_UNCENSORED_RE.search("patch-gg/pixelfx JavaScript pixel library")
     assert ADULT_UNCENSORED_RE.search("cvhris144/uncensored-ai-photo-video-generators adults (18+)")
+    assert _is_transient_push_error("fatal: unable to access 'https://github.com/x/y.git/': Failed to connect")
+    assert not _is_transient_push_error("remote: Permission denied")
 
     # 验证往期归档导出与过期清理
     with tempfile.TemporaryDirectory() as td:
@@ -1054,6 +1094,15 @@ def main() -> int:
         return 1
     ok, status = run_git("status", "--porcelain")
     if not status.strip():
+        pending = unpushed_count()
+        if pending > 0:
+            print(f"无新改动，但检测到 {pending} 个未推送提交，执行补推…", flush=True)
+            ok, out = push_with_retry()
+            if not ok:
+                print(f"git push 失败: {out}")
+                return 1
+            print(f"已补推 {pending} 个提交（GitHub Actions 将自动部署 Pages）")
+            return 0
         print("仓库无变化，无需提交")
         return 0
     msg = f"数据: {args.date} 日报自动同步（{summary}）"
@@ -1061,18 +1110,10 @@ def main() -> int:
     if not ok:
         print(f"git commit 失败: {out}")
         return 1
-    ok, out = run_git("push", "origin", "main")
+    ok, out = push_with_retry()
     if not ok:
-        if any(k in out.lower() for k in ("non-fast-forward", "fetch first", "rejected")):
-            print("远端有新提交，尝试 pull --rebase 后重试推送…")
-            rok, rout = run_git("pull", "--rebase", "origin", "main")
-            if rok:
-                ok, out = run_git("push", "origin", "main")
-            else:
-                out = f"rebase 失败: {rout}"
-        if not ok:
-            print(f"git push 失败: {out}")
-            return 1
+        print(f"git push 失败: {out}")
+        return 1
     print(f"已推送: {msg}（GitHub Actions 将自动部署 Pages）")
     return 0
 
