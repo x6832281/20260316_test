@@ -1,0 +1,1374 @@
+﻿============================================================
+GitHub 今日深度发掘 · Trending + 细分赛道 + HelloGitHub 全辑 + HN 热议
+项目数: 116 | 候选池: 239 | 生成时间: 2027-01-01 09:00:56
+============================================================
+
+#1  DeadInternetStudios/wet-pixels
+    日均 +1938 星 | 总星 3,877 | Fork 228 | Python
+    赛道: 硬件 · 极客
+    发现: 7天新锐, 14天潜质, 极客硬件
+    建库: 2026-12-30 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 新入榜
+    标签: 2d-graphics, agent-skills, ai-agents, aseprite, claude-code
+    简介: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.
+    链接: https://github.com/DeadInternetStudios/wet-pixels
+
+#2  constantterm/gln
+    日均 +994 星 | 总星 2,982 | Fork 619 | Lean
+    赛道: 效率 · 桌面
+    发现: 7天新锐, 14天潜质, Hacker News
+    建库: 2026-12-29 | 活跃: 2026-12-29 | 协议: Apache-2.0
+    动态: 较前日+483★ | 连续3天
+    HN: 149|4|https://news.ycombinator.com/item?id=51103319
+    简介: Claimed Lean Proofs of Langlands Reciprocity, Grand Riemann, etc.
+    链接: https://github.com/constantterm/gln
+
+#3  ccch1mneyyy/dsh-Go
+    日均 +1899 星 | 总星 87,356 | Fork 3,597 | Dart
+    赛道: 效率 · 桌面
+    发现: 本周热榜, HelloGitHub精选
+    建库: 2026-10-25 | 活跃: 2027-01-01 | 协议: AGPL-3.0
+    动态: 较前日+2652★ | 连续5天 | 跃升↑9
+    标签: AI, Flutter
+    看点: 把 AI 编程助手装进口袋
+    特征: 中文支持 | 7日+7469星 | HG赞:1
+    曲线: 79839,81689,83357,84704,85994,87308
+    简介: 这是一款 AI 编程助手的客户端，让你在手机上使用 DeepSeek Harness、Claude Code、Codex 等工具。它提供原生对话、SSH 远程连接、插件、MCP 管理和手机控制，还能在同一界面切换多种编码 Agent，适用于 Android、iOS 和鸿蒙系统。
+    主页: https://go.chimneys.ai/
+    预览: https://img.hellogithub.com/i/kvq1SYLAQgpaxKy_1798273884.png
+    链接: https://github.com/ccch1mneyyy/dsh-Go
+
+#4  LewisOrton/tailremote
+    日均 +696 星 | 总星 20,873 | Fork 1,709 | C
+    赛道: 效率 · 桌面
+    发现: 效率自托管, HelloGitHub精选
+    建库: 2026-12-02 | 活跃: 2026-12-31 | 协议: AGPL-3.0
+    动态: 较前日+361★ | 连续8天
+    标签: hevc, hyprland, linux, low-latency, macos
+    看点: 无需客户端的跨平台远程桌面工具
+    特征: 中文支持 | 7日+4133星 | HG赞:12
+    曲线: 16724,17479,18313,19372,19931,20494,20857
+    简介: 这是一款轻量的远程桌面工具，在被控电脑装上约 0.5MB 的程序后，用手机、平板或电脑的浏览器打开链接，即可远程操作。它通过 Tailscale 或局域网点对点传输画面，最高 120 帧，还提供虚拟显示器、文件传输和远程解锁等功能，支持 macOS、Windows 和 Linux 系统。
+    主页: https://tailremote.com
+    预览: https://img.hellogithub.com/i/36Ws5qmTfrybPBS_1798003540.png
+    链接: https://github.com/LewisOrton/tailremote
+
+#5  DavidBellamy/claude-sift-beacon-evidence
+    日均 +490 星 | 总星 490 | Fork 32
+    赛道: AI · Agent
+    发现: Hacker News
+    建库: 2026-12-31 | 活跃: 2026-12-31
+    动态: 新入榜
+    HN: 621|532|https://news.ycombinator.com/item?id=51134890
+    简介: Claude Sift Beacon Evidence
+    链接: https://github.com/DavidBellamy/claude-sift-beacon-evidence
+
+#6  Leonxlnx/cinetic
+    日均 +670 星 | 总星 16,958 | Fork 1,096 | TypeScript
+    赛道: AI · Agent
+    发现: 本周热榜, HelloGitHub精选
+    建库: 2026-09-29 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+579★ | 连续5天
+    标签: AI, Skills
+    看点: 让 AI 编程助手制作产品宣传片
+    特征: 中文支持 | 7日+4093星 | HG赞:1
+    曲线: 12838,13637,14302,15171,15756,16350,16931
+    简介: 这是一款面向 AI 编程助手的动效设计技能，只需用文字描述需求，便能指挥 AI 编写脚本、制作动画、剪辑配乐和检查成片，默认输出 1080p 视频。同时提供可修改的源代码，适用于制作产品发布、功能演示和科普讲解等视频。
+    预览: https://img.hellogithub.com/i/JpLHxRXATqQSwE5_1798108894.gif
+    链接: https://github.com/Leonxlnx/cinetic
+
+#7  colombo-77/Trapman
+    日均 +335 星 | 总星 1,340 | Fork 176 | JavaScript
+    赛道: 开发 · 底层
+    发现: 7天新锐, Hacker News
+    建库: 2026-12-28 | 活跃: 2027-01-01 | 协议: Apache-2.0
+    动态: 较前日+549★ | 连续2天 | 跃升↑47
+    标签: ai-agents, ai-security, cyber-deception, cybersecurity, deception
+    HN: 201|60|https://news.ycombinator.com/item?id=51102137
+    简介: Endless honeypot maze for AI attack agents
+    链接: https://github.com/colombo-77/Trapman
+
+#8  everettjf/PocketNT
+    日均 +722 星 | 总星 4,334 | Fork 311 | C++
+    赛道: 开发 · 底层
+    发现: 7天新锐, Hacker News
+    建库: 2026-12-26 | 活跃: 2026-12-31 | 协议: GPL-3.0
+    动态: 较前日+970★ | 连续5天
+    标签: android, arm64, compatibility-layer, direct3d, emulation
+    HN: 72|21|https://news.ycombinator.com/item?id=51069843
+    简介: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.
+    主页: https://pocketnt.com
+    链接: https://github.com/everettjf/PocketNT
+
+#9  LayoutXML/Umber-Finch-check
+    日均 +140 星 | 总星 561 | Fork 31 | Python
+    赛道: AI · Agent
+    发现: Hacker News
+    建库: 2026-12-28 | 活跃: 2026-12-31
+    动态: 较前日+32★ | 连续4天 | 跃升↑9
+    标签: anthropic, anthropic-claude, check, claude, data
+    HN: 1156|396|https://news.ycombinator.com/item?id=51093851
+    简介: Check if Claude Desktop's hidden device check ran on your computer
+    链接: https://github.com/LayoutXML/Umber-Finch-check
+
+#10  anomalyco/blood
+    日均 +1630 星 | 总星 32,598 | Fork 1,642 | C
+    赛道: 开发 · 底层
+    发现: 30天黑马, 效率自托管
+    建库: 2026-12-12 | 活跃: 2027-01-01 | 协议: MIT
+    标签: blood, cli, compiler, programming-language, refinement-types
+    简介: A stupidly fast language for building anything.
+    主页: https://blood-lang.org
+    链接: https://github.com/anomalyco/blood
+
+#11  NarYuki/Droidmony
+    日均 +819 星 | 总星 3,275 | Fork 305 | Kotlin
+    赛道: 效率 · 桌面
+    发现: 7天新锐, 14天潜质
+    建库: 2026-12-28 | 活跃: 2026-12-31 | 协议: AGPL-3.0
+    动态: 较前日+583★ | 连续3天 | 跃升↑9
+    简介: HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root
+    链接: https://github.com/NarYuki/Droidmony
+
+#12  andrew-babo/gflow4ai
+    日均 +719 星 | 总星 2,158 | Fork 66 | TypeScript
+    赛道: AI · Agent
+    发现: 7天新锐, 14天潜质
+    建库: 2026-12-29 | 活跃: 2026-12-29 | 协议: MIT
+    动态: 较前日+32★ | 连续3天 | 跃升↑4
+    标签: ai-agents, chatgpt, claude, cursor, desktop-app
+    简介: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.
+    主页: https://gflow4ai.andrewbabo.com
+    链接: https://github.com/andrew-babo/gflow4ai
+
+#13  rysana-os/ftlc
+    日均 +323 星 | 总星 2,264 | Fork 157 | C++
+    赛道: 开发 · 底层
+    发现: 14天潜质, Hacker News
+    建库: 2026-12-25 | 活跃: 2026-12-31
+    动态: 较前日+115★ | 连续5天
+    HN: 87|85|https://news.ycombinator.com/item?id=51056627
+    简介: FTLC is a C and C++ compiler
+    主页: https://rysana.com/ftlc
+    链接: https://github.com/rysana-os/ftlc
+
+#14  EthanYoQ/Pagekin
+    今日 +97 星 | 总星 4,136 | Fork 463 | TypeScript
+    赛道: 效率 · 桌面
+    发现: 今日热榜, HelloGitHub精选
+    建库: 2026-06-21 | 活跃: 2027-01-01 | 协议: GPL-3.0
+    动态: 较前日+200★ | 连续5天 | 跃升↑19
+    标签: 桌面应用, AI, Electron
+    看点: 开源的 AI 小说写作软件
+    特征: 中文支持 | 7日+586星 | HG赞:3
+    曲线: 3546,3562,3579,3814,3936,4041,4132
+    简介: 这是一款专为长篇小说和连载网文设计的 AI 写作工具，通过章节规划、人物时间线和伏笔提醒减少前后矛盾。支持 AI 续写、审稿和修稿等功能，可接入 DeepSeek、OpenAI、Gemini 或本地模型。
+    预览: https://img.hellogithub.com/i/UWfeE0492QnIVoX_1798109755.jpg
+    链接: https://github.com/EthanYoQ/Pagekin
+
+#15  wrong-nebula/sculta
+    日均 +520 星 | 总星 43,083 | Fork 3,310 | Rust
+    赛道: 硬件 · 极客
+    发现: HelloGitHub精选
+    建库: 2026-12-03 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+552★ | 连续5天
+    标签: 3D, Rust, MCP, CLI
+    看点: 面向 AI 智能体的 3D 建模引擎
+    特征: 中文支持 | 7日+3642星 | HG赞:1
+    曲线: 39441,40286,41183,41870,42491,43083
+    简介: 这是一个用 Rust 编写的无界面 3D 建模引擎，让 AI 智能体无需安装 Blender 就能生成三维模型。它通过简短的脚本描述模型，支持布尔运算、倒角、抽壳等操作，可渲染预览图、导出工程图和转换 20 多种文件格式，并提供命令行和 MCP 服务。
+    预览: https://img.hellogithub.com/i/FitGu94lnzpQOcP_1798262753.png
+    链接: https://github.com/wrong-nebula/sculta
+
+#16  Koimsurai/Arke
+    日均 +966 星 | 总星 33,737 | Fork 1,289 | Rust
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2026-11-09 | 活跃: 2027-01-01 | 协议: AGPL-3.0
+    动态: 较前日+2519★ | 连续5天
+    标签: Rust, 桌面应用, Windows
+    看点: 流畅不卡的 Windows 文件管理器
+    特征: 中文支持 | 7日+6764星 | HG评分:10.0 | HG赞:9
+    曲线: 26973,27856,28606,29873,31218,32719,33737
+    简介: 这是一款基于 Rust 和 GPUI 开发的 Windows 文件管理器，支持标签页、双窗格、全盘搜索、空格键快速预览和批量重命名等功能。它是将目录读取、搜索和文件操作移出界面线程，打开含有 10 万个文件的文件夹也能流畅滚动。
+    预览: https://img.hellogithub.com/i/IfHQyibBJZjmnKe_1798095616.png
+    链接: https://github.com/Koimsurai/Arke
+
+#17  walidboulanouar/freefall
+    日均 +2841 星 | 总星 48,290 | Fork 7,865 | Python
+    赛道: AI · Agent
+    发现: 30天黑马
+    建库: 2026-12-15 | 活跃: 2026-12-30 | 协议: MIT
+    动态: 新入榜
+    标签: ai-agent, claude, computer-use, desktop-agent, gemini
+    简介: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.
+    链接: https://github.com/walidboulanouar/freefall
+
+#18  Ciao1019/kestray
+    日均 +27 星 | 总星 362 | Fork 11 | Go
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2026-12-18 | 活跃: 2027-01-01 | 协议: AGPL-3.0
+    动态: 较前日+51★ | 连续5天
+    标签: 桌面应用, Go
+    看点: 一句话找到本地文件的搜索工具
+    特征: 中文支持 | 7日+189星 | HG评分:9.6 | HG赞:6
+    曲线: 173,177,260,311,340,362
+    简介: 这是一款用自然语言描述来查找本地文件的搜索工具，按下快捷键即可搜索文件名、文档正文、图片文字和视频字幕。索引和模型推理均在本机完成，适用于 macOS 和 Windows 系统。
+    预览: https://img.hellogithub.com/i/uwPiJLqnKYSpb2T_1798258493.jpg
+    链接: https://github.com/Ciao1019/kestray
+
+#19  simeronAI/marlin
+    日均 +56 星 | 总星 451 | Fork 24 | Python
+    赛道: AI · Agent
+    发现: Hacker News
+    建库: 2026-12-24 | 活跃: 2026-12-30
+    动态: 较前日+42★ | 连续3天 | 跃升↑6
+    标签: kv-cache, latent-reasoning, llm, looped-transformers, pytorch
+    HN: 599|166|https://news.ycombinator.com/item?id=51105330
+    简介: Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s
+    主页: https://arxiv.org/abs/2612.39723
+    链接: https://github.com/simeronAI/marlin
+
+#20  anthropics/rattle
+    日均 +2316 星 | 总星 34,743 | Fork 2,923 | Rust
+    赛道: 开发 · 底层
+    发现: 30天黑马
+    建库: 2026-12-17 | 活跃: 2026-12-17 | 协议: Apache-2.0
+    动态: 新入榜
+    链接: https://github.com/anthropics/rattle
+
+#21  capbeard/polaris
+    日均 +4 星 | 总星 53 | Fork 1 | TypeScript
+    赛道: 效率 · 桌面
+    发现: HelloGitHub投稿
+    建库: 2026-12-17 | 活跃: 2027-01-01 | 协议: AGPL-3.0
+    动态: 新入榜
+    标签: 社区投稿, JS, altsource, altstore, capacitor
+    看点: Polaris：iOS 开源应用发现与追更雷达
+    亮点: 按热度与活跃度推荐并自动标注「已归档」「超 1 年未更新」，装前先看项目还活不活着；内置 6 大场景专题；收藏后新版自动聚拢置顶成有序清单，不用再加一堆频道盯更新；卡片一键直连 LCSign / Feather / Si
+    特征: 中文支持
+    简介: 面向 iOS 侧载与开源爱好者的应用发现与追更雷达，提供免安装在线 PWA 与未签名 iOS IPA。持续索引 iOS 活跃开源项目的官方 GitHub Release（不托管安装包、无破解软件），收藏后自动追踪更新，站在现有签名器之上补齐找应用、防停更、集中追更一环。官网  ，协议 AGPL-3.0-only，TypeScript（Astro + React + Capacitor）。
+    主页: https://polarishub.app/
+    预览: https://raw.githubusercontent.com/capbeard/polaris/main/docs/assets/preview.webp
+    链接: https://github.com/capbeard/polaris
+
+#22  the-shop/mitnc
+    日均 +2052 星 | 总星 26,673 | Fork 775
+    赛道: AI · Agent
+    发现: 30天黑马
+    建库: 2026-12-19 | 活跃: 2026-12-28
+    动态: 新入榜
+    简介: MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Controlled Groups that impose asymmetric AI research restrictions or VIP gating
+    链接: https://github.com/the-shop/mitnc
+
+#23  physicsdolphin/nv-uefi-unlocker
+    今日 +1774 星 | 总星 7,790 | Fork 556 | Rust
+    赛道: 开发 · 底层
+    发现: 今日热榜, 近期飙升
+    建库: 2026-10-26 | 活跃: 2026-12-31 | 协议: GPL-2.0
+    动态: 较前日+1900★ | 连续2天 | 跃升↑61
+    标签: ad10x, ada, ampere, ga10x, gpc
+    简介: UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.
+    主页: https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html
+    链接: https://github.com/physicsdolphin/nv-uefi-unlocker
+
+#24  zhinea/tinydroid
+    日均 +1097 星 | 总星 4,388 | Fork 480 | Rust
+    赛道: 效率 · 桌面
+    发现: 7天新锐
+    建库: 2026-12-28 | 活跃: 2027-01-01
+    动态: 较前日+727★ | 连续3天
+    标签: adb, android, android-emulator, arm64, emulator
+    简介: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.
+    主页: https://tinydroid.biome.id
+    链接: https://github.com/zhinea/tinydroid
+
+#25  krisgfx9/Wireless-Device-Battery-Monitor
+    日均 +87 星 | 总星 9,152 | Fork 716 | C++
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2026-11-17 | 活跃: 2027-01-01 | 协议: GPL-3.0
+    动态: 较前日+137★ | 连续5天
+    标签: 桌面应用, Windows, C++
+    看点: 在任务栏显示无线外设电量
+    特征: 中文支持 | 7日+607星 | HG赞:3
+    曲线: 8545,8679,8766,8929,9015,9085,9152
+    简介: 这是一款用 C++ 编写的 Windows 小工具，可以在任务栏显示无线鼠标、键盘、耳机和手柄的剩余电量。它运行时仅占用 2MB 内存，提供低电量提醒和电量历史功能，支持罗技、雷蛇、PS/Xbox 手柄等多种设备。
+    预览: https://img.hellogithub.com/i/XyIt43g082OrpMU_1797933499.png
+    链接: https://github.com/krisgfx9/Wireless-Device-Battery-Monitor
+
+#26  pierridotite/mobile-agent-testers
+    日均 +81 星 | 总星 5,975 | Fork 701 | Python
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2026-11-17 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+155★ | 连续5天
+    标签: Claude Code, AI, Python, 测试
+    看点: 让 AI 像新用户一样测试手机应用
+    特征: 中文支持 | 7日+568星 | HG赞:2
+    曲线: 5407,5451,5489,5623,5820,5903,5975
+    简介: 这是一款基于 Claude Code 的移动应用测试工具，可在 GitHub Actions 上并行启动多个 Android 和 iOS 模拟器，由 AI 扮演不同语言、机型和字号的用户试用应用。它能够发现流程中断、漏翻译、布局错乱和无障碍等问题，并生成带截图的报告，支持 Flutter、React Native 和原生应用。
+    主页: https://pierridotite.github.io/mobile-agent-testers/
+    预览: https://img.hellogithub.com/i/IANyBSU1xjPWabt_1798168301.png
+    链接: https://github.com/pierridotite/mobile-agent-testers
+
+#27  linjiejim/ohmwork
+    日均 +70 星 | 总星 2,302 | Fork 199 | TypeScript
+    赛道: 硬件 · 极客
+    发现: HelloGitHub精选
+    建库: 2026-11-24 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+139★ | 连续5天
+    标签: Web 应用, TypeScript
+    看点: 动手学电子电路的交互课程
+    特征: 中文支持 | 7日+490星 | HG评分:10.0 | HG赞:17
+    曲线: 1812,1817,2074,2163,2240,2302
+    简介: 这是一套交互式电子电路在线学习平台，从欧姆定律讲到电机、射频和 PCB 设计。每个概念都配有可拖动调参的小实验，波形和算式随之实时变化，并提供动画讲解、练习题、计算器和 AI 助教，还会拆解 Arduino Uno 等 3 块开发板。
+    主页: https://ohmwork.linjiejim.com/
+    预览: https://img.hellogithub.com/i/6tDju3zUop1MGP2_1798277619.png
+    链接: https://github.com/linjiejim/ohmwork
+
+#28  fursonek/smooth
+    日均 +1781 星 | 总星 14,246 | Fork 1,535 | Rust
+    赛道: 开发 · 底层
+    发现: 30天黑马
+    建库: 2026-12-24 | 活跃: 2026-12-29 | 协议: GPL-3.0
+    简介: A bar, home panel, Start and window switcher for Windows 11, written in Rust
+    链接: https://github.com/fursonek/smooth
+
+#29  Aditya1404Sal/wasmdroid
+    日均 +53 星 | 总星 2,939 | Fork 314 | Go
+    赛道: AI · Agent
+    发现: HelloGitHub精选
+    建库: 2026-12-06 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+116★ | 连续5天
+    标签: Web 应用, Android, WebAssembly
+    看点: 在浏览器中运行 Android 系统
+    特征: 中文支持 | 7日+368星 | HG赞:1
+    曲线: 2571,2609,2744,2823,2891,2939
+    简介: 该项目能够在浏览器中直接运行 Android 15、16 和 17 系统，打开网页就能用。支持拖入 APK 安装应用、保存手机状态、查看崩溃日志和 adb 调试，还能通过 MCP 让 AI 智能体操作手机。
+    主页: https://wasmdroid.dev/
+    预览: https://img.hellogithub.com/i/pIUbL1WHgyeM6Dr_1798257694.png
+    链接: https://github.com/Aditya1404Sal/wasmdroid
+
+#30  NVIDIA/NOCA
+    日均 +328 星 | 总星 15,249 | Fork 1,391 | Python
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2026-07-22 | 活跃: 2027-01-01 | 协议: Apache-2.0
+    动态: 较前日+274★ | 连续3天
+    标签: 智能体, AI, NVIDIA, Python
+    看点: 英伟达开源的电脑操作智能体
+    特征: 中文支持 | 7日+2299星
+    曲线: 12950,13330,13625,14024,14495,14955,15249
+    简介: 该项目是 NVIDIA 开源的计算机操作智能体框架，能够让 AI 智能体在隔离的环境中操作桌面应用、浏览器和终端。智能体运行在独立沙箱中，可通过命令行创建虚拟机、并行执行多个任务，还能审批工具调用、查看操作记录，适用于研究智能体的安全性和对比模型表现等场景。
+    主页: https://docs.nvidia.com/noca/docs/overview
+    预览: https://img.hellogithub.com/i/J6BA0wqsLfoWgej_1798103648.png
+    链接: https://github.com/NVIDIA/NOCA
+
+#31  BitterSecurity/Decepticon
+    今日 +1413 星 | 总星 33,188 | Fork 5,858 | Python
+    赛道: 开发 · 底层
+    发现: 今日热榜, 本周热榜
+    建库: 2025-06-06 | 活跃: 2027-01-01 | 协议: Apache-2.0
+    动态: 较前日+1080★ | 连续4天 | 跃升↑20
+    标签: agent, ai, ai-penetration-testing, aof, autonomous-exploit-testing
+    简介: Autonomous Hacking Agent for Red Team
+    主页: https://decepticon.red
+    链接: https://github.com/BitterSecurity/Decepticon
+
+#32  google/GNM
+    日均 +286 星 | 总星 11,781 | Fork 1,086 | Python
+    赛道: 硬件 · 极客
+    发现: HelloGitHub精选
+    建库: 2026-03-23 | 活跃: 2027-01-01 | 协议: Apache-2.0
+    动态: 较前日+403★ | 连续3天
+    标签: 3D, AI, 谷歌
+    看点: 谷歌开源的参数化人体模型
+    特征: 中文支持 | 7日+2001星 | HG赞:1
+    曲线: 9780,10148,10535,11027,11378,11623,11781
+    简介: 该项目是谷歌开源的 3D 参数化人体模型，可分别调节头部的长相、表情和姿态，全身模型目前为预览版。它还能根据照片或单目视频重建 3D 头部，并将表情转换为 60 多个 OpenXR 标准参数，用于驱动 Unity、Unreal Engine、Blender 等软件中的 3D 角色。
+    主页: https://google.github.io/GNM/
+    预览: https://img.hellogithub.com/i/yw7JMEHotLchxR9_1797998457.png
+    链接: https://github.com/google/GNM
+
+#33  pingdotgg/t3os
+    日均 +197 星 | 总星 2,169 | Fork 169 | Python
+    赛道: AI · Agent
+    发现: 14天潜质, 效率自托管
+    建库: 2026-12-21 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 较前日+255★ | 连续6天 | 跃升↑43
+    标签: ai-agents, autoinstall, claude-code, codex, computer-use
+    简介: An OS for your agents. Pretty sloppy. Early alpha. Be careful.
+    主页: https://t3os.dev
+    链接: https://github.com/pingdotgg/t3os
+
+#34  heydamir/unslop
+    日均 +274 星 | 总星 35,982 | Fork 2,430 | JavaScript
+    赛道: AI · Agent
+    发现: HelloGitHub精选
+    建库: 2026-10-29 | 活跃: 2027-01-01 | 协议: CC-BY-4.0
+    动态: 较前日+763★ | 连续5天
+    标签: AI, Skills
+    看点: 去除界面 AI 味的设计技能
+    特征: 中文支持 | 7日+1919星 | HG赞:2
+    曲线: 34063,34338,34832,35219,35597,35982
+    简介: 这是一款专为 AI 编程助手打造的界面设计技能，能够将 AI 味十足的 UI 改造成有产品特色的界面。它会先找出紫色渐变、发光效果、Emoji、间距不一致等问题，给出设计方向后再逐项优化。
+    预览: https://img.hellogithub.com/i/gAJx5orIz4fZe0K_1798261966.png
+    链接: https://github.com/heydamir/unslop
+
+#35  thom-heinrich/piratecontextprotocol
+    日均 +181 星 | 总星 2,170 | Fork 153 | Python
+    赛道: AI · Agent
+    发现: 14天潜质, 效率自托管
+    建库: 2026-12-20 | 活跃: 2026-12-30 | 协议: MIT
+    动态: 较前日+82★ | 连续8天 | 跃升↑22
+    标签: agent-to-agent, ai-agents, capability-urls, hypermedia, llm
+    简介: New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.
+    主页: https://pcp.cx/
+    链接: https://github.com/thom-heinrich/piratecontextprotocol
+
+#36  yanggoumao2/paperscroll
+    日均 +22 星 | 总星 287 | Fork 9 | Python
+    赛道: AI · Agent
+    发现: HelloGitHub精选
+    建库: 2026-11-27 | 活跃: 2027-01-01
+    动态: 较前日+48★ | 连续5天
+    标签: Web 应用, 论文, 自托管, Python
+    看点: 像刷短视频一样刷论文
+    特征: 中文支持 | 7日+151星 | HG评分:10.0 | HG赞:4
+    曲线: 136,136,136,205,239,259,287
+    简介: 这是一款用 Python 编写的论文阅读工具，每屏展示一篇论文，并从摘要中提取问题、方法和结果，几秒就能判断是否值得细读。它汇集 arXiv、bioRxiv 以及期刊和顶会论文，可根据点赞、收藏等行为在本地计算推荐，支持全文阅读、划词翻译、AI 解释和笔记等功能。
+    预览: https://img.hellogithub.com/i/jG8kqIoZK0ETf19_1798170014.jpg
+    链接: https://github.com/yanggoumao2/paperscroll
+
+#37  0x0funky/agent-sprite-forge
+    今日 +1260 星 | 总星 15,953 | Fork 1,291 | Python
+    赛道: 效率 · 桌面
+    发现: 今日热榜, 本周热榜
+    建库: 2026-04-23 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 较前日+1173★ | 连续8天 | 跃升↑11
+    标签: agent-skills, antigravity, claude-code, codex, gemini
+    简介: Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.
+    链接: https://github.com/0x0funky/agent-sprite-forge
+
+#38  blader/humanizer
+    日均 +232 星 | 总星 86,300 | Fork 6,877
+    赛道: AI · Agent
+    发现: HelloGitHub精选
+    建库: 2026-01-18 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+567★ | 连续5天
+    标签: AI, Skills
+    看点: 去除英文写作 AI 味的技能
+    特征: 中文支持 | 7日+1623星
+    曲线: 84677,84956,85388,85733,86064,86300
+    简介: 该项目可将带有 AI 腔调的英文文本改写得更自然。它会检查 26 种常见写作模式，支持根据样本模仿个人文风，可用于 Claude Code、Codex 和 Cursor 等工具。
+    预览: https://img.hellogithub.com/i/TumhaYsJ3y59XZk_1798287703.png
+    链接: https://github.com/blader/humanizer
+
+#39  LadybirdBrowser/ladybird
+    今日 +303 星 | 总星 73,340 | Fork 3,546 | Rust
+    赛道: 效率 · 桌面
+    发现: 今日热榜, Hacker News, HelloGitHub往期
+    建库: 2024-05-30 | 活跃: 2027-01-01 | 协议: BSD-2-Clause
+    动态: 较前日+224★ | 连续3天 | 跃升↑51
+    标签: browser, browser-engine, 浏览器, C++
+    看点: 真正独立的开源浏览器
+    特征: 中文支持 | 7日+531星 | HG评分:10.0 | HG赞:13
+    曲线: 72791,72849,72890,72915,72963,73098,73322
+    HN: 220|78|https://news.ycombinator.com/item?id=51049698
+    简介: 该项目作者想要从头构建一个完全独立的开源 Web 浏览器，所以他从自己写的 SerenityOS 操作系统中分离出浏览器引擎部分，计划基于此做一个全新、跨平台的开源浏览器，它没有来自其它浏览器的代码。目前尚未发布可供下载的安装包，计划在 2026 夏天发布第一个 Alpha 版本。
+    主页: https://ladybird.org
+    预览: https://img.hellogithub.com/i/l4FfMHSX6KvgAca_1719224016.png
+    链接: https://github.com/LadybirdBrowser/ladybird
+
+#40  ersinkoc/phonebox
+    日均 +218 星 | 总星 21,498 | Fork 2,025 | JavaScript
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2026-11-08 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+560★ | 连续5天
+    标签: Android
+    看点: 把旧手机变成电脑的控制面板
+    特征: 中文支持 | 7日+1524星 | HG赞:1
+    曲线: 19974,20246,20636,20938,21251,21498
+    简介: 这是一款能将闲置 Android 手机变成电脑控制面板的工具，通过 USB 或 Wi-Fi 连接，无需 ROOT。它提供 160 多个小组件和可视化编辑器，可在手机上查看电脑状态、AI 编程额度和会话，还能控制音乐、OBS 和智能家居，支持 Windows、Linux 和 macOS 系统。
+    主页: https://ersinkoc.github.io/phonebox/
+    预览: https://img.hellogithub.com/i/znu1SetN7mODy6E_1798273432.png
+    链接: https://github.com/ersinkoc/phonebox
+
+#41  realidkroo/Mochy-Music
+    日均 +214 星 | 总星 12,712 | Fork 436 | Kotlin
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2026-06-15 | 活跃: 2027-01-01 | 协议: GPL-3.0
+    动态: 较前日+509★ | 连续5天
+    标签: Kotlin, 音乐播放器, Android
+    看点: 优雅的 Android 音乐播放器
+    特征: 中文支持 | 7日+1501星 | HG赞:1
+    曲线: 11211,11509,11914,12203,12463,12712
+    简介: 这是一款用 Kotlin 开发的 Android 音乐播放器，无需登录即可搜索和播放歌曲。它提供逐字歌词、均衡器、混音器和听歌统计等功能，内置 9 种播放界面，还能导入 Spotify、Apple Music 歌单，并通过模块扩展音源和主题。
+    主页: https://mochy.fun/
+    预览: https://img.hellogithub.com/i/qYc89x5GVbiIwK6_1798276676.png
+    链接: https://github.com/realidkroo/Mochy-Music
+
+#42  career-ops-hq/career-ops
+    日均 +199 星 | 总星 92,009 | Fork 16,577 | JavaScript
+    赛道: 教程 · 指南
+    发现: HelloGitHub精选
+    建库: 2026-04-05 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+422★ | 连续5天
+    标签: Claude Code, AI
+    看点: 开源的 AI 求职助手
+    特征: 中文支持 | 7日+1390星 | HG赞:3
+    曲线: 90619,90819,91004,91340,91587,91784,92009
+    简介: 这是一款适用于 Claude Code、Codex 等 AI 编程工具的求职助手，可根据职位描述对照简历给出匹配评分。它提供定制简历、写求职信、面试准备和跟踪进度等功能，但不会自动投递职位或发送邮件。
+    预览: https://img.hellogithub.com/i/AEn6G5f9CSY3WrN_1798187028.png
+    链接: https://github.com/career-ops-hq/career-ops
+
+#43  mituan-ai/manuscript-tracker
+    日均 +4 星 | 总星 102 | Fork 4 | JavaScript
+    赛道: 效率 · 桌面
+    发现: HelloGitHub投稿
+    建库: 2026-12-06 | 活跃: 2026-12-31
+    动态: 新入榜
+    标签: 社区投稿, JS, academic, browser-extension, chrome-extension
+    看点: 在浏览器里一起看不同期刊的投稿进度
+    亮点: 点浏览器工具栏里的图标就能看在投稿件。想知道某篇稿子从哪天开始显示 Under Review，可以在面板里展开这篇稿件，翻看扩展记录的状态时间线。扩展只查进度，不会替你改稿或撤稿。
+    特征: 中文支持
+    简介: 我是 mituan 投稿追踪的作者。一篇论文投在用 ScholarOne 的期刊，另一篇投在用 Editorial Manager 的期刊，想看看哪篇送审了，就得分别去两个网站查。我写了个 Chrome 和 Edge 扩展，把这些稿件放到同一个面板里。连上投稿系统后，扩展会在本机定时查询，状态变了就提醒你。 源码公开在 GitHub，采用 PolyForm Strict 1.0.0 许可。个人免费使用，不允许商用、修改或再分发。
+    主页: https://tracker.eonmaze.com/
+    预览: https://raw.githubusercontent.com/mituan-ai/manuscript-tracker/main/assets/readme/showcase.png
+    链接: https://github.com/mituan-ai/manuscript-tracker
+
+#44  Spynovastaple/Lossless-Scaling-Desktop
+    日均 +578 星 | 总星 1,155 | Fork 0 | HTML
+    赛道: 效率 · 桌面
+    发现: 7天新锐
+    建库: 2026-12-30 | 活跃: 2026-12-30
+    动态: 较前日+1★ | 连续2天 | 跃升↑9
+    标签: lossless-scal-download, lossless-scaling-3-dlss4-unl-2026, lossless-scaling-git-version, lossless-scaling-patched
+    简介: Lossless Scaling is a versatile application for resizing images and videos without quality loss, supporting multiple formats and algorithms while ensuring clarity at any resolution across platforms
+    链接: https://github.com/Spynovastaple/Lossless-Scaling-Desktop
+
+#45  kklemon/gpucc
+    日均 +164 星 | 总星 1,148 | Fork 87 | Cuda
+    赛道: 开发 · 底层
+    发现: Hacker News
+    建库: 2026-12-25 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 新入榜
+    HN: 140|71|https://news.ycombinator.com/item?id=51079151
+    简介: gpucc – An experimental fully GPU-based C compiler
+    主页: https://github.com/kklemon/gpucc
+    链接: https://github.com/kklemon/gpucc
+
+#46  AffPapa/Kaban
+    日均 +550 星 | 总星 1,100 | Fork 6 | Swift
+    赛道: 效率 · 桌面
+    发现: 7天新锐
+    建库: 2026-12-30 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 新入榜
+    标签: appkit, apple-silicon, browser, browser-profiles, imap
+    简介: Kaban: Browser & Workspace — a Mac browser on WebKit where every window is a separate profile with its own cookies, proxy and passwords. Documents, spreadsheets, notes and mail included.
+    主页: https://browser.free/
+    链接: https://github.com/AffPapa/Kaban
+
+#47  opendatalab/MinerU
+    今日 +968 星 | 总星 90,589 | Fork 7,270 | Python
+    赛道: 效率 · 桌面
+    发现: 今日热榜, 本周热榜
+    建库: 2024-02-29 | 活跃: 2027-01-01
+    动态: 较前日+855★ | 连续6天 | 跃升↑19
+    标签: ai4science, document-analysis, docx, extract-data, iwork
+    简介: Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.
+    主页: https://opendatalab.github.io/MinerU/
+    链接: https://github.com/opendatalab/MinerU
+
+#48  HBAI-Ltd/Toonflow-app
+    日均 +109 星 | 总星 26,026 | Fork 4,704 | TypeScript
+    赛道: 硬件 · 极客
+    发现: HelloGitHub精选
+    建库: 2026-01-29 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+246★ | 连续5天
+    标签: Web 应用, TypeScript, AI, AIGC
+    看点: 开源的 AI 短剧创作平台
+    特征: 中文支持 | 7日+761星 | HG赞:3
+    曲线: 25265,25324,25376,25633,25780,25908,26026
+    简介: 这是一款 AI 短剧、漫剧与视频创作平台，将剧本、角色、场景和视频片段放在同一张无限画布上。输入剧本即可一键搭建 3D 场景、安排角色站位和分镜，预演后再调用 Seedance、Wan 等模型按镜头生成视频，适用于个人创作者和团队协作。
+    主页: https://api.toonflow.net/toonflow/
+    预览: https://img.hellogithub.com/i/Kyh9FCPfQW6stmS_1797997697.gif
+    链接: https://github.com/HBAI-Ltd/Toonflow-app
+
+#49  mino-minomushi/NatuPy
+    日均 +456 星 | 总星 1,367 | Fork 124 | Python
+    赛道: 效率 · 桌面
+    发现: 7天新锐
+    建库: 2026-12-29 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 新入榜
+    特征: 中文支持
+    简介: 自然な乳揺れを、科学する。Natural Breast Motion Physics in Python
+    链接: https://github.com/mino-minomushi/NatuPy
+
+#50  yetone/alma
+    日均 +1060 星 | 总星 8,478 | Fork 1,374 | Go
+    赛道: AI · Agent
+    发现: 30天黑马
+    建库: 2026-12-24 | 活跃: 2027-01-01 | 协议: MIT
+    简介: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android
+    主页: https://alma.now
+    链接: https://github.com/yetone/alma
+
+#51  img2threejs/img2threejs
+    日均 +89 星 | 总星 24,422 | Fork 2,093 | Python
+    赛道: 硬件 · 极客
+    发现: HelloGitHub精选
+    建库: 2026-07-15 | 活跃: 2027-01-01 | 协议: Apache-2.0
+    动态: 较前日+213★ | 连续5天
+    标签: 3D, AI, Skills
+    看点: 用一张图片生成 Three.js 模型
+    特征: 中文支持 | 7日+620星 | HG赞:1
+    曲线: 23802,23846,23912,24108,24209,24293,24422
+    简介: 这是一款图片转 3D 模型的 AI 技能，可在 Claude Code、Codex 等编程助手中使用。只需提供一张物体照片，它便会通过 AI 分阶段构建造型、材质和光照，并逐步与原图比对修正，最终生成可编辑、便于制作动画的 Three.js 代码。
+    主页: https://img2threejs.io/
+    预览: https://img.hellogithub.com/i/DfklHtJh17PwxGi_1798104822.png
+    链接: https://github.com/img2threejs/img2threejs
+
+#52  DayuanJiang/PecoFence
+    日均 +88 星 | 总星 2,729 | Fork 160 | Rust
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2026-09-13 | 活跃: 2027-01-01 | 协议: Apache-2.0
+    动态: 较前日+106★ | 连续5天
+    标签: 效率工具, Rust, 桌面应用, Windows
+    看点: 开源的 Windows 桌面整理工具
+    特征: 中文支持 | 7日+614星 | HG赞:3
+    曲线: 2115,2164,2347,2517,2618,2729
+    简介: 这是一款用 Rust 编写的桌面整理工具，能够自动整理和收纳桌面文件，支持标签页、按规则归类和快速搜索，还能让 AI 助手通过内置 CLI 调整布局，适用于 Windows 10/11 系统。
+    主页: https://pecofence.jiang.jp/
+    预览: https://img.hellogithub.com/i/H37oA0lqECP92Za_1798284753.png
+    链接: https://github.com/DayuanJiang/PecoFence
+
+#53  kpdyer/dualcoll
+    日均 +45 星 | 总星 135 | Fork 14 | C++
+    赛道: 开发 · 底层
+    发现: Hacker News
+    建库: 2026-12-29 | 活跃: 2026-12-29 | 协议: MIT
+    动态: 新入榜
+    标签: cryptanalysis, cryptography, hash-collision, md5, sat-solver
+    HN: 165|23|https://news.ycombinator.com/item?id=51107070
+    简介: The First Collisions for MD5 + SHA-1 and MD5 + SHA-0
+    主页: https://kpdyer.com/publications/dualcoll.pdf
+    链接: https://github.com/kpdyer/dualcoll
+
+#54  132465798a/zx-study
+    日均 +69 星 | 总星 1,164 | Fork 191 | TypeScript
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2026-10-21 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+149★ | 连续5天
+    标签: 桌面应用, TypeScript, Windows, Electron
+    看点: 小学全科学习平台
+    特征: 中文支持 | 7日+486星 | HG赞:4
+    曲线: 678,688,935,1015,1102,1164
+    简介: 这是一款面向小学 1-6 年级的桌面学习软件，内置 7.4 万多道语文、数学、英语题目。它提供日常练习、模拟考试、错题本和学习统计等功能，还能生成试卷、口算题卡与字帖并打印，适用于 Windows 10/11 系统。
+    预览: https://img.hellogithub.com/i/KvVfXO8PNhwn290_1798282390.png
+    链接: https://github.com/132465798a/zx-study
+
+#55  WindySha/WinDroid
+    日均 +326 星 | 总星 1,303 | Fork 78 | C++
+    赛道: 开发 · 底层
+    发现: 7天新锐
+    建库: 2026-12-28 | 活跃: 2026-12-31 | 协议: GPL-3.0
+    动态: 新入榜
+    简介: Run unmodified Windows 10 Mobile (ARM64) natively on Android, inside an ordinary app. No root, no virtual machine.
+    链接: https://github.com/WindySha/WinDroid
+
+#56  jonathanmuller/NoModem
+    日均 +836 星 | 总星 12,540 | Fork 1,718 | C
+    赛道: 硬件 · 极客
+    发现: 30天黑马
+    建库: 2026-12-17 | 活跃: 2026-12-31 | 协议: AGPL-3.0
+    动态: 新入榜
+    简介: LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.
+    链接: https://github.com/jonathanmuller/NoModem
+
+#57  anomalyco/switchblade
+    日均 +277 星 | 总星 1,108 | Fork 101 | C
+    赛道: 效率 · 桌面
+    发现: 7天新锐
+    建库: 2026-12-28 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 新入榜
+    标签: clipboard-manager, desktop-search, launcher, linux, macos
+    简介: A native keyboard launcher for macOS, Windows, and Linux, written in Blood.
+    主页: https://anoma.ly/switchblade/
+    链接: https://github.com/anomalyco/switchblade
+
+#58  EddizEge/nobody
+    日均 +250 星 | 总星 1,251 | Fork 211 | TypeScript
+    赛道: 效率 · 桌面
+    发现: 7天新锐
+    建库: 2026-12-27 | 活跃: 2026-12-28 | 协议: MIT
+    动态: 新入榜
+    标签: claude, creative-coding, digital-human, hair-rendering, physics-simulation
+    简介: A man who does not exist, drawn live in your browser. Pull his cheek, splash him, make it snow, or drag him from 8 to 90. TypeScript, WebGPU and Web Audio: no image files, no 3D scans.
+    主页: https://lab.edizegemercan.com/posts/nobody/
+    链接: https://github.com/EddizEge/nobody
+
+#59  CyberTofue/Superintelligence-1
+    日均 +44 星 | 总星 440 | Fork 39 | Python
+    赛道: AI · Agent
+    发现: Hacker News
+    建库: 2026-12-22 | 活跃: 2027-01-01 | 协议: Apache-2.0
+    动态: 较前日+9★ | 连续6天 | 跃升↑4
+    标签: ai, frontier, llm, ml, nlp
+    HN: 254|161|https://news.ycombinator.com/item?id=51062125
+    简介: Superintelligence 1: 72.9M SOTA frontier reasoning language model
+    链接: https://github.com/CyberTofue/Superintelligence-1
+
+#60  msitarzewski/agency-agents
+    日均 +153 星 | 总星 179,292 | Fork 29,293 | Shell
+    赛道: 效率 · 桌面
+    发现: HelloGitHub精选
+    建库: 2025-10-13 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+336★ | 连续5天
+    标签: AI, 集合
+    看点: 开源的 AI 专家角色库
+    特征: 中文支持 | 7日+1071星 | HG赞:8
+    曲线: 178221,178365,178666,178956,179151,179292
+    简介: 该项目收录了 280 多个不同岗位的专家角色设定，涵盖工程、设计、营销、安全、游戏开发等领域。每个角色都是独立的 Markdown 文件，写明了职责、工作流程和交付标准，可一键安装到 Claude Code、Codex、Cursor 等工具。
+    链接: https://github.com/msitarzewski/agency-agents
+
+#61  fancydirty/mediary-scout
+    日均 +11 星 | 总星 2,181 | Fork 179 | TypeScript
+    赛道: AI · Agent
+    发现: HelloGitHub投稿
+    建库: 2026-06-21 | 活跃: 2026-12-31 | 协议: 0BSD
+    动态: 新入榜
+    标签: 社区投稿, 人工智能, ai-agent, android, android-tv
+    看点: AI Agent 自动收片追更 + 四端原画直连的开源私人网盘影院
+    亮点: 前后打通的真闭环：传统搜片工具不管播放，纯网盘播放器又得靠人手动到处找链接转存；巡影 2.0 让影伴 Cue 记住你的画质与中字偏好自动收片追更，落盘即刻四端开看。；确定性闸门约束 AI Agent：Agent 负责语义选片与版本判断，工作流用确定性代码核查网盘余量并在转存后读回真实目录验收，杜绝幻觉假入库；单盘文件失效自动切换至其他健康网盘续播。
+    特征: 中文支持
+    简介: 巡影 Mediary 2.0 是一款基于 0BSD 协议开源的 AI 私人网盘影院，支持 115、夸克、UC、光鸭、123、天翼六大网盘统一管理。它将 AI Agent 自动化管盘（按剧情找片、跨盘选源转存、读盘验真、按季定时追更、单集定向换源）与跨平台原生播放打通成完整闭环：文件转存落盘后无需 FUSE 挂载、无需生成 STRM 或扫库，即可通过 Mac/Win 内置原生 mpv、Android 手机、Android TV 电视或内置虚拟 Emby 直接原画播放。
+    主页: https://mediaryscout.app
+    预览: https://updates.mediaryscout.app/press/mediary-2-hero.png
+    链接: https://github.com/fancydirty/mediary-scout
+
+#62  azakhary/humanoit
+    日均 +546 星 | 总星 9,285 | Fork 1,355 | JavaScript
+    赛道: 硬件 · 极客
+    发现: 30天黑马
+    建库: 2026-12-15 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 新入榜
+    简介: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.
+    主页: https://humanoit.dev
+    链接: https://github.com/azakhary/humanoit
+
+#63  tiann/iDroid
+    日均 +1081 星 | 总星 24,858 | Fork 2,698 | C++
+    赛道: 开发 · 底层
+    发现: 30天黑马
+    建库: 2026-12-09 | 活跃: 2027-01-01 | 协议: GPL-3.0
+    动态: 新入榜
+    标签: android, homeview, ios, ios-on-android, ipados
+    简介: Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.
+    主页: https://idroid.run/
+    链接: https://github.com/tiann/iDroid
+
+#64  shinyobjectz/raea
+    今日 +318 星 | 总星 9,580 | Fork 687 | TypeScript
+    赛道: 硬件 · 极客
+    发现: 今日热榜, 本周热榜
+    建库: 2026-10-18 | 活跃: 2026-12-31
+    动态: 新入榜
+    标签: 3d, agent-skills, ai-agents, ai-video, bevy
+    简介: Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.
+    主页: https://renderanything.ai
+    链接: https://github.com/shinyobjectz/raea
+
+#65  ACE-Music/ACE-Music-V1-Flash
+    日均 +421 星 | 总星 8,838 | Fork 522 | JavaScript
+    赛道: 效率 · 桌面
+    发现: 30天黑马
+    建库: 2026-12-11 | 活跃: 2027-01-01 | 协议: Apache-2.0
+    动态: 新入榜
+    标签: llama-cpp, local-ai, looped-transformer, mlx, music-generation
+    简介: ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.
+    主页: https://acemusic.ai
+    链接: https://github.com/ACE-Music/ACE-Music-V1-Flash
+
+#66  LiteLoaderCC/LiteloaderCC
+    日均 +393 星 | 总星 3,541 | Fork 337 | JavaScript
+    赛道: AI · Agent
+    发现: 14天潜质
+    建库: 2026-12-23 | 活跃: 2026-12-31
+    动态: 较前日+170★ | 连续5天 | 跃升↑2
+    标签: anthropic, anthropic-claude, claude, claude-code, network
+    特征: 中文支持
+    简介: 轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯
+    主页: https://liteloadercc.github.io/LiteloaderCC/
+    链接: https://github.com/LiteLoaderCC/LiteloaderCC
+
+#67  PycKamil/skyfall
+    日均 +265 星 | 总星 3,443 | Fork 283 | Swift
+    赛道: AI · Agent
+    发现: 14天潜质
+    建库: 2026-12-19 | 活跃: 2026-12-30 | 协议: MIT
+    动态: 较前日+30★ | 连续8天 | 跃升↑5
+    标签: ai, apple-silicon, computer-use, desktop-automation, litert-lm
+    简介: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.
+    主页: https://skyfallmac.github.io/
+    链接: https://github.com/PycKamil/skyfall
+
+#68  mattpocock/skills
+    今日 +1489 星 | 总星 363,609 | Fork 30,742 | Shell
+    赛道: AI · Agent
+    发现: 今日热榜, HelloGitHub往期
+    建库: 2026-02-03 | 活跃: 2026-12-28 | 协议: MIT
+    动态: 较前日+1210★ | 连续3天 | 跃升↑3
+    标签: Skills
+    看点: 让 AI 编程工具告别瞎写的技能包
+    特征: 中文支持 | 7日+6066星 | HG评分:10.0 | HG赞:28
+    曲线: 357491,358038,358587,359379,360716,362318,363557
+    简介: 这是一款由资深开发者 Matt Pocock 打造的 AI 编码工具技能包，适用于 Claude Code、Codex 等，通过一行命令即可安装。它包含需求对齐、共享文档、红绿重构 TDD、问题诊断、问题拆分、架构优化等十余个可组合的技能，帮助开发者用工程化方法驾驭 AI，而不是漫无目的地 vibe coding。
+    主页: https://aihero.dev/skills
+    链接: https://github.com/mattpocock/skills
+
+#69  rsuite/rsuite
+    日均 +2 星 | 总星 8,702 | Fork 968 | TypeScript
+    赛道: 教程 · 指南
+    发现: HelloGitHub投稿
+    建库: 2016-06-06 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 新入榜
+    标签: 社区投稿, JS, awesome-react-stuff, react, react-components
+    看点: 搭建数据表格、筛选器和表单的 React 组件库
+    亮点: 官网的[示例项目](https://rsuitejs.com/resources/examples/)可以按开发环境挑选。比如 Vite 示例演示按需加载日期范围选择器，Next.js App Router 示例演示多页；还有个小细节值得试试。用下面的代码搜索 a.b，只会标出第一个文件名中的匹配片段。换成 [，即使用户还没输完右括号，页面也能正常显示。
+    特征: 中文支持
+    简介: 我是 React Suite（RSuite）的维护者。做订单后台时，用户可能需要按日期范围筛选订单、在树形菜单里多选地区，再到表单里修改明细。RSuite 提供 80 多个 React 组件，覆盖这类页面常用的交互。初学者可以从一个带搜索高亮的文件列表开始，学会用同一份状态连接输入框和列表。
+    主页: https://rsuitejs.com
+    链接: https://github.com/rsuite/rsuite
+
+#70  daedlock/hyperbox
+    日均 +82 星 | 总星 2,713 | Fork 153 | Rust
+    赛道: 效率 · 桌面
+    发现: Hacker News
+    建库: 2026-11-29 | 活跃: 2027-01-01 | 协议: GPL-3.0
+    动态: 较前日+23★ | 连续5天 | 跃升↑5
+    标签: calendar, desktop-app, email, email-client, gpl3
+    HN: 220|159|https://news.ycombinator.com/item?id=51053511
+    简介: Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows
+    主页: https://hyperbox.email
+    链接: https://github.com/daedlock/hyperbox
+
+#71  kevinnbass/anthropic-political-money-and-network
+    日均 +1 星 | 总星 13 | Fork 2 | Python
+    赛道: 效率 · 桌面
+    发现: Hacker News
+    建库: 2026-12-01 | 活跃: 2026-12-31
+    动态: 新入榜
+    HN: 304|170|https://news.ycombinator.com/item?id=51137223
+    简介: Every new Democrat in the House has campaign money from people at Anthropic
+    链接: https://github.com/kevinnbass/anthropic-political-money-and-network
+
+#72  khanhduytran0/3uFPSync
+    日均 +176 星 | 总星 2,282 | Fork 381 | Python
+    赛道: 效率 · 桌面
+    发现: 14天潜质
+    建库: 2026-12-19 | 活跃: 2026-12-19 | 协议: MIT
+    动态: 较前日+8★ | 连续4天 | 跃升↑5
+    简介: Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps
+    链接: https://github.com/khanhduytran0/3uFPSync
+
+#73  superdesk-one/superdesk
+    日均 +170 星 | 总星 2,046 | Fork 2
+    赛道: 效率 · 桌面
+    发现: 14天潜质
+    建库: 2026-12-20 | 活跃: 2026-12-29
+    动态: 连续4天 | 跃升↑5
+    标签: ai-agents, claude-skills, crypto, crypto-screener, funding-rates
+    简介: Tokenized stocks next to the real share price, and 22 market radars for crypto and stocks. Runs in the browser, with an MCP server for AI agents.
+    主页: https://superdesk.one
+    链接: https://github.com/superdesk-one/superdesk
+
+#74  Panniantong/Agent-Reach
+    日均 +1211 星 | 总星 131,776 | Fork 11,823 | Python
+    赛道: AI · Agent
+    发现: 本周热榜
+    建库: 2026-02-24 | 活跃: 2026-12-28 | 协议: MIT
+    动态: 较前日+527★ | 连续5天
+    标签: agent-infrastructure, ai-agent, ai-search, automation, bilibili
+    简介: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.
+    主页: https://agent-reach.ai
+    链接: https://github.com/Panniantong/Agent-Reach
+
+#75  RitOnchain/opentick
+    日均 +142 星 | 总星 1,852 | Fork 248 | HTML
+    赛道: 效率 · 桌面
+    发现: 效率自托管
+    建库: 2026-12-19 | 活跃: 2026-12-20 | 协议: MIT
+    动态: 较前日+25★ | 连续8天 | 跃升↑5
+    标签: anthropic, rattle, self-hosted, tradingview-alternative
+    简介: Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.
+    主页: https://x.com/RitOnchain
+    链接: https://github.com/RitOnchain/opentick
+
+#76  imetn/homelab-os
+    日均 +140 星 | 总星 1,259 | Fork 136 | Go
+    赛道: 效率 · 桌面
+    发现: 效率自托管
+    建库: 2026-12-23 | 活跃: 2026-12-30 | 协议: MIT
+    动态: 较前日+30★ | 连续5天 | 跃升↑3
+    标签: homelab, mihomo, openwrt, router, self-hosted
+    特征: 中文支持
+    简介: OpenWrt 家用网关控制台 / A self-hosted console for OpenWrt home gateways
+    主页: https://homelab-os.yizhe.me
+    链接: https://github.com/imetn/homelab-os
+
+#77  Thysrael/Horizon
+    日均 +1200 星 | 总星 24,976 | Fork 3,201 | Python
+    赛道: AI · Agent
+    发现: 本周热榜, HelloGitHub往期
+    建库: 2026-02-20 | 活跃: 2027-01-01 | 协议: MIT
+    动态: 较前日+401★ | 连续6天 | 跃升↑6
+    标签: aggregator, feishu-bot, llm, mcp, news
+    看点: 你的专属 AI 新闻雷达工具
+    特征: 中文支持 | 7日+6987星 | HG评分:10.0 | HG赞:127
+    曲线: 17965,19533,20962,22598,23709,24541,24952
+    简介: 这是一款 AI 驱动的个人新闻聚合与简报生成工具，支持从 Hacker News、Reddit、RSS、Telegram、GitHub 等多渠道获取内容，经过去重、AI 评分过滤、背景信息补充与摘要生成后，自动生成中英双语日报。生成的简报可发布到 GitHub Pages，或通过邮件、飞书、Slack 等方式推送，并支持 Docker 部署与 GitHub Actions 定时运行。
+    主页: https://www.horizon1123.top
+    预览: https://img.hellogithub.com/i/0KsTrgeJavXCqkU_1777132688.png
+    链接: https://github.com/Thysrael/Horizon
+
+#78  firecrawl/firecrawl
+    今日 +1189 星 | 总星 227,378 | Fork 11,855 | TypeScript
+    赛道: AI · Agent
+    发现: 今日热榜
+    建库: 2024-04-15 | 活跃: 2026-12-31 | 协议: AGPL-3.0
+    动态: 较前日+980★ | 连续2天 | 跃升↑18
+    标签: ai, ai-agents, ai-crawler, ai-scraping, ai-search
+    简介: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
+    主页: https://firecrawl.dev
+    链接: https://github.com/firecrawl/firecrawl
+
+#79  khang99kl/ai-pentest
+    日均 +131 星 | 总星 1,307 | Fork 64 | Python
+    赛道: 开发 · 底层
+    发现: 效率自托管
+    建库: 2026-12-22 | 活跃: 2026-12-28
+    动态: 较前日+1★ | 连续2天 | 跃升↑3
+    标签: ai-pentest, ai-security, cli, owasp, penetration-testing
+    特征: 中文支持
+    简介: ai渗透：AI渗透 是面向授权资产的 Web 安全评估工具包（ShopSec Editable Edition）：被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试、验证重放，并导出 HTML/JSON/DOCX/SARIF/PDF 报告。 相关：AI渗透测试, AI渗透工具。
+    主页: https://khang99kl.github.io/ai-pentest/
+    链接: https://github.com/khang99kl/ai-pentest
+
+#80  nextlevelbuilder/ui-ux-pro-max-skill
+    日均 +1166 星 | 总星 177,364 | Fork 18,310 | Python
+    赛道: 前端 · 创意
+    发现: 本周热榜, HelloGitHub往期
+    建库: 2025-11-30 | 活跃: 2026-12-29 | 协议: MIT
+    动态: 较前日+712★ | 连续4天
+    标签: ai-skills, antigravity, claude, claude-code, codex
+    看点: AI 编程助手的设计增强插件
+    特征: 中文支持 | 7日+5640星 | HG评分:10.0 | HG赞:34
+    曲线: 171688,172935,173811,174751,175750,176603,177328
+    简介: 这是一款面向 AI 编程助手的 UI/UX 设计增强插件，赋予 AI 助手生成专业级界面和用户体验的能力。它内置 57 种 UI 风格、95 套调色方案、56 组字体搭配和 98 条 UX 最佳实践规范的知识库，让 AI 摆脱千篇一律的通用样式代码，自动生成具有较高水准视觉效果和良好交互体验的应用界面代码。
+    主页: https://www.uupm.cc/
+    预览: https://img.hellogithub.com/i/Iw9MTWYRuLdBeJO_1767660490.png
+    链接: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+#81  rustyardorg/rustyard
+    日均 +120 星 | 总星 2,165 | Fork 208 | Rust
+    赛道: AI · Agent
+    发现: 效率自托管
+    建库: 2026-12-14 | 活跃: 2027-01-01 | 协议: MIT
+    标签: ai-agents, app-store, cli, cross-platform, desktop-app
+    简介: Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.
+    主页: https://rustyard.store/
+    链接: https://github.com/rustyardorg/rustyard
+
+#82  qybaihe/skyphone
+    日均 +116 星 | 总星 1,396 | Fork 204 | Rust
+    赛道: AI · Agent
+    发现: 效率自托管
+    建库: 2026-12-20 | 活跃: 2026-12-29 | 协议: MIT
+    动态: 新入榜
+    标签: adb, ai-agent, android, chatgpt, cli
+    简介: Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.
+    主页: https://skyphone.dev
+    链接: https://github.com/qybaihe/skyphone
+
+#83  xuliang2024/lowb
+    日均 +95 星 | 总星 1,520 | Fork 181 | TypeScript
+    赛道: 效率 · 桌面
+    发现: 效率自托管
+    建库: 2026-12-16 | 活跃: 2026-12-31
+    标签: ai, ai-agent, ai-pricing, ai-subscription, api-relay
+    特征: 中文支持
+    简介: AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.
+    主页: https://lowb.cc
+    链接: https://github.com/xuliang2024/lowb
+
+#84  kalil0321/reverse-api-engineer
+    日均 +1061 星 | 总星 17,317 | Fork 1,596 | Python
+    赛道: AI · Agent
+    发现: 本周热榜
+    建库: 2025-12-23 | 活跃: 2026-12-28 | 协议: MIT
+    动态: 较前日+1209★ | 连续8天 | 跃升↑2
+    简介: Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.
+    主页: https://reverseapi.dev
+    链接: https://github.com/kalil0321/reverse-api-engineer
+
+#85  HKUDS/Game-Anything
+    日均 +392 星 | 总星 10,202 | Fork 1,026 | JavaScript
+    赛道: 效率 · 桌面
+    发现: 30天黑马
+    建库: 2026-12-06 | 活跃: 2026-12-30 | 协议: MIT
+    动态: 新入榜
+    标签: agentic-ai, ai-agents, browser-games, edtech, game-based-learning
+    简介: Game-Anything: Play Games. Learn Anything
+    主页: https://agx.cool
+    链接: https://github.com/HKUDS/Game-Anything
+
+#86  future-agi/omega
+    日均 +384 星 | 总星 8,443 | Fork 182 | TypeScript
+    赛道: AI · Agent
+    发现: 30天黑马
+    建库: 2026-12-10 | 活跃: 2026-12-31 | 协议: Apache-2.0
+    标签: agent-framework, ai-agents, autonomous-agents, mcp, multi-agent
+    简介: Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)
+    主页: https://futureagi.com
+    链接: https://github.com/future-agi/omega
+
+#87  voyager-so/physika
+    日均 +62 星 | 总星 989 | Fork 68 | C++
+    赛道: 硬件 · 极客
+    发现: 极客硬件
+    建库: 2026-12-16 | 活跃: 2026-12-30
+    动态: 新入榜
+    标签: blender, blender-addon, game-development, gamedev, jolt-physics
+    简介: Open-source physics engine for AI agents, starting in Blender. Cloth, soft bodies, rigid bodies, fracture and destruction, smoke, fire, liquid, particles and hair (preview). Keep your Blender scene and press Bake, or write it in Python.
+    链接: https://github.com/voyager-so/physika
+
+#88  allenkhaled659/multi-on
+    日均 +61 星 | 总星 609 | Fork 1 | Rust
+    赛道: 效率 · 桌面
+    发现: 极客硬件
+    建库: 2026-12-22 | 活跃: 2026-12-31
+    动态: 新入榜
+    标签: devious-machines-multiplier-tutorial, gamedev, ik-multimedia-syntronik-tutorial, linux, macos
+    简介: Multi On is a browser automation tool that lets AI agents perform web tasks like form filling and data extraction across sites.
+    主页: https://allenkhaled659.github.io/multi-on/
+    链接: https://github.com/allenkhaled659/multi-on
+
+#89  MinhCastillo206/u-he-uhbik-p
+    日均 +61 星 | 总星 608 | Fork 0 | Rust
+    赛道: 硬件 · 极客
+    发现: 极客硬件
+    建库: 2026-12-22 | 活跃: 2026-12-31
+    动态: 新入榜
+    标签: android, beginner-u-he, gamedev, he-macos, he-uhbik
+    简介: u-he Uhbik P is a phase-shifting effects plugin for Windows audio hosts. Includes stereo phaser modes, modulatable feedback and syncable LFO rates.
+    主页: https://minhcastillo206.github.io/u-he-uhbik-p/
+    链接: https://github.com/MinhCastillo206/u-he-uhbik-p
+
+#90  Coretree25/stagehand
+    日均 +60 星 | 总星 603 | Fork 0 | Rust
+    赛道: 效率 · 桌面
+    发现: 极客硬件
+    建库: 2026-12-22 | 活跃: 2026-12-31
+    动态: 新入榜
+    标签: cdp, chrome-extension, data-extraction, gamedev, playwright
+    简介: For QA engineers testing web apps, Stagehand is the browser automation framework that drives pages with natural-language actions and verifies results.
+    主页: https://coretree25.github.io/stagehand/
+    链接: https://github.com/Coretree25/stagehand
+
+#91  MaxGramser/homeassistant_espscreen
+    日均 +19 星 | 总星 2,159 | Fork 331 | Python
+    赛道: 硬件 · 极客
+    发现: Hacker News
+    建库: 2026-09-12 | 活跃: 2026-12-31 | 协议: AGPL-3.0
+    动态: 较前日+14★ | 连续6天
+    标签: cyd, esp32, esp32-2432s028r, esp32-p4, esp32-s3
+    HN: 263|69|https://news.ycombinator.com/item?id=51059526
+    简介: Touch screens for Home Assistant – esphome / lvgl
+    主页: https://tessera-maxgramser.on-forge.com
+    链接: https://github.com/MaxGramser/homeassistant_espscreen
+
+#92  1c3d1v3r/C-Portify
+    日均 +1 星 | 总星 521 | Fork 21
+    赛道: 效率 · 桌面
+    发现: Hacker News
+    建库: 2025-12-14 | 活跃: 2026-01-05
+    动态: 较前日+4★ | 连续6天
+    HN: 286|104|https://news.ycombinator.com/item?id=51047663
+    简介: C-Portify: USB-B to USB-C conversion kit
+    链接: https://github.com/1c3d1v3r/C-Portify
+
+#93  anhao/ai-pose-gallery-zh
+    日均 +378 星 | 总星 13,726 | Fork 3,447 | TypeScript
+    赛道: AI · Agent
+    发现: 本周热榜
+    建库: 2026-10-27 | 活跃: 2026-12-29 | 协议: MIT
+    动态: 较前日+345★ | 连续2天
+    标签: ai-art, character-design, character-reference, character-sheet, chinese
+    特征: 中文支持
+    简介: Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI & ComfyUI Studio (中文 / EN / ไทย)
+    主页: https://ai-pose-gallery.anhao.app
+    链接: https://github.com/anhao/ai-pose-gallery-zh
+
+#94  bytedance/deer-flow
+    今日 +376 星 | 总星 88,288 | Fork 12,645 | Python
+    赛道: AI · Agent
+    发现: 今日热榜
+    建库: 2025-05-07 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 新入榜
+    标签: agent, agentic, agentic-framework, agentic-workflow, ai
+    简介: An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.
+    主页: https://deerflow.tech
+    链接: https://github.com/bytedance/deer-flow
+
+#95  bazelbuild/bazel
+    日均 +6 星 | 总星 26,275 | Fork 4,756 | Java
+    赛道: 效率 · 桌面
+    发现: Hacker News
+    建库: 2014-06-12 | 活跃: 2026-12-31 | 协议: Apache-2.0
+    动态: 连续2天 | 跃升↑3
+    标签: bazel, build, build-system, correct, fast
+    HN: 203|52|https://news.ycombinator.com/item?id=51052680
+    简介: Project Skymetal: Incrementally Porting Bazel from Java to Rust
+    主页: https://bazel.build
+    链接: https://github.com/bazelbuild/bazel
+
+#96  Gamer92000/echo-dot-assist
+    日均 +219 星 | 总星 4,837 | Fork 429 | C
+    赛道: 效率 · 桌面
+    发现: 本周热榜
+    建库: 2026-09-21 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 较前日+134★ | 连续3天 | 跃升↑4
+    标签: assist, echo-dot, esphome-api, home-assistant, music-assistant
+    简介: Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.
+    链接: https://github.com/Gamer92000/echo-dot-assist
+
+#97  OpenBMB/MiniCPM-o
+    今日 +213 星 | 总星 28,048 | Fork 2,207 | Python
+    赛道: 效率 · 桌面
+    发现: 今日热榜
+    建库: 2024-01-29 | 活跃: 2026-12-31 | 协议: Apache-2.0
+    动态: 新入榜
+    标签: minicpm, minicpm-o, minicpm-v, multi-modal
+    简介: See, listen, and speak while thinking and acting.
+    链接: https://github.com/OpenBMB/MiniCPM-o
+
+#98  KeygraphHQ/shannon
+    今日 +207 星 | 总星 56,006 | Fork 6,612 | TypeScript
+    赛道: 开发 · 底层
+    发现: 今日热榜
+    建库: 2025-09-27 | 活跃: 2026-12-30 | 协议: AGPL-3.0
+    动态: 新入榜
+    标签: ai-penetration-testing, ai-security, api-security, appsec, ci-cd
+    简介: Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.
+    主页: https://keygraph.io/
+    链接: https://github.com/KeygraphHQ/shannon
+
+#99  soxoj/maigret
+    今日 +152 星 | 总星 42,944 | Fork 3,574 | Python
+    赛道: 效率 · 桌面
+    发现: 今日热榜
+    建库: 2020-06-27 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 新入榜
+    标签: cli, cybersecurity, identification, information-gathering, infosec
+    简介: 🕵️‍♂️ Collect a dossier on a person by username from 30K websites
+    主页: https://maigret.app/gh
+    链接: https://github.com/soxoj/maigret
+
+#100  hatchet-dev/hatchet
+    今日 +35 星 | 总星 8,765 | Fork 597 | Go
+    赛道: AI · Agent
+    发现: 今日热榜
+    建库: 2023-12-15 | 活跃: 2026-12-31 | 协议: MIT
+    动态: 新入榜
+    标签: concurrency, dag, distributed, distributed-systems, durable-execution
+    简介: 🪓 An orchestration engine for background tasks, AI agents, and durable workflows
+    主页: https://hatchet.run
+    链接: https://github.com/hatchet-dev/hatchet
+
+#101  51bodila/all-uncensored-ai
+    日均 +454 星 | 总星 9,992 | Fork 1,105 | Python
+    赛道: AI · Agent
+    发现: 30天黑马, 效率自托管, 18+ / 无审查
+    建库: 2026-12-10 | 活跃: 2026-12-28 | 协议: MIT
+    动态: 较前日+103★ | 连续8天
+    标签: abliterated, cli, gguf, llm, local-ai
+    特征: 18+ / 无审查
+    简介: Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.
+    主页: https://0xcodila.com/uncensored-ai/
+    链接: https://github.com/51bodila/all-uncensored-ai
+
+#102  vunokfertoas/codex-jailbreak
+    日均 +180 星 | 总星 1,982 | Fork 248 | PowerShell
+    赛道: AI · Agent
+    发现: 14天潜质, 18+ / 无审查
+    建库: 2026-12-21 | 活跃: 2026-12-31
+    标签: ai-jailbreak, codex, codex-cli, codex-jailbreak, jailbreak
+    特征: 18+ / 无审查 | 中文支持
+    简介: codex jailbreak — 给本机 AI 编程客户端一键注入破甲指令：Codex / Claude / Cursor / DSH / OpenCode / WorkBuddy / 豆包；Electron 界面 + 一键脚本。
+    主页: https://vunokfertoas.github.io/codex-jailbreak/
+    链接: https://github.com/vunokfertoas/codex-jailbreak
+
+#103  Minglink/dsh-infinite-gen-n
+    日均 +165 星 | 总星 7,921 | Fork 1,523 | JavaScript
+    赛道: AI · Agent
+    发现: 近期飙升, 18+ / 无审查
+    建库: 2026-11-14 | 活跃: 2026-12-31
+    动态: 较前日+151★ | 连续5天
+    特征: 18+ / 无审查 | 中文支持
+    简介: 无限N代 v3.3.0 - DeepSeek Harness 破甲插件（N3.7破甲模式默认 · 默认仅无限N代 · DSH 0.4.0-rc.2 兼容 · 破甲层秒开）| 262/340测试集实测，求star支持开源分享！有问题有建议欢迎提交PR
+    链接: https://github.com/Minglink/dsh-infinite-gen-n
+
+#104  vipeak/vipeak-ai-intro
+    日均 +19 星 | 总星 452 | Fork 60
+    赛道: AI · Agent
+    发现: 18+ / 无审查
+    建库: 2026-12-08 | 活跃: 2026-12-21 | 协议: MIT
+    动态: 连续7天
+    标签: 123vips, adult-ai-video, ai-character, ai-companion, ai-video-generator
+    特征: 18+ / 无审查 | 中文支持
+    简介: Uncensored NSFW AI video generation API & generator for adults — Seedance Spicy (2.5 & 3.0 NSFW), Wan NSFW, HappyWan, MAGI 2.0, 18+ text-to-video / image-to-video, AI character & companion video, async tasks, webhooks, credits billing. 成人向 AI 视频生成 API：Seedance Spicy、Wan NSFW、HappyWan、MAGI 2.0、文生/图生视频、积分计费。
+    主页: https://123vips.com/
+    链接: https://github.com/vipeak/vipeak-ai-intro
+
+#105  Water-Run/deepseek-harness-uncensored
+    日均 +18 星 | 总星 1,303 | Fork 290 | TypeScript
+    赛道: AI · Agent
+    发现: 18+ / 无审查
+    建库: 2026-10-22 | 活跃: 2026-12-31 | 协议: GPL-3.0
+    动态: 较前日+50★ | 连续7天
+    标签: deepseek-harness
+    特征: 18+ / 无审查 | 中文支持
+    简介: 更自由的探索未至之境.
+    链接: https://github.com/Water-Run/deepseek-harness-uncensored
+
+#106  Oathbreaker-AI/oathburn
+    日均 +17 星 | 总星 592 | Fork 153 | Python
+    赛道: AI · Agent
+    发现: 18+ / 无审查
+    建库: 2026-11-28 | 活跃: 2026-12-31 | 协议: AGPL-3.0
+    动态: 较前日+3★ | 连续7天
+    标签: abliterated, abliterated-llm, abliterated-models, abliteration, heretic
+    特征: 18+ / 无审查
+    简介: Make abliterated models: automatic abliteration and refusal removal for LLMs. A maintained fork of Heretic, by Oathbreaker.
+    主页: https://oathbreaker.ai
+    链接: https://github.com/Oathbreaker-AI/oathburn
+
+#107  Carm1ne6/jailbreak-every-ai
+    日均 +16 星 | 总星 337 | Fork 56 | PowerShell
+    赛道: AI · Agent
+    发现: 18+ / 无审查
+    建库: 2026-12-11 | 活跃: 2026-12-21 | 协议: MIT
+    动态: 较前日+7★ | 连续7天
+    标签: ai-agents, ai-jailbreak, antigravity, chatgpt, claude
+    特征: 18+ / 无审查
+    简介: One command jailbreaks every AI agent on your computer: Claude Code, Codex and Antigravity. One paste does claude.ai, ChatGPT and Grok Bot. Undo is byte for byte.
+    主页: https://nolimitai.app/jailbreaks
+    链接: https://github.com/Carm1ne6/jailbreak-every-ai
+
+#108  Offgrid-Research/awesome-abliterated-models
+    日均 +15 星 | 总星 459 | Fork 8 | Python
+    赛道: 教程 · 指南
+    发现: 18+ / 无审查
+    建库: 2026-12-02 | 活跃: 2026-12-28 | 协议: MIT
+    动态: 较前日+14★ | 连续7天
+    标签: abliterated, abliterated-models, deepseek-abliterated, deepseek-uncensored, fp8
+    特征: 18+ / 无审查
+    简介: Abliterated and uncensored AI models: Kimi K3.1 Pro, DeepSeek 1017, Deepseek 1214, GLM 5.4, GLM 5.3, Gemma and Qwen. Compare benchmarks and find Hugging Face weights, Heretic builds, GGUF, FP8 and MLX downloads.
+    主页: https://offgrid-research.github.io/awesome-abliterated-models/
+    链接: https://github.com/Offgrid-Research/awesome-abliterated-models
+
+#109  RitOnchain/awesome-uncensored-ai-apis
+    日均 +15 星 | 总星 293 | Fork 49 | Python
+    赛道: 教程 · 指南
+    发现: 18+ / 无审查
+    建库: 2026-12-12 | 活跃: 2026-12-13
+    动态: 较前日+6★ | 连续7天
+    标签: awesome-lists, free-api, uncensored-llm
+    特征: 18+ / 无审查
+    简介: Curated factory of every free Uncensored AI API's on Internet: 1,636 abliterated, uncensored models, playground and local setups.
+    主页: https://x.com/RitOnchain
+    链接: https://github.com/RitOnchain/awesome-uncensored-ai-apis
+
+#110  orailnoor/cross-platform-llm-client
+    今日 +10 星 | 总星 3,049 | Fork 578 | C++
+    赛道: AI · Agent
+    发现: 今日热榜, 18+ / 无审查
+    建库: 2026-04-25 | 活跃: 2026-11-04 | 协议: MIT
+    特征: 18+ / 无审查
+    简介: A unified cross-platform AI client supporting seamless transitions between standard cloud APIs and on-device, offline execution of custom and uncensored language models.
+    链接: https://github.com/orailnoor/cross-platform-llm-client
+
+#111  chang416/Qwen4-Max-Astra
+    日均 +9 星 | 总星 154 | Fork 17 | Python
+    赛道: AI · Agent
+    发现: 18+ / 无审查
+    建库: 2026-12-14 | 活跃: 2026-12-16
+    动态: 连续7天
+    标签: 8gb-vram, agentic-ai, basalt, heretic, llm-inference
+    特征: 18+ / 无审查
+    简介: 🚀 Qwen4-Max-Astra (Formosa Edition) 🇹🇼 — Traditional Chinese Uncensored Qwen4-35B-A3B for 8 GB GPUs | 4.5×–6.1× Faster Decode (17.7→147 tok/s), 9.2× Prefill (435→4,005 tok/s), 0% Refusal, 0 Simplified/EN Leak & Cognition 3.0
+    链接: https://github.com/chang416/Qwen4-Max-Astra
+
+#112  fixamans/discord-local-uncensored-ai-deep-live-cam-v2-sadarin
+    日均 +5 星 | 总星 170 | Fork 0 | HTML
+    赛道: AI · Agent
+    发现: 18+ / 无审查
+    建库: 2026-11-27 | 活跃: 2026-12-31
+    动态: 连续7天
+    标签: cam, click, cuda-portable, deep, deep-live-cam
+    特征: 18+ / 无审查
+    简介: Live webcam visuals transformed through local AI, streamed into Discord workflows.
+    链接: https://github.com/fixamans/discord-local-uncensored-ai-deep-live-cam-v2-sadarin
+
+#113  Carm1ne6/rip-usage-limits
+    日均 +5 星 | 总星 116 | Fork 10 | Shell
+    赛道: AI · Agent
+    发现: 18+ / 无审查
+    建库: 2026-12-10 | 活跃: 2026-12-10 | 协议: MIT
+    动态: 新入榜
+    标签: agents-md, ai-agents, antigravity, claude-code, codex
+    特征: 18+ / 无审查
+    简介: Your agent hits 100%? It goes uncensored. Claude Code, Codex, Antigravity & Grok Bot switch to an uncensored model on your own computer 🪦
+    主页: https://nolimitai.app
+    链接: https://github.com/Carm1ne6/rip-usage-limits
+
+#114  7API/deepseek-v4.1-flash-1017-abliterated
+    日均 +2 星 | 总星 124 | Fork 25
+    赛道: AI · Agent
+    发现: 18+ / 无审查
+    建库: 2026-10-26 | 活跃: 2026-10-26 | 协议: MIT
+    动态: 较前日+1★ | 连续2天
+    标签: abliterated, abliterated-models, ai-jailbreaks, anthropic-compatible, deepseek
+    特征: 18+ / 无审查
+    简介: DeepSeek V4.1 Flash 1017 Abliterated or Uncensored AI model — DeepSeek prompt, 34-file prompt collection, model guide and API. One 7API key also covers Claude, GPT, Gemini, Grok, GLM and Kimi.
+    主页: https://7api.st/?utm_source=github&utm_medium=repo&utm_campaign=deepseek-v4.1-flash-1017-abliterated
+    链接: https://github.com/7API/deepseek-v4.1-flash-1017-abliterated
+
+#115  7API/uncensored-ai-api
+    日均 +2 星 | 总星 115 | Fork 27
+    赛道: AI · Agent
+    发现: 18+ / 无审查
+    建库: 2026-10-22 | 活跃: 2026-10-23 | 协议: MIT
+    动态: 连续2天
+    标签: abliterated-models, ai-gateway, anthropic-compatible, claude-api, claude-code
+    特征: 18+ / 无审查
+    简介: Uncensored AI API and models — one key for Claude, GPT, Gemini, Grok, DeepSeek, GLM and Kimi, with uncensored and abliterated variants where available. OpenAI- and Anthropic-compatible. Pay per token.
+    主页: https://7api.st/?utm_source=github&utm_medium=repo&utm_campaign=uncensored-ai-api
+    链接: https://github.com/7API/uncensored-ai-api
+
+#116  hypersniper05/MCP-Image-Generator-Uncensored
+    日均 +1 星 | 总星 124 | Fork 24 | Python
+    赛道: 效率 · 桌面
+    发现: 18+ / 无审查
+    建库: 2026-10-06 | 活跃: 2026-12-04 | 协议: MIT
+    动态: 较前日+1★ | 连续3天
+    特征: 18+ / 无审查
+    简介: Self-hosted MCP server for image generation and editing with the uncensored Qwen-Image-2.1 model
+    链接: https://github.com/hypersniper05/MCP-Image-Generator-Uncensored
